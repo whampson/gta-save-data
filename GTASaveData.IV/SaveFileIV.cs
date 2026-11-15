@@ -129,9 +129,7 @@ namespace GTASaveData.IV
         {
             m_header = other.m_header;
             m_timestamp = other.Timestamp;
-            m_blockData = new ObservableArray<Block>(other.m_blockData);
-            SimpleVars = new SimpleVariables(other.SimpleVars);
-            Pickups = new PickupData(other.Pickups);
+            m_blockData = ArrayHelper.DeepClone(other.m_blockData);
         }
 
         private SaveHeader ReadSaveHeader(DataBuffer file)

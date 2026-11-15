@@ -536,6 +536,11 @@ namespace GTASaveData.IV
 
         public new SimpleVariables DeepClone()
         {
+            return (SimpleVariables) DeepCloneImpl();
+        }
+
+        protected override Block DeepCloneImpl()
+        {
             return new SimpleVariables(this);
         }
     }

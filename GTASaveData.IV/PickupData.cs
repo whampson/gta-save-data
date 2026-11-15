@@ -103,6 +103,11 @@ namespace GTASaveData.IV
 
         public new PickupData DeepClone()
         {
+            return (PickupData) DeepCloneImpl();
+        }
+
+        protected override Block DeepCloneImpl()
+        {
             return new PickupData(this);
         }
 

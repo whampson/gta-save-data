@@ -56,7 +56,18 @@ namespace GTASaveData.IV
             throw new NotImplementedException();
         }
 
-        public virtual Block DeepClone()
+        // Non-virtual-interface (NVI) polymorphic clone. The library targets
+        // netstandard2.0/2.1, which does not support covariant return types in
+        // overrides (CS8830), so child classes cannot simply override DeepClone()
+        // with their own return type. Instead DeepClone() stays non-virtual and
+        // dispatches through the virtual DeepCloneImpl(), whose return type is
+        // Block, preserving the concrete subtype at runtime.
+        public Block DeepClone()
+        {
+            return DeepCloneImpl();
+        }
+
+        protected virtual Block DeepCloneImpl()
         {
             return new Block(this);
         }
