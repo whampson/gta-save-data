@@ -9,16 +9,7 @@ namespace GTASaveData.VCS
 
         public static VCSSaveParams GetDefaults(FileLayout t)
         {
-            bool isValid = t.IsOneOf(SaveFileVCS.FileLayouts.GetAll());
-            if (!isValid)
-                return null;
-
-            VCSSaveParams p = new VCSSaveParams() {
-                FileLayout = t,
-                PaddingType = PaddingScheme.Skip,
-                BigEndian = false,
-            };
-            return p;
+            return GetDefaults<VCSSaveParams>(t, SaveFileVCS.FileLayouts.GetAll());
         }
     }
 }

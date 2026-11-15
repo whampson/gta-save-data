@@ -133,20 +133,14 @@ namespace GTASaveData.GTA3
         /// </returns>
         public static GTA3SaveParams GetDefaults(FileLayout t)
         {
-            bool isValid = t.IsOneOf(GTA3Save.FileLayouts.GetAll());
-            if (!isValid)
+            return GetDefaults<GTA3SaveParams>(t, GTA3Save.FileLayouts.GetAll(), p =>
             {
-                return null;
-            }
-
-            GTA3SaveParams p = new GTA3SaveParams() { FileLayout = t };
-            if (p.IsPS2)
-            {
-                p.WorkBufferSize = DefaultWorkBufferSizePS2;
-                p.StackDepth = DefaultStackDepthPS2;
-            }
-
-            return p;
+                if (p.IsPS2)
+                {
+                    p.WorkBufferSize = DefaultWorkBufferSizePS2;
+                    p.StackDepth = DefaultStackDepthPS2;
+                }
+            });
         }
     }
 }

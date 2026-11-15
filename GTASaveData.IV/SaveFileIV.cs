@@ -13,19 +13,13 @@ namespace GTASaveData.IV
 
         public static GTA4SaveParams GetDefaults(FileLayout t)
         {
-            bool isValid = t.IsOneOf(GTA4Save.FileLayouts.GetAll());
-            if (!isValid)
+            return GetDefaults<GTA4SaveParams>(t, GTA4Save.FileLayouts.GetAll(), p =>
             {
-                return null;
-            }
-
-            GTA4SaveParams p = new GTA4SaveParams() { FileLayout = t };
-            if (t == GTA4Save.FileLayouts.Xbox360 || t == GTA4Save.FileLayouts.PS3)
-            {
-                p.BigEndian = true;
-            }
-
-            return p;
+                if (t == GTA4Save.FileLayouts.Xbox360 || t == GTA4Save.FileLayouts.PS3)
+                {
+                    p.BigEndian = true;
+                }
+            });
         }
     }
 

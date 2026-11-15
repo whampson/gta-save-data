@@ -21,17 +21,7 @@ namespace GTASaveData.SA
         /// </returns>
         public static SASaveParams GetDefaults(FileLayout t)
         {
-            bool isValid = t.IsOneOf(SaveFileSA.FileLayouts.GetAll());
-            if (!isValid)
-                return null;
-
-            SASaveParams p = new SASaveParams()
-            {
-                FileLayout = t,
-                PaddingType = PaddingScheme.Skip,
-                BigEndian = false,
-            };
-            return p;
+            return GetDefaults<SASaveParams>(t, SaveFileSA.FileLayouts.GetAll());
         }
     }
 }

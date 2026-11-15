@@ -17,16 +17,7 @@ namespace GTASaveData.LCS
 
         public static LCSSaveParams GetDefaults(FileLayout t)
         {
-            bool isValid = t.IsOneOf(LCSSave.FileLayouts.GetAll());
-            if (!isValid)
-                return null;
-
-            LCSSaveParams p = new LCSSaveParams() {
-                FileLayout = t,
-                PaddingType = PaddingScheme.Skip,
-                BigEndian = false,
-            };
-            return p;
+            return GetDefaults<LCSSaveParams>(t, LCSSave.FileLayouts.GetAll());
         }
     }
 

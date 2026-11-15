@@ -40,19 +40,13 @@ namespace GTASaveData.VC
         /// </returns>
         public static VCSaveParams GetDefaults(FileLayout t)
         {
-            bool isValid = t.IsOneOf(SaveFileVC.FileLayouts.GetAll());
-            if (!isValid)
+            return GetDefaults<VCSaveParams>(t, SaveFileVC.FileLayouts.GetAll(), p =>
             {
-                return null;
-            }
-
-            VCSaveParams p = new VCSaveParams() { FileLayout = t };
-            if (p.IsMobile)
-            {
-                p.WorkBufferSize = DefaultWorkBufferSizeMobile;
-            }
-
-            return p;
+                if (p.IsMobile)
+                {
+                    p.WorkBufferSize = DefaultWorkBufferSizeMobile;
+                }
+            });
         }
     }
 }
