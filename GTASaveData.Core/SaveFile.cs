@@ -205,17 +205,26 @@ namespace GTASaveData
         /// <returns>The number of bytes written.</returns>
         public override int Save(out byte[] buf)
         {
-            return Serializer.Write(this, Params, out buf); // TODO: need to fire file saving event here...
+            return Serializer.Write(this, Params, out buf);
+        }
+
+        protected override void OnReading(SerializationParams p)
+        {
+            Params = (P) p;
+            base.OnReading(p);
+        }
+
+        protected override void OnWriting(SerializationParams p)
+        {
+            Params = (P) p;
+            base.OnWriting(p);
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams p)
         {
-            Params = (P) p;
             int mark = buf.Position;
 
-            OnLoading();
             Load(buf);
-            OnLoad();
 
             int bytesRead = buf.Position - mark;
             Debug.WriteLine($"Load successful! {bytesRead} total bytes read");
@@ -223,12 +232,9 @@ namespace GTASaveData
 
         protected override void WriteData(DataBuffer buf, SerializationParams p)
         {
-            Params = (P) p;
             int mark = buf.Position;
 
-            OnSaving();
             Save(buf);
-            OnSave();
 
             int bytesWritten = buf.Position - mark;
             Debug.WriteLine($"Save successful! {bytesWritten} total bytes written");
@@ -243,26 +249,6 @@ namespace GTASaveData
         /// Serializes all data to the buffer. This function is not meant to be called directly.
         /// </summary>
         protected abstract void Save(DataBuffer buf);
-
-        /// <summary>
-        /// Called immediately before data is deserialized.
-        /// </summary>
-        protected virtual void OnLoading() { }
-
-        /// <summary>
-        /// Called immediately after data is deserialized.
-        /// </summary>
-        protected virtual void OnLoad() { }
-
-        /// <summary>
-        /// Called immediately before data is serialized.
-        /// </summary>
-        protected virtual void OnSaving() { }
-
-        /// <summary>
-        /// Called immediately after data is serialized.
-        /// </summary>
-        protected virtual void OnSave() { }
 
         /// <summary>
         /// Called immediately before file data is loaded into memory and deserialized.

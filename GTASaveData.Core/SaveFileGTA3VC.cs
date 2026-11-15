@@ -169,14 +169,12 @@ namespace GTASaveData
         protected override void OnReading(SerializationParams p)
         {
             base.OnReading(p);
-            Params = (P) p;
             InitWorkBuffer();
         }
 
         protected override void OnWriting(SerializationParams p)
         {
             base.OnWriting(p);
-            Params = (P) p;
             InitWorkBuffer();
         }
 
