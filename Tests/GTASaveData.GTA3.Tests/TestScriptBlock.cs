@@ -34,8 +34,8 @@ namespace GTASaveData.GTA3.Tests
         }
 
         [Theory]
-        [MemberData(nameof(FileTypes))]
-        public void RandomDataSerialization(FileType t)
+        [MemberData(nameof(FileLayouts))]
+        public void RandomDataSerialization(FileLayout t)
         {
             GTA3SaveParams p = GTA3SaveParams.GetDefaults(t);
             ScriptBlock x0 = GenerateTestObject(p);
@@ -59,8 +59,8 @@ namespace GTASaveData.GTA3.Tests
         }
 
         [Theory]
-        [MemberData(nameof(FileTypes))]
-        public void CopyConstructor(FileType t)
+        [MemberData(nameof(FileLayouts))]
+        public void CopyConstructor(FileLayout t)
         {
             GTA3SaveParams p = GTA3SaveParams.GetDefaults(t);
             ScriptBlock x0 = GenerateTestObject(p);
@@ -95,8 +95,8 @@ namespace GTASaveData.GTA3.Tests
         public void GlobalVariables()
         {
             Faker f = new Faker();
-            string path = TestData.GetTestDataPath(Game.GTA3, GTA3Save.FileTypes.PC, "CAT2");
-            using GTA3Save x = GTA3Save.Load(path, GTA3Save.FileTypes.PC);
+            string path = TestData.GetTestDataPath(Game.GTA3, GTA3Save.FileLayouts.PC, "CAT2");
+            using GTA3Save x = GTA3Save.Load(path, GTA3Save.FileLayouts.PC);
 
             Assert.Equal(987.5, x.Script.GetGlobalVariableFloat(804));
 
@@ -119,8 +119,8 @@ namespace GTASaveData.GTA3.Tests
         [Fact]
         public void ScriptSpaceReadWrite()
         {
-            string path = TestData.GetTestDataPath(Game.GTA3, GTA3Save.FileTypes.PC, "CAT2");
-            using GTA3Save x = GTA3Save.Load(path, GTA3Save.FileTypes.PC);
+            string path = TestData.GetTestDataPath(Game.GTA3, GTA3Save.FileLayouts.PC, "CAT2");
+            using GTA3Save x = GTA3Save.Load(path, GTA3Save.FileLayouts.PC);
 
             byte b = 0xA5;
             short s = unchecked((short) 0xCCEE);
@@ -153,8 +153,8 @@ namespace GTASaveData.GTA3.Tests
         [Fact]
         public void GrowShrinkScriptSpace()
         {
-            string path = TestData.GetTestDataPath(Game.GTA3, GTA3Save.FileTypes.PC, "CAT2");
-            using GTA3Save x = GTA3Save.Load(path, GTA3Save.FileTypes.PC);
+            string path = TestData.GetTestDataPath(Game.GTA3, GTA3Save.FileLayouts.PC, "CAT2");
+            using GTA3Save x = GTA3Save.Load(path, GTA3Save.FileLayouts.PC);
 
             var origScriptSpace = x.Script.ScriptSpace;
             int origSize = origScriptSpace.Count;

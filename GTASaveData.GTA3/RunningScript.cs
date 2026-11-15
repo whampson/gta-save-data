@@ -405,7 +405,7 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             //// TODO: update this!!!
-            //return (prm.FileType.IsPS2) ? 0x80 : 0x88;
+            //return (prm.IsPS2) ? 0x80 : 0x88;
 
             GTA3SaveParams p = (GTA3SaveParams) prm;
 

@@ -32,7 +32,7 @@ namespace GTASaveData.GTA3
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             int numObjects = buf.ReadInt32();
-            Objects = buf.ReadArray<PhysicalObject>(numObjects, prm);
+            Objects = buf.ReadArray<PhysicalObject>(numObjects);
 
             Debug.Assert(buf.Offset == SizeOf(this, prm));
         }
@@ -40,7 +40,7 @@ namespace GTASaveData.GTA3
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
             buf.Write(Objects.Count);
-            buf.Write(Objects, prm);
+            buf.Write(Objects);
 
             Debug.Assert(buf.Offset == SizeOf(this, prm));
         }

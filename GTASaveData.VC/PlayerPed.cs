@@ -141,44 +141,48 @@ namespace GTASaveData.VC
             ModelName = other.ModelName;
         }
 
-        protected override void ReadData(DataBuffer buf, FileType fmt)
+        protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
+            var p = (VCSaveParams) prm;
+
             // PC
 
             // CPed
             buf.Skip(52);
             Position = buf.ReadStruct<Vector3>();
-            if (fmt.IsiOS) buf.Skip(283);
+            if (p.IsiOS) buf.Skip(283);
             else buf.Skip(288);
             CreatedBy = (CharCreatedBy) buf.ReadByte();
-            if (fmt.IsiOS) buf.Skip(496);
+            if (p.IsiOS) buf.Skip(496);
             else buf.Skip(499);
             Health = buf.ReadFloat();
             Armor = buf.ReadFloat();
             buf.Skip(172);
-            Weapons = buf.ReadArray<Weapon>(NumWeapons, fmt);
+            Weapons = buf.ReadArray<Weapon>(NumWeapons);
             buf.Skip(252);
 
             // CPlayerPed
             buf.Skip(16);
             MaxStamina = buf.ReadFloat();
             buf.Skip(28);
-            int numTargetableObjects = (fmt.IsMobile) ? NumTargetableObjectsMobile : NumTargetableObjects;
+            int numTargetableObjects = (p.IsMobile) ? NumTargetableObjectsMobile : NumTargetableObjects;
             TargetableObjects = buf.ReadArray<int>(numTargetableObjects);
             buf.Skip(164);
 
-            Debug.Assert(buf.Offset == SizeOf<PlayerPed>(fmt));
+            Debug.Assert(buf.Offset == SizeOf<PlayerPed>(prm));
         }
 
-        protected override void WriteData(DataBuffer buf, FileType fmt)
+        protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
+            var p = (VCSaveParams) prm;
+
             // CPed
             buf.Skip(52);
             buf.Write(Position);
-            if (fmt.IsiOS) buf.Skip(283);
+            if (p.IsiOS) buf.Skip(283);
             else buf.Skip(288);
             buf.Write((byte) CreatedBy);
-            if (fmt.IsiOS) buf.Skip(496);
+            if (p.IsiOS) buf.Skip(496);
             else buf.Skip(499);
             buf.Write(Health);
             buf.Write(Armor);
@@ -190,20 +194,21 @@ namespace GTASaveData.VC
             buf.Skip(16);
             buf.Write(MaxStamina);
             buf.Skip(28);
-            int numTargetableObjects = (fmt.IsMobile) ? NumTargetableObjectsMobile : NumTargetableObjects;
+            int numTargetableObjects = (p.IsMobile) ? NumTargetableObjectsMobile : NumTargetableObjects;
             buf.Write(TargetableObjects, numTargetableObjects);
             buf.Skip(164);
 
-            Debug.Assert(buf.Offset == SizeOf<PlayerPed>(fmt));
+            Debug.Assert(buf.Offset == SizeOf<PlayerPed>(prm));
         }
 
-        protected override int GetSize(FileType fmt)
-
+        protected override int GetSize(SerializationParams prm)
         {
-            if (fmt.IsAndroid) return 0x730;
-            if (fmt.IsiOS) return 0x728;
-            if (fmt.IsPC) return 0x6D8;
-            throw SizeNotDefined(fmt);
+            var p = (VCSaveParams) prm;
+
+            if (p.IsAndroid) return 0x730;
+            if (p.IsiOS) return 0x728;
+            if (p.IsPC) return 0x6D8;
+            throw SizeNotDefined(prm);
         }
 
         public override bool Equals(object obj)

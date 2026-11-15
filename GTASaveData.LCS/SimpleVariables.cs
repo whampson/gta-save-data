@@ -415,7 +415,7 @@ namespace GTASaveData.LCS
             LCSSaveParams param = p as LCSSaveParams;
 
             buf.Skip(8); // unused
-            if (param.FileType.IsMobile)
+            if (param.IsMobile)
             {
                 buf.Skip(4); // unused
                 LastMissionPassedName = buf.ReadString(MaxMissionPassedNameLength, unicode: true);
@@ -451,7 +451,7 @@ namespace GTASaveData.LCS
             ShowSubtitles = buf.ReadBool();
             buf.Skip(2);
             RadarMode = (RadarMode) buf.ReadInt32();
-            if (param.FileType.IsPS2)
+            if (param.IsPS2)
             {
                 BlurOn = buf.ReadBool(4);
                 Unknown78hPS2 = buf.ReadInt32();    // possibly unused setting
@@ -468,7 +468,7 @@ namespace GTASaveData.LCS
             RadioStation = (RadioStation) buf.ReadByte();
             StereoOutput = buf.ReadBool();
             buf.Skip(2);
-            if (param.FileType.IsPS2)
+            if (param.IsPS2)
             {
                 Unknown90hPS2 = buf.ReadInt32();
                 buf.Skip(9 * 4);    // unused
@@ -477,9 +477,9 @@ namespace GTASaveData.LCS
             {
                 buf.Skip(10 * 4); // unused
             }
-            if (!param.FileType.IsPSP) buf.Skip(4); // unused
+            if (!param.IsPSP) buf.Skip(4); // unused
             PadMode = buf.ReadInt16();
-            if (param.FileType.IsPS2)
+            if (param.IsPS2)
             {
                 buf.Skip(2);
                 InvertLook = !buf.ReadBool(4);  // negated
@@ -493,7 +493,7 @@ namespace GTASaveData.LCS
             else
             {
                 InvertLook = buf.ReadBool();
-                if (param.FileType.IsPSP) InvertLook = !InvertLook;
+                if (param.IsPSP) InvertLook = !InvertLook;
                 SwapNippleAndDPad = buf.ReadBool();
                 HasPlayerCheated = buf.ReadBool();
                 AllTaxisHaveNitro = buf.ReadBool();
@@ -501,7 +501,7 @@ namespace GTASaveData.LCS
                 buf.Skip(1);
             }
             TargetPosition = buf.ReadStruct<Vector2>();
-            if (param.FileType.IsPS2)
+            if (param.IsPS2)
             {
                 buf.Skip(4);    // unused
                 TimeStamp = buf.ReadStruct<Date>();
@@ -515,9 +515,9 @@ namespace GTASaveData.LCS
             LCSSaveParams param = p as LCSSaveParams;
 
             buf.Skip(4); // unused
-            if (param.FileType.IsPS2 || param.FileType.IsPSP) buf.Write(3);
+            if (param.IsPS2 || param.IsPSP) buf.Write(3);
             else buf.Write(8);
-            if (param.FileType.IsMobile64 || param.FileType.IsMobile32)
+            if (param.IsMobile)
             {
                 buf.Skip(4); // unused
                 buf.Write(LastMissionPassedName, MaxMissionPassedNameLength, unicode: true);
@@ -553,7 +553,7 @@ namespace GTASaveData.LCS
             buf.Write(ShowSubtitles);
             buf.Skip(2);
             buf.Write((int) RadarMode);
-            if (param.FileType.IsPS2)
+            if (param.IsPS2)
             {
                 buf.Write(BlurOn, 4);
                 buf.Write(Unknown78hPS2);
@@ -570,7 +570,7 @@ namespace GTASaveData.LCS
             buf.Write((byte) RadioStation);
             buf.Write(StereoOutput);
             buf.Skip(2);
-            if (param.FileType.IsPS2)
+            if (param.IsPS2)
             {
                 buf.Write(Unknown90hPS2);
                 buf.Skip(9 * 4);    // unused
@@ -579,9 +579,9 @@ namespace GTASaveData.LCS
             {
                 buf.Skip(10 * 4); // unused
             }
-            if (!param.FileType.IsPSP) buf.Skip(4); // unused
+            if (!param.IsPSP) buf.Skip(4); // unused
             buf.Write(PadMode);
-            if (param.FileType.IsPS2)
+            if (param.IsPS2)
             {
                 buf.Skip(2);
                 buf.Write(!InvertLook, 4);  // negated
@@ -595,7 +595,7 @@ namespace GTASaveData.LCS
             else
             {
                 bool invertLook = InvertLook;
-                if (param.FileType.IsPSP) invertLook = !invertLook;
+                if (param.IsPSP) invertLook = !invertLook;
                 buf.Write(invertLook);
                 buf.Write(SwapNippleAndDPad);
                 buf.Write(HasPlayerCheated);
@@ -604,7 +604,7 @@ namespace GTASaveData.LCS
                 buf.Skip(1);
             }
             buf.Write(TargetPosition);
-            if (param.FileType.IsPS2)
+            if (param.IsPS2)
             {
                 buf.Skip(4);    // unused
                 buf.Write(TimeStamp);
@@ -617,9 +617,9 @@ namespace GTASaveData.LCS
         {
             LCSSaveParams param = p as LCSSaveParams;
 
-            if (param.FileType.IsPSP) return 0xBC;
-            if (param.FileType.IsPS2) return 0xF8;
-            if (param.FileType.IsMobile64 || param.FileType.IsMobile32) return 0x13C;
+            if (param.IsPSP) return 0xBC;
+            if (param.IsPS2) return 0xF8;
+            if (param.IsMobile) return 0x13C;
             throw SizeNotDefined(param);
         }
 

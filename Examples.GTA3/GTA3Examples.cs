@@ -1,4 +1,4 @@
-﻿using GTASaveData;
+using GTASaveData;
 using GTASaveData.GTA3;
 using GTASaveData.Helpers;
 using System;
@@ -27,7 +27,7 @@ namespace Examples.GTA3
 
         static void DefinitiveEditionPlayground()
         {
-            string srcPath = Support.GetFileFromTestData("AS1", GTA3Save.FileTypes.PCDE);
+            string srcPath = Support.GetFileFromTestData("AS1", GTA3Save.FileLayouts.PCDE);
             using GTA3Save s = GTA3Save.Load(srcPath);
 
             s.Save(Support.GetSaveSlotDE(2));
@@ -35,7 +35,7 @@ namespace Examples.GTA3
 
         static void GarageSandBox()
         {
-            string srcPath = Support.GetFileFromTestData("JM4", GTA3Save.FileTypes.PC);
+            string srcPath = Support.GetFileFromTestData("JM4", GTA3Save.FileLayouts.PC);
             using GTA3Save s = GTA3Save.Load(srcPath);
             s.Title = "~y~Garage Stuff";
 
@@ -67,7 +67,7 @@ namespace Examples.GTA3
 
         static void PedPoolSandBox()
         {
-            string srcPath = Support.GetFileFromTestData("LM1", GTA3Save.FileTypes.PC);
+            string srcPath = Support.GetFileFromTestData("LM1", GTA3Save.FileLayouts.PC);
             using GTA3Save s = GTA3Save.Load(srcPath);
             s.Title = "~y~Player Ped Stuff";
 
@@ -104,7 +104,7 @@ namespace Examples.GTA3
             // First, grab a file from our test data suite.
             // This file was saved on Staunton Island after completing 'Casino Calamity'
             // and the next mission available is 'Sayonara Salvatore'.
-            string srcPath = Support.GetFileFromTestData("RC3", GTA3Save.FileTypes.PC);
+            string srcPath = Support.GetFileFromTestData("RC3", GTA3Save.FileLayouts.PC);
 
             // Load it!
             // GTA3Save implements IDisposable, so be sure to use the 'using' statement
@@ -257,7 +257,7 @@ namespace Examples.GTA3
 
             // Lets grab another save from our test suite.
             // This one is a starter save with only 'Luigi's Girls' completed.
-            string srcPath = Support.GetFileFromTestData("LM1", GTA3Save.FileTypes.PC);
+            string srcPath = Support.GetFileFromTestData("LM1", GTA3Save.FileLayouts.PC);
             using GTA3Save s = GTA3Save.Load(srcPath);
 
 
@@ -468,7 +468,7 @@ namespace Examples.GTA3
             // --------------------------------------------------------------------------------
 
             // Lets grab the 'Luigi's Girls' save again.
-            string srcPath = Support.GetFileFromTestData("LM1", GTA3Save.FileTypes.PC);
+            string srcPath = Support.GetFileFromTestData("LM1", GTA3Save.FileLayouts.PC);
             using GTA3Save s = GTA3Save.Load(srcPath);
 
 

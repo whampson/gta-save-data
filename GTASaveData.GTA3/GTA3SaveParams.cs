@@ -1,5 +1,4 @@
 ﻿using Newtonsoft.Json;
-using System.Linq;
 
 namespace GTASaveData.GTA3
 {
@@ -8,9 +7,6 @@ namespace GTASaveData.GTA3
     /// </summary>
     public class GTA3SaveParams : SerializationParamsGTA3VC
     {
-        public const int FlagPS2AU = 0x01;
-        public const int FlagPS2JP = 0x02;
-
         public const int DefaultWorkBufferSize = 55000;
         public const int DefaultWorkBufferSizePS2 = 50000;
         public const int DefaultMaxNumPaddingBlocks = 4;
@@ -32,17 +28,15 @@ namespace GTASaveData.GTA3
         /// </summary>
         public int MaxNumPaddingBlocks { get; set; }
 
-        public FileType FileType { get; set; }
-
-        [JsonIgnore] public bool IsAndroid => FileType.IsAndroid;
-        [JsonIgnore] public bool IsiOS => FileType.IsiOS;
+        [JsonIgnore] public bool IsAndroid => FileLayout == GTA3Save.FileLayouts.Android;
+        [JsonIgnore] public bool IsiOS => FileLayout == GTA3Save.FileLayouts.iOS;
         [JsonIgnore] public bool IsMobile => IsAndroid || IsiOS;
-        [JsonIgnore] public bool IsPC => FileType.IsWindows;
-        [JsonIgnore] public bool IsPS2 => FileType.IsPS2;
-        [JsonIgnore] public bool IsPS2JP => IsPS2 && FileType.HasFlag(FlagPS2JP);
-        [JsonIgnore] public bool IsPS2AU => IsPS2 && FileType.HasFlag(FlagPS2AU);
-        [JsonIgnore] public bool IsXbox => FileType.IsXbox;
-        [JsonIgnore] public bool IsDE => FileType.IsDefinitiveEdition;
+        [JsonIgnore] public bool IsPC => FileLayout == GTA3Save.FileLayouts.PC;
+        [JsonIgnore] public bool IsPS2AU => FileLayout == GTA3Save.FileLayouts.PS2AU;
+        [JsonIgnore] public bool IsPS2JP => FileLayout == GTA3Save.FileLayouts.PS2JP;
+        [JsonIgnore] public bool IsPS2 => FileLayout == GTA3Save.FileLayouts.PS2 || IsPS2AU || IsPS2JP;
+        [JsonIgnore] public bool IsXbox => FileLayout == GTA3Save.FileLayouts.Xbox;
+        [JsonIgnore] public bool IsDE => FileLayout == GTA3Save.FileLayouts.PCDE;
 
         // ---------- SimpleVariables ----------
 
@@ -128,25 +122,25 @@ namespace GTASaveData.GTA3
         }
 
         /// <summary>
-        /// Gets the default serialization params for a given <see cref="FileType"/>.
+        /// Gets the default serialization params for a given <see cref="FileLayout"/>.
         /// </summary>
         /// <remarks>
-        /// Supported file types for GTA3 saves are located in <see cref="GTA3Save.FileTypes"/>.
+        /// Supported file layouts for GTA3 saves are located in <see cref="GTA3Save.FileLayouts"/>.
         /// </remarks>
         /// <returns>
-        /// The default serialization params for the given file type,
-        /// or <c>null</c> if the file type is not valid for GTA3 saves.
+        /// The default serialization params for the given file layout,
+        /// or <c>null</c> if the file layout is not valid for GTA3 saves.
         /// </returns>
-        public static GTA3SaveParams GetDefaults(FileType t)
+        public static GTA3SaveParams GetDefaults(FileLayout t)
         {
-            bool isValid = GTA3Save.FileTypes.GetAll().Any(x => x == t);
+            bool isValid = t.IsOneOf(GTA3Save.FileLayouts.GetAll());
             if (!isValid)
             {
                 return null;
             }
 
-            GTA3SaveParams p = new GTA3SaveParams() { FileType = t };
-            if (t.IsPS2)
+            GTA3SaveParams p = new GTA3SaveParams() { FileLayout = t };
+            if (p.IsPS2)
             {
                 p.WorkBufferSize = DefaultWorkBufferSizePS2;
                 p.StackDepth = DefaultStackDepthPS2;

@@ -6,9 +6,9 @@ namespace GTASaveData.VC.Tests
 {
     public class TestPlayerPed : Base<PlayerPed>
     {
-        public override PlayerPed GenerateTestObject(FileType format)
+        public override PlayerPed GenerateTestObject(VCSaveParams p)
         {
-            int numTargetableObjects = (format.IsMobile) ? PlayerPed.NumTargetableObjectsMobile : PlayerPed.NumTargetableObjects;
+            int numTargetableObjects = (p.IsMobile) ? PlayerPed.NumTargetableObjectsMobile : PlayerPed.NumTargetableObjects;
             Faker<PlayerPed> model = new Faker<PlayerPed>()
 
                 /* These fields are saved in the PedPool structure that wraps the PlayerPed struct,
@@ -21,7 +21,7 @@ namespace GTASaveData.VC.Tests
                 .RuleFor(x => x.CreatedBy, f => f.PickRandom<CharCreatedBy>())
                 .RuleFor(x => x.Health, f => f.Random.Float())
                 .RuleFor(x => x.Armor, f => f.Random.Float())
-                .RuleFor(x => x.Weapons, f => Generator.Array(PlayerPed.NumWeapons, g => Generator.Generate<Weapon, TestWeapon>(format)))
+                .RuleFor(x => x.Weapons, f => Generator.Array(PlayerPed.NumWeapons, g => Generator.Generate<Weapon, TestWeapon, VCSaveParams>(p)))
                 .RuleFor(x => x.MaxStamina, f => f.Random.Float())
                 .RuleFor(x => x.TargetableObjects, f => Generator.Array(numTargetableObjects, g => f.Random.Int()));
 
@@ -34,11 +34,11 @@ namespace GTASaveData.VC.Tests
         }
 
         [Theory]
-        [MemberData(nameof(FileFormats))]
-        public void RandomDataSerialization(FileType format)
+        [MemberData(nameof(FileLayouts))]
+        public void RandomDataSerialization(VCSaveParams p)
         {
-            PlayerPed x0 = GenerateTestObject(format);
-            PlayerPed x1 = CreateSerializedCopy(x0, format, out byte[] data);
+            PlayerPed x0 = GenerateTestObject(p);
+            PlayerPed x1 = CreateSerializedCopy(x0, p, out byte[] data);
 
             Assert.Equal(x0.Position, x1.Position);
             Assert.Equal(x0.CreatedBy, x1.CreatedBy);
@@ -49,7 +49,7 @@ namespace GTASaveData.VC.Tests
             Assert.Equal(x0.TargetableObjects, x1.TargetableObjects);
 
             Assert.Equal(x0, x1);
-            Assert.Equal(GetSizeOfTestObject(x0, format), data.Length);
+            Assert.Equal(GetSizeOfTestObject(x0, p), data.Length);
         }
 
         [Fact]

@@ -1,18 +1,16 @@
-﻿using GTASaveData.Interfaces;
+﻿﻿using GTASaveData.Interfaces;
+using Newtonsoft.Json;
 using System;
-using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
 
 namespace GTASaveData.VCS
 {
-    public class SaveFileVCS : SaveFile, ISaveFile,
+    public class SaveFileVCS : SaveFileStories<VCSSaveParams>, ISaveFile,
         IEquatable<SaveFileVCS>, IDeepClonable<SaveFileVCS>
     {
         private const int SizeOfGameInBytes = 0x18000;
-
-        private int m_checkSum;
-        private string m_name;
 
         private SimpleVariables m_simpleVars;
         private ScriptData m_scripts;
@@ -20,6 +18,9 @@ namespace GTASaveData.VCS
         private Dummy m_playerInfo;
         private Dummy m_stats;
         private Dummy m_over;
+
+        [JsonIgnore] public bool IsPS2 => Params.IsPS2;
+        [JsonIgnore] public bool IsPSP => Params.IsPSP;
 
         public SimpleVariables SimpleVars
         {
@@ -51,52 +52,47 @@ namespace GTASaveData.VCS
             set { m_stats = value; OnPropertyChanged(); }
         }
 
-        public override string Title
+        public static SaveFileVCS LoadFromFile(string path, FileLayout t)
         {
-            get { return m_name; }
-            set { m_name = value; OnPropertyChanged(); }
+            if (path == null) throw new ArgumentNullException(nameof(path));
+
+            if (t == FileLayout.Default)
+            {
+                if (!TryGetFileLayout<SaveFileVCS>(path, out t))
+                {
+                    throw new InvalidDataException("Unable to detect file type!");
+                }
+            }
+
+            VCSSaveParams p = VCSSaveParams.GetDefaults(t)
+                ?? throw new InvalidDataException($"Invalid file type! ({t})");
+
+            return LoadFromFile<SaveFileVCS>(path, p, out _);
         }
 
-        public override DateTime TimeStamp
+        public static bool TryLoadFromFile(string path, FileLayout t, out SaveFileVCS saveData)
         {
-            get { return (DateTime) SimpleVars.TimeStamp; }
-            set { SimpleVars.TimeStamp = new Date(value); OnPropertyChanged(); }
+            if (t == FileLayout.Default)
+            {
+                if (!TryGetFileLayout<SaveFileVCS>(path, out t))
+                {
+                    throw new InvalidDataException("Unable to detect file type!");
+                }
+            }
+
+            VCSSaveParams p = VCSSaveParams.GetDefaults(t)
+                ?? throw new InvalidDataException($"Invalid file type! ({t})");
+
+            return TryLoadFromFile(path, p, out saveData);
         }
 
-        bool ISaveFile.HasSimpleVariables => true;
-        bool ISaveFile.HasScriptData => true;
-        bool ISaveFile.HasGarageData => false;      // TODO
-        bool ISaveFile.HasCarGenerators => false;
-        bool ISaveFile.HasPlayerInfo => false;       // TODO
-        bool ISaveFile.HasStats => false;       // tODO
-
-        ISimpleVariables ISaveFile.SimpleVars => SimpleVars;
-        IScriptData ISaveFile.ScriptData => Scripts;
-        IGarageData ISaveFile.GarageData => throw new NotImplementedException();
-        ICarGeneratorData ISaveFile.CarGenerators => throw new NotImplementedException();
-        IPlayerInfo ISaveFile.PlayerInfo => throw new NotImplementedException();
-        IStats ISaveFile.Stats => throw new NotImplementedException();
-
-        IReadOnlyList<ISaveDataObject> ISaveFile.Blocks => new List<SaveDataObject>()
+        public static bool TryGetFileLayout(string path, out FileLayout t)
         {
-            SimpleVars,
-            Scripts,
-            Garages,
-            PlayerInfo,
-            Stats
-        };
-
-        public static SaveFileVCS Load(string path)
-        {
-            return Load<SaveFileVCS>(path);
-        }
-
-        public static SaveFileVCS Load(string path, FileType fmt)
-        {
-            return Load<SaveFileVCS>(path, fmt);
+            return TryGetFileLayout<SaveFileVCS>(path, out t);
         }
 
         public SaveFileVCS()
+            : base(Game.VCS)
         {
             SimpleVars = new SimpleVariables();
             Scripts = new ScriptData();
@@ -107,6 +103,7 @@ namespace GTASaveData.VCS
         }
 
         public SaveFileVCS(SaveFileVCS other)
+            : base(Game.VCS)
         {
             SimpleVars = new SimpleVariables(other.SimpleVars);
             Scripts = new ScriptData(other.Scripts);
@@ -114,58 +111,6 @@ namespace GTASaveData.VCS
             PlayerInfo = new Dummy(other.PlayerInfo);
             Stats = new Dummy(other.Stats);
             m_over = new Dummy(other.m_over);
-        }
-
-        private int ReadDataBlock<T>(DataBuffer file, string tag, out T obj)
-            where T : SaveDataObject, new()
-        {
-            file.Mark();
-
-            string savedTag = file.ReadString(4);
-            Debug.Assert(savedTag == tag);
-
-            int size = file.ReadInt32();
-            Debug.Assert(file.Position + size < file.Length);
-
-            obj = file.ReadObject<T>(FileType);
-            file.Align4();
-
-            return file.Offset;
-        }
-
-        private int ReadDummyBlock(DataBuffer file, string tag, out Dummy obj)
-        {
-            file.Mark();
-
-            string savedTag = file.ReadString(4);
-            Debug.Assert(savedTag == tag);
-
-            int size = file.ReadInt32();
-            Debug.Assert(file.Position + size <= file.Length);
-
-            obj = new Dummy(size);
-            Serializer.Read(obj, file, FileType);
-            file.Align4();
-
-            return file.Offset;
-        }
-
-        private int WriteDataBlock<T>(DataBuffer file, string tag, T obj)
-            where T : SaveDataObject
-        {
-            int size = SerializeData(obj, out byte[] data);
-            int sizeAligned = Align4(size);
-
-            file.Mark();
-            file.Write(tag, length: 4, zeroTerminate: false);
-            file.Write(size);
-            file.Write(data, FileType);
-            file.Align4();
-
-            Debug.Assert(file.Offset == sizeAligned + 8);
-            m_checkSum += file.GetBytesFromMark().Sum(x => x);
-
-            return size + 8;
         }
 
         protected override void Load(DataBuffer file)
@@ -176,16 +121,16 @@ namespace GTASaveData.VCS
             SimpleVars = simp;
             totalSize += Align4(ReadDataBlock(file, "SRPT", out ScriptData srpt));
             Scripts = srpt;
-            totalSize += Align4(ReadDummyBlock(file, "GRGE", out Dummy grge));
+            totalSize += Align4(ReadDataBlock(file, "GRGE", out Dummy grge));
             Garages = grge;
-            totalSize += Align4(ReadDummyBlock(file, "PLYR", out Dummy plyr));
+            totalSize += Align4(ReadDataBlock(file, "PLYR", out Dummy plyr));
             PlayerInfo = plyr;
-            totalSize += Align4(ReadDummyBlock(file, "STAT", out Dummy stat));
+            totalSize += Align4(ReadDataBlock(file, "STAT", out Dummy stat));
             Stats = stat;
-            totalSize += Align4(ReadDummyBlock(file, "OVER", out Dummy over));
+            totalSize += Align4(ReadDataBlock(file, "OVER", out Dummy over));
             m_over = over;
 
-            if (FileType.IsPS2)
+            if (IsPS2)
             {
                 file.Skip(SizeOfGameInBytes - totalSize);
             }
@@ -196,7 +141,7 @@ namespace GTASaveData.VCS
         protected override void Save(DataBuffer file)
         {
             int totalSize = 0;
-            m_checkSum = 0;
+            CheckSum = 0;
 
             totalSize += Align4(WriteDataBlock(file, "SIMP", SimpleVars));
             totalSize += Align4(WriteDataBlock(file, "SRPT", Scripts));
@@ -205,13 +150,13 @@ namespace GTASaveData.VCS
             totalSize += Align4(WriteDataBlock(file, "STAT", Stats));
             totalSize += Align4(WriteDataBlock(file, "OVER", m_over));
 
-            if (FileType.IsPS2)
+            if (IsPS2)
             {
                 file.Mark();
                 totalSize += file.Pad(SizeOfGameInBytes - totalSize - 4);
 
-                m_checkSum += file.GetBytesFromMark().Sum(x => x);
-                totalSize += file.Write(m_checkSum);
+                CheckSum += file.GetBytesFromMark().Sum(x => x);
+                totalSize += file.Write(CheckSum);
 
                 Debug.Assert(totalSize == SizeOfGameInBytes);
             }
@@ -219,7 +164,7 @@ namespace GTASaveData.VCS
             Debug.WriteLine("Save successful!");
         }
 
-        protected override bool DetectFileType(byte[] data, out FileType fmt)
+        protected override bool DetectFileLayout(byte[] data, out FileLayout fmt)
         {
             const int SimpSizePS2 = 0x104;
             const int SimpSizePSP = 0xC8;
@@ -243,39 +188,38 @@ namespace GTASaveData.VCS
 
                 if (simpSize == SimpSizePS2)
                 {
-                    fmt = FileFormats.PS2;
+                    fmt = FileLayouts.PS2;
                     return true;
                 }
                 if (simpSize == SimpSizePSP)
                 {
-                    fmt = FileFormats.PSP;
+                    fmt = FileLayouts.PSP;
                     return true;
                 }
             }
 
         DetectionFailed:
-            fmt = FileType.Default;
+            fmt = FileLayout.Default;
             return false;
         }
 
-        private static int Align4(int addr)
+        protected override int GetSize(SerializationParams p)
         {
-            return (int) (addr + 3 & 0xFFFFFFFC);
-        }
+            if (p is VCSSaveParams param)
+            {
+                int size = 0;
+                size += Align4(SizeOf(SimpleVars, param)) + 8;
+                size += Align4(SizeOf(Scripts, param)) + 8;
+                size += Align4(SizeOf(Garages, param)) + 8;
+                size += Align4(SizeOf(PlayerInfo, param)) + 8;
+                size += Align4(SizeOf(Stats, param)) + 8;
+                size += Align4(SizeOf(m_over, param)) + 8;
 
-        protected override int GetSize(FileType fmt)
-        {
-            int size = 0;
-            size += Align4(SizeOf(SimpleVars, fmt)) + 8;
-            size += Align4(SizeOf(Scripts, fmt)) + 8;
-            size += Align4(SizeOf(Garages, fmt)) + 8;
-            size += Align4(SizeOf(PlayerInfo, fmt)) + 8;
-            size += Align4(SizeOf(Stats, fmt)) + 8;
-            size += Align4(SizeOf(m_over, fmt)) + 8;
+                if (param.IsPS2) size += (SizeOfGameInBytes - size);
 
-            if (fmt.IsPS2) size += (SizeOfGameInBytes - size);
-
-            return size;
+                return size;
+            }
+            throw new InvalidDataException($"The type of SerializationParameters ({p.GetType().Name}) is invalid for this type ({GetType().Name}).");
         }
 
         public override bool Equals(object obj)
@@ -302,21 +246,15 @@ namespace GTASaveData.VCS
             return new SaveFileVCS(this);
         }
 
-        public static class FileFormats
+        public static class FileLayouts
         {
-            public static readonly FileType PS2 = new FileType(
-                "PS2", "PS2", "PlayStation 2",
-                GameSystem.PS2
-            );
+            public static readonly FileLayout PS2 = new FileLayout(nameof(PS2));
 
-            public static readonly FileType PSP = new FileType(
-                "PSP", "PSP", "PlayStation Portable",
-                GameSystem.PSP
-            );
+            public static readonly FileLayout PSP = new FileLayout(nameof(PSP));
 
-            public static FileType[] GetAll()
+            public static FileLayout[] GetAll()
             {
-                return new FileType[] { PS2, PSP };
+                return new FileLayout[] { PS2, PSP };
             }
         }
     }

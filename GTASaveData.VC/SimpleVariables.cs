@@ -2,11 +2,12 @@
 using System.Diagnostics;
 using System.Linq;
 using System.Numerics;
+using GTASaveData.Types;
 using GTASaveData.Interfaces;
 
 namespace GTASaveData.VC
 {
-    public class SimpleVariables : SaveDataObject, ISimpleVariables,
+    public class SimpleVariables : SaveDataObject,
         IEquatable<SimpleVariables>, IDeepClonable<SimpleVariables>
     {
         public const int MaxMissionPassedNameLength = 24;
@@ -253,36 +254,6 @@ namespace GTASaveData.VC
             set { m_radioStationPositionList = value; OnPropertyChanged(); }
         }
 
-        int ISimpleVariables.GameClockHours
-        {
-            get { return GameClockHours; }
-            set { GameClockHours = (byte) value; OnPropertyChanged(); }
-        }
-
-        int ISimpleVariables.GameClockMinutes
-        {
-            get { return GameClockMinutes; }
-            set { GameClockMinutes = (byte) value; OnPropertyChanged(); }
-        }
-
-        int ISimpleVariables.OldWeatherType
-        {
-            get { return (int) OldWeatherType; }
-            set { OldWeatherType = (WeatherType) value; OnPropertyChanged(); }
-        }
-
-        int ISimpleVariables.NewWeatherType
-        {
-            get { return (int) NewWeatherType; }
-            set { NewWeatherType = (WeatherType) value; OnPropertyChanged(); }
-        }
-
-        int ISimpleVariables.ForcedWeatherType
-        {
-            get { return (int) ForcedWeatherType; }
-            set { ForcedWeatherType = (WeatherType) value; OnPropertyChanged(); }
-        }
-
         public SimpleVariables()
         {
             LastMissionPassedName = "";
@@ -328,9 +299,11 @@ namespace GTASaveData.VC
             RadioStationPositionList = other.RadioStationPositionList;
         }
 
-        protected override void ReadData(DataBuffer buf, FileType fmt)
+        protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            if (fmt.IsMobile)
+            var p = (VCSaveParams) prm;
+
+            if (p.IsMobile)
             {
                 SaveVersionNumber = buf.ReadInt32();
                 LastMissionPassedName = buf.ReadString(MaxMissionPassedNameLengthMobile, unicode: true);
@@ -343,7 +316,7 @@ namespace GTASaveData.VC
             SizeOfGameInBytes = buf.ReadInt32();
             CurrLevel = (Level) buf.ReadInt32();
             CameraPosition = buf.ReadStruct<Vector3>();
-            if (fmt.IsPC && fmt.FlagSteam) SteamMagicNumber = buf.ReadInt32();
+            if (p.IsPC && p.IsSteam) SteamMagicNumber = buf.ReadInt32();
             MillisecondsPerGameMinute = buf.ReadInt32();
             LastClockTick = buf.ReadUInt32();
             GameClockHours = (byte) buf.ReadInt32();
@@ -380,12 +353,14 @@ namespace GTASaveData.VC
             ExtraColourInterpolation = buf.ReadFloat();
             RadioStationPositionList = buf.ReadArray<int>(RadioStationListCount);
 
-            Debug.Assert(buf.Offset == GetSize(fmt));
+            Debug.Assert(buf.Offset == GetSize(p));
         }
 
-        protected override void WriteData(DataBuffer buf, FileType fmt)
+        protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            if (fmt.IsMobile)
+            var p = (VCSaveParams) prm;
+
+            if (p.IsMobile)
             {
                 buf.Write(SaveVersionNumber);
                 buf.Write(LastMissionPassedName, MaxMissionPassedNameLengthMobile, unicode: true);
@@ -398,7 +373,7 @@ namespace GTASaveData.VC
             buf.Write(SizeOfGameInBytes);
             buf.Write((int) CurrLevel);
             buf.Write(CameraPosition);
-            if (fmt.IsPC && fmt.FlagSteam) buf.Write(SteamMagicNumber);
+            if (p.IsPC && p.IsSteam) buf.Write(SteamMagicNumber);
             buf.Write(MillisecondsPerGameMinute);
             buf.Write(LastClockTick);
             buf.Write(GameClockHours);
@@ -435,25 +410,27 @@ namespace GTASaveData.VC
             buf.Write(ExtraColourInterpolation);
             buf.Write(RadioStationPositionList, RadioStationListCount);
 
-            Debug.Assert(buf.Offset == GetSize(fmt));
+            Debug.Assert(buf.Offset == GetSize(p));
         }
 
-        protected override int GetSize(FileType fmt)
+        protected override int GetSize(SerializationParams prm)
         {
-            if (fmt.IsMobile)
+            var p = (VCSaveParams) prm;
+
+            if (p.IsMobile)
             {
                 return 0xE0;
             }
-            else if (fmt.IsPC)
+            else if (p.IsPC)
             {
-                if (fmt.FlagSteam)
+                if (p.IsSteam)
                 {
                     return 0xE8;
                 }
                 return 0xE4;
             }
 
-            throw SizeNotDefined(fmt);
+            throw SizeNotDefined(p);
         }
 
         public override bool Equals(object obj)

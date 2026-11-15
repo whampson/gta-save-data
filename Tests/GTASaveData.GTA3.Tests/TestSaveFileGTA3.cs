@@ -42,9 +42,9 @@ namespace GTASaveData.GTA3.Tests
 
         //[Theory]
         //[MemberData(nameof(TestFiles))]
-        //public void DefinitiveEditionPlayground(FileType fmt, string path)
+        //public void DefinitiveEditionPlayground(FileLayout fmt, string path)
         //{
-        //    if (!fmt.FlagDE) return;
+        //    if (fmt != GTA3Save.FileLayouts.PCDE) return;
 
         //    path = TestData.GetTestDataPath(Game.GTA3, fmt, path);
         //    var save = GTA3Save.Load(path, fmt);
@@ -55,30 +55,30 @@ namespace GTASaveData.GTA3.Tests
 
         [Theory]
         [MemberData(nameof(TestFiles))]
-        public void FileFormatDetection(FileType expectedFormat, string filename)
+        public void FileFormatDetection(FileLayout expectedFormat, string filename)
         {
             string path = TestData.GetTestDataPath(Game.GTA3, expectedFormat, filename);
-            GTA3Save.TryGetFileType(path, out FileType detectedFormat);
+            GTA3Save.TryGetFileLayout(path, out FileLayout detectedFormat);
 
             Assert.Equal(expectedFormat, detectedFormat);
         }
 
         [Theory]
-        [MemberData(nameof(FileTypes))]
-        public void RandomDataSerialization(FileType t)
+        [MemberData(nameof(FileLayouts))]
+        public void RandomDataSerialization(FileLayout t)
         {
             GTA3SaveParams p = GTA3SaveParams.GetDefaults(t);
             using GTA3Save x0 = GenerateTestObject(p);
             using GTA3Save x1 = CreateSerializedCopy(x0, p, out byte[] data);
 
             AssertSavesAreEqual(x0, x1);
-            AssertCheckSumValid(data, p.FileType);
+            AssertCheckSumValid(data, p.FileLayout);
             Assert.Equal(GetSizeOfTestObject(x0, p), data.Length);
         }
 
         [Theory]
         [MemberData(nameof(TestFiles))]
-        public void RealData(FileType t, string filename)
+        public void RealData(FileLayout t, string filename)
         {
             string path = TestData.GetTestDataPath(Game.GTA3, t, filename);
 
@@ -86,11 +86,11 @@ namespace GTASaveData.GTA3.Tests
             using GTA3Save x1 = CreateSerializedCopy(x0, x0.Params, out byte[] data);
 
             // Copy properties that don't actually get saved to the new buffer.
-            if (t.IsPS2)
+            if (t == GTA3Save.FileLayouts.PS2)
             {
                 x1.Title = x0.Title;
             }
-            if (!t.IsPC && !t.IsXbox)
+            if (t != GTA3Save.FileLayouts.PC && t != GTA3Save.FileLayouts.Xbox)
             {
                 x1.TimeStamp = x0.TimeStamp;
             }
@@ -101,8 +101,8 @@ namespace GTASaveData.GTA3.Tests
         }
 
         [Theory]
-        [MemberData(nameof(FileTypes))]
-        public void CopyConstructor(FileType t)
+        [MemberData(nameof(FileLayouts))]
+        public void CopyConstructor(FileLayout t)
         {
             GTA3SaveParams p = GTA3SaveParams.GetDefaults(t);
             GTA3Save x0 = GenerateTestObject(p);
@@ -114,7 +114,7 @@ namespace GTASaveData.GTA3.Tests
         [Fact]
         public void BlockBounds()
         {
-            FileType t = GTA3Save.FileTypes.PC;
+            FileLayout t = GTA3Save.FileLayouts.PC;
             string path = TestData.GetTestDataPath(Game.GTA3, t, "CAT2");
             byte[] data = File.ReadAllBytes(path);
 
@@ -157,9 +157,9 @@ namespace GTASaveData.GTA3.Tests
             Assert.Equal(x0, x1);
         }
 
-        private void AssertCheckSumValid(byte[] data, FileType t)
+        private void AssertCheckSumValid(byte[] data, FileLayout t)
         {
-            int sumOffset = (t.IsXbox) ? data.Length - 24 : data.Length - 4;
+            int sumOffset = (t == GTA3Save.FileLayouts.Xbox) ? data.Length - 24 : data.Length - 4;
             int calculatedSum = data.Take(sumOffset).Sum(x => x);
             int storedSum = BitConverter.ToInt32(data, sumOffset);
             Assert.Equal(calculatedSum, storedSum);

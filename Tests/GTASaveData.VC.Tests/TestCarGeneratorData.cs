@@ -6,14 +6,14 @@ namespace GTASaveData.VC.Tests
 {
     public class TestCarGeneratorData : Base<CarGeneratorData>
     {
-        public override CarGeneratorData GenerateTestObject(FileType format)
+        public override CarGeneratorData GenerateTestObject(VCSaveParams p)
         {
             Faker<CarGeneratorData> model = new Faker<CarGeneratorData>()
                 .RuleFor(x => x.NumberOfCarGenerators, f => f.Random.Int())
                 .RuleFor(x => x.NumberOfEnabledCarGenerators, f => f.Random.Int())
                 .RuleFor(x => x.ProcessCounter, f => f.Random.Byte())
                 .RuleFor(x => x.GenerateEvenIfPlayerIsCloseCounter, f => f.Random.Byte())
-                .RuleFor(x => x.CarGenerators, f => Generator.Array(CarGeneratorData.MaxNumCarGenerators, g => Generator.Generate<CarGenerator, TestCarGenerator>()));
+                .RuleFor(x => x.CarGenerators, f => Generator.Array(CarGeneratorData.MaxNumCarGenerators, g => Generator.Generate<CarGenerator, TestCarGenerator, VCSaveParams>()));
 
             return model.Generate();
         }

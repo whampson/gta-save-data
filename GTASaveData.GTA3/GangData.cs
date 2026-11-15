@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using GTASaveData.Interfaces;
+using GTASaveData.Helpers;
 
 namespace GTASaveData.GTA3
 {
@@ -53,18 +54,18 @@ namespace GTASaveData.GTA3
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            int size = GTA3Save.ReadBlockHeader(buf, out string tag);
+            int size = SaveHelper.ReadBlockHeader(buf, out string tag);
             Debug.Assert(tag == "GNG");
 
             Gangs = buf.ReadArray<Gang>(MaxNumGangs);
 
             Debug.Assert(buf.Offset == SizeOf<GangData>());
-            Debug.Assert(size == SizeOf<GangData>() - GTA3Save.BlockHeaderSize);
+            Debug.Assert(size == SizeOf<GangData>() - SaveHelper.BlockHeaderSize);
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            GTA3Save.WriteBlockHeader(buf, "GNG", SizeOf<GangData>() - GTA3Save.BlockHeaderSize);
+            SaveHelper.WriteBlockHeader(buf, "GNG", SizeOf<GangData>() - SaveHelper.BlockHeaderSize);
             buf.Write(Gangs, MaxNumGangs);
 
             Debug.Assert(buf.Offset == SizeOf<GangData>());

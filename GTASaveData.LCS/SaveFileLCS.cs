@@ -9,16 +9,20 @@ namespace GTASaveData.LCS
 {
     public class LCSSaveParams : SerializationParams
     {
-        public FileType FileType { get; set; }
+        [JsonIgnore] public bool IsMobile => IsMobile32 || IsMobile64;
+        [JsonIgnore] public bool IsMobile32 => FileLayout == LCSSave.FileLayouts.Mobile32;
+        [JsonIgnore] public bool IsMobile64 => FileLayout == LCSSave.FileLayouts.Mobile64;
+        [JsonIgnore] public bool IsPS2 => FileLayout == LCSSave.FileLayouts.PS2;
+        [JsonIgnore] public bool IsPSP => FileLayout == LCSSave.FileLayouts.PSP;
 
-        public static LCSSaveParams GetDefaults(FileType t)
+        public static LCSSaveParams GetDefaults(FileLayout t)
         {
-            bool isValid = LCSSave.FileTypes.GetAll().Any(x => x == t);
+            bool isValid = t.IsOneOf(LCSSave.FileLayouts.GetAll());
             if (!isValid)
                 return null;
 
             LCSSaveParams p = new LCSSaveParams() {
-                FileType = t,
+                FileLayout = t,
                 PaddingType = PaddingScheme.Skip,
                 BigEndian = false,
             };
@@ -35,12 +39,10 @@ namespace GTASaveData.LCS
         Stats
     }
 
-    public class LCSSave : SaveFile<LCSSaveParams>,
+    public class LCSSave : SaveFileStories<LCSSaveParams>,
         IEquatable<LCSSave>, IDeepClonable<LCSSave>
     {
         private const int SizeOfGameInBytes = 0x19000;
-
-        private int m_checkSum;
 
         private SimpleVariables m_simpleVars;
         private ScriptData m_scripts;
@@ -48,11 +50,11 @@ namespace GTASaveData.LCS
         private PlayerInfo m_playerInfo;
         private Stats m_stats;
 
-        public FileType FileType
-        {
-            get { return Params.FileType; }
-            set { Params.FileType = value; OnPropertyChanged(); }
-        }
+        [JsonIgnore] public bool IsPS2 => Params.IsPS2;
+        [JsonIgnore] public bool IsPSP => Params.IsPSP;
+        [JsonIgnore] public bool IsMobile => Params.IsMobile;
+        [JsonIgnore] public bool IsMobile32 => Params.IsMobile32;
+        [JsonIgnore] public bool IsMobile64 => Params.IsMobile64;
 
         public SimpleVariables SimpleVars
         {
@@ -84,13 +86,13 @@ namespace GTASaveData.LCS
             set { m_stats = value; OnPropertyChanged(); }
         }
 
-        public static LCSSave LoadFromFile(string path, FileType t)
+        public static LCSSave LoadFromFile(string path, FileLayout t)
         {
             if (path == null) throw new ArgumentNullException(nameof(path));
 
-            if (t == FileType.Default)
+            if (t == FileLayout.Default)
             {
-                if (!TryGetFileType<LCSSave>(path, out t))
+                if (!TryGetFileLayout<LCSSave>(path, out t))
                 {
                     throw new InvalidDataException("Unable to detect file type!");
                 }
@@ -102,11 +104,11 @@ namespace GTASaveData.LCS
             return LoadFromFile<LCSSave>(path, p, out _);
         }
 
-        public static bool TryLoadFromFile(string path, FileType t, out LCSSave saveData)
+        public static bool TryLoadFromFile(string path, FileLayout t, out LCSSave saveData)
         {
-            if (t == FileType.Default)
+            if (t == FileLayout.Default)
             {
-                if (!TryGetFileType<LCSSave>(path, out t))
+                if (!TryGetFileLayout<LCSSave>(path, out t))
                 {
                     throw new InvalidDataException("Unable to detect file type!");
                 }
@@ -118,9 +120,9 @@ namespace GTASaveData.LCS
             return TryLoadFromFile(path, p, out saveData);
         }
 
-        public static bool TryGetFileType(string path, out FileType t)
+        public static bool TryGetFileLayout(string path, out FileLayout t)
         {
-            return TryGetFileType<LCSSave>(path, out t);
+            return TryGetFileLayout<LCSSave>(path, out t);
         }
 
         public LCSSave()
@@ -143,52 +145,6 @@ namespace GTASaveData.LCS
             Stats = new Stats(other.Stats);
         }
 
-        private int ReadDataBlock<T>(DataBuffer file, string tag, out T obj)
-            where T : SaveDataObject, new()
-        {
-            int oldMark = file.Mark();
-
-            string savedTag = file.ReadString(4);
-            if (savedTag != tag)
-                throw new InvalidDataException($"Invalid block tag: expected '{tag}', got '{savedTag}'.");
-
-            int size = file.ReadInt32();
-            if (file.Position + size >= file.Length)
-                throw new EndOfStreamException("Unexpected end of file.");
-
-            obj = file.ReadObject<T>();
-
-            file.Align4();
-            int totalSize = file.Offset;
-
-            file.MarkedPosition = oldMark;
-            return totalSize;
-        }
-
-        private int WriteDataBlock<T>(DataBuffer file, string tag, T obj)
-            where T : SaveDataObject
-        {
-            int size = Serializer.Write(obj, Params, out byte[] data, out bool[] indeterminateMask);
-            int sizeAligned = Align4(size);
-
-            int oldMark = file.Mark();
-            int dataOffset = file.Position + 8;
-
-            file.Write(tag, length: 4, zeroTerminate: false);
-            file.Write(size);
-            file.Write(data);
-            file.MarkNotSaved(dataOffset, indeterminateMask);
-
-            file.Align4();
-            int totalSize = file.Offset;
-
-            Debug.Assert(totalSize == sizeAligned + 8);
-            m_checkSum += file.GetBytesFromMark().Sum(x => x);
-
-            file.MarkedPosition = oldMark;
-            return totalSize;
-        }
-
         protected override void Load(DataBuffer file)
         {
             int totalSize = 0;
@@ -204,7 +160,7 @@ namespace GTASaveData.LCS
             totalSize += Align4(ReadDataBlock(file, "STAT", out Stats stat));
             Stats = stat;
 
-            if (FileType.IsPS2)
+            if (IsPS2)
             {
                 file.Skip(SizeOfGameInBytes - totalSize);
             }
@@ -213,7 +169,7 @@ namespace GTASaveData.LCS
         protected override void Save(DataBuffer file)
         {
             int totalSize = 0;
-            m_checkSum = 0;
+            CheckSum = 0;
 
             totalSize += Align4(WriteDataBlock(file, "SIMP", SimpleVars));
             totalSize += Align4(WriteDataBlock(file, "SRPT", Scripts));
@@ -221,22 +177,22 @@ namespace GTASaveData.LCS
             totalSize += Align4(WriteDataBlock(file, "PLYR", PlayerInfo));
             totalSize += Align4(WriteDataBlock(file, "STAT", Stats));
 
-            if (FileType.IsPS2)
+            if (IsPS2)
             {
                 int oldMark = file.Mark();
 
                 totalSize += file.Pad(SizeOfGameInBytes - totalSize - 4);
 
-                m_checkSum += file.GetBytesFromMark().Sum(x => x);
+                CheckSum += file.GetBytesFromMark().Sum(x => x);
                 file.MarkNotSaved(sizeof(uint));
-                totalSize += file.Write(m_checkSum);
+                totalSize += file.Write(CheckSum);
                 Debug.Assert(totalSize == SizeOfGameInBytes);
 
                 file.MarkedPosition = oldMark;
             }
         }
 
-        protected override bool DetectFileType(byte[] data, out FileType fmt)
+        protected override bool DetectFileLayout(byte[] data, out FileLayout fmt)
         {
             const int SimpSizePS2 = 0xF8;
             const int SimpSizePSP = 0xBC;
@@ -268,28 +224,28 @@ namespace GTASaveData.LCS
 
                 if (simpSize == SimpSizePS2)
                 {
-                    fmt = FileTypes.PS2;
+                    fmt = FileLayouts.PS2;
                     return true;
                 }
                 if (simpSize == SimpSizePSP)
                 {
-                    fmt = FileTypes.PSP;
+                    fmt = FileLayouts.PSP;
                     return true;
                 }
                 if (runningScriptSize == RunningScript.Size32)
                 {
-                    fmt = FileTypes.Mobile32;
+                    fmt = FileLayouts.Mobile32;
                     return true;
                 }
                 if (runningScriptSize == RunningScript.Size64)
                 {
-                    fmt = FileTypes.Mobile64;
+                    fmt = FileLayouts.Mobile64;
                     return true;
                 }
             }
 
         DetectionFailed:
-            fmt = FileType.Default;
+            fmt = FileLayout.Default;
             return false;
         }
 
@@ -304,7 +260,7 @@ namespace GTASaveData.LCS
                 size += Align4(SizeOf(PlayerInfo, param)) + 8;
                 size += Align4(SizeOf(Stats, param)) + 8;
 
-                if (param.FileType.IsPS2) size += (SizeOfGameInBytes - size);
+                if (param.IsPS2) size += (SizeOfGameInBytes - size);
 
                 return size;
             }
@@ -335,50 +291,42 @@ namespace GTASaveData.LCS
             return new LCSSave(this);
         }
 
-        public static class FileTypes
+        public static class FileLayouts
         {
-            public static readonly FileType Mobile32 = new FileType(
-                "Mobile32", FileTypeFlags.Mobile32
-            );
+            public static readonly FileLayout Mobile32 = new FileLayout(nameof(Mobile32));
 
-            public static readonly FileType Mobile64 = new FileType(
-                "Mobile64", FileTypeFlags.Mobile64
-            );
+            public static readonly FileLayout Mobile64 = new FileLayout(nameof(Mobile64));
 
-            public static readonly FileType PS2 = new FileType(
-                "PS2", FileTypeFlags.PS2
-            );
+            public static readonly FileLayout PS2 = new FileLayout(nameof(PS2));
 
-            public static readonly FileType PSP = new FileType(
-                "PSP", FileTypeFlags.PSP
-            );
+            public static readonly FileLayout PSP = new FileLayout(nameof(PSP));
 
-            public static FileType[] GetAll()
+            public static FileLayout[] GetAll()
             {
-                return new FileType[] { Mobile32, Mobile64, PS2, PSP };
+                return new FileLayout[] { Mobile32, Mobile64, PS2, PSP };
             }
 
             /// <summary>
-            /// Gets the set of <see cref="Platform"/>s that can produce the given file type.
+            /// Gets the set of <see cref="Platform"/>s that can produce the given file layout.
             /// </summary>
             /// <remarks>
             /// The mobile save layouts (<see cref="Mobile32"/> and <see cref="Mobile64"/>) are
             /// shared by Android and iOS, so both report as compatible with both platforms.
             /// </remarks>
-            public static Platform[] GetCompatiblePlatforms(FileType fileType)
+            public static Platform[] GetCompatiblePlatforms(FileLayout fileLayout)
             {
-                if (fileType == Mobile32 || fileType == Mobile64) return new[] { Platform.Android, Platform.iOS };
-                if (fileType == PS2) return new[] { Platform.PS2 };
-                if (fileType == PSP) return new[] { Platform.PSP };
+                if (fileLayout == Mobile32 || fileLayout == Mobile64) return new[] { Platform.Android, Platform.iOS };
+                if (fileLayout == PS2) return new[] { Platform.PS2 };
+                if (fileLayout == PSP) return new[] { Platform.PSP };
                 return new Platform[0];
             }
 
             /// <summary>
-            /// Gets a value indicating whether the given file type is compatible with the given platform.
+            /// Gets a value indicating whether the given file layout is compatible with the given platform.
             /// </summary>
-            public static bool IsCompatibleWith(FileType fileType, Platform platform)
+            public static bool IsCompatibleWith(FileLayout fileLayout, Platform platform)
             {
-                return GetCompatiblePlatforms(fileType).Any(p => p == platform);
+                return GetCompatiblePlatforms(fileLayout).Any(p => p == platform);
             }
         }
     }

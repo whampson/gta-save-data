@@ -9,20 +9,18 @@ namespace GTASaveData.IV
 {
     public class GTA4SaveParams : SerializationParams
     {
-        public FileType FileType { get; set; }
-
         // TODO: add custom params here!
 
-        public static GTA4SaveParams GetDefaults(FileType t)
+        public static GTA4SaveParams GetDefaults(FileLayout t)
         {
-            bool isValid = GTA4Save.FileTypes.GetAll().Any(x => x == t);
+            bool isValid = t.IsOneOf(GTA4Save.FileLayouts.GetAll());
             if (!isValid)
             {
                 return null;
             }
 
-            GTA4SaveParams p = new GTA4SaveParams() { FileType = t };
-            if (t.IsXbox || t.IsPS3)
+            GTA4SaveParams p = new GTA4SaveParams() { FileLayout = t };
+            if (t == GTA4Save.FileLayouts.Xbox360 || t == GTA4Save.FileLayouts.PS3)
             {
                 p.BigEndian = true;
             }
@@ -57,12 +55,6 @@ namespace GTASaveData.IV
         private DateTime m_timestamp; // not saved in file
         private ObservableArray<Block> m_blockData;
 
-        public FileType FileType
-        {
-            get { return Params.FileType; }
-            set { Params.FileType = value; OnPropertyChanged(); }
-        }
-
         public SaveHeader Header
         {
             get { return m_header; }
@@ -92,13 +84,13 @@ namespace GTASaveData.IV
             set { m_blockData[(int) BlockId.Pickups] = value; OnPropertyChanged(); }
         }
 
-        public static GTA4Save LoadFromFile(string path, FileType t)
+        public static GTA4Save LoadFromFile(string path, FileLayout t)
         {
             if (path == null) throw new ArgumentNullException(nameof(path));
 
-            if (t == FileType.Default)
+            if (t == FileLayout.Default)
             {
-                if (!TryGetFileType<GTA4Save>(path, out t))
+                if (!TryGetFileLayout<GTA4Save>(path, out t))
                 {
                     throw new InvalidDataException("Unable to detect file type!");
                 }
@@ -110,11 +102,11 @@ namespace GTASaveData.IV
             return LoadFromFile<GTA4Save>(path, p, out _);
         }
 
-        public static bool TryLoadFromFile(string path, FileType t, out GTA4Save saveData)
+        public static bool TryLoadFromFile(string path, FileLayout t, out GTA4Save saveData)
         {
-            if (t == FileType.Default)
+            if (t == FileLayout.Default)
             {
-                if (!TryGetFileType<GTA4Save>(path, out t))
+                if (!TryGetFileLayout<GTA4Save>(path, out t))
                 {
                     throw new InvalidDataException("Unable to detect file type!");
                 }
@@ -126,9 +118,9 @@ namespace GTASaveData.IV
             return TryLoadFromFile(path, p, out saveData);
         }
 
-        public static bool TryGetFileType(string path, out FileType t)
+        public static bool TryGetFileLayout(string path, out FileLayout t)
         {
-            return TryGetFileType<GTA4Save>(path, out t);
+            return TryGetFileLayout<GTA4Save>(path, out t);
         }
 
         public GTA4Save()
@@ -160,7 +152,7 @@ namespace GTASaveData.IV
             string tag = file.ReadString(4);
             Debug.Assert(tag == "SAVE");
 
-            if (FileType.IsWindows)
+            if (FileLayout == GTA4Save.FileLayouts.PC)
             {
                 head.LastMissionPassedName = file.ReadString(128, unicode: true);
             }
@@ -204,7 +196,7 @@ namespace GTASaveData.IV
             throw new NotImplementedException();        // TODO
         }
 
-        protected override bool DetectFileType(byte[] data, out FileType t)
+        protected override bool DetectFileLayout(byte[] data, out FileLayout t)
         {
             int pSaveHeader = data.FindFirst("SAVE".GetAsciiBytes()) - 12;
             int pConsoleHeader = data.FindFirst("CON ".GetAsciiBytes());
@@ -216,7 +208,7 @@ namespace GTASaveData.IV
 
             using (DataBuffer buf = new DataBuffer(data))
             {
-                t = FileType.Default;
+                t = FileLayout.Default;
                 Console.WriteLine($"pSaveHeader={pSaveHeader}");
 
                 buf.Seek(pSaveHeader);
@@ -225,14 +217,14 @@ namespace GTASaveData.IV
                 {
                     buf.BigEndian = true;
                     t = pConsoleHeader >= 0
-                        ? FileTypes.Xbox360
-                        : FileTypes.PS3;
+                        ? FileLayouts.Xbox360
+                        : FileLayouts.PS3;
 
                     // TODO: further distinguish X360 and PS3
                 }
                 else if (version == 0x39)   // PC save
                 {
-                    t = FileTypes.PC;
+                    t = FileLayouts.PC;
                 }
 
                 int[] pBlocks = data.FindAll("BLOCK".GetAsciiBytes()).ToArray();
@@ -245,7 +237,7 @@ namespace GTASaveData.IV
             }
 
         Invalid:
-            t = FileType.Default;
+            t = FileLayout.Default;
             return false;
         }
 
@@ -279,26 +271,23 @@ namespace GTASaveData.IV
             return new GTA4Save(this);
         }
 
-        public static class FileTypes
+        public static class FileLayouts
         {
-            public static readonly FileType PC = new FileType(
-                nameof(PC),
-                GameVersionId.Windows
+            public static readonly FileLayout PC = new FileLayout(
+                nameof(PC)
             );
 
-            public static readonly FileType PS3 = new FileType(
-                nameof(PS3),
-                GameVersionId.PS3
+            public static readonly FileLayout PS3 = new FileLayout(
+                nameof(PS3)
             );
 
-            public static readonly FileType Xbox360 = new FileType(
-                nameof(Xbox360),
-                GameVersionId.Xbox
+            public static readonly FileLayout Xbox360 = new FileLayout(
+                nameof(Xbox360)
             );
 
-            public static FileType[] GetAll()
+            public static FileLayout[] GetAll()
             {
-                return new FileType[] { PC, PS3, Xbox360 };
+                return new FileLayout[] { PC, PS3, Xbox360 };
             }
         }
     }

@@ -63,42 +63,48 @@ namespace GTASaveData.VC
             Unknown = other.Unknown;
         }
 
-        protected override void ReadData(DataBuffer buf, FileType fmt)
+        protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
+            var p = (VCSaveParams) prm;
+
             Type = (WeaponType) buf.ReadInt32();
             State = (WeaponState) buf.ReadInt32();
             AmmoInClip = buf.ReadUInt32();
             AmmoTotal = buf.ReadUInt32();
             Timer = buf.ReadUInt32();
-            if (!fmt.IsPS2)
+            if (!p.IsPS2)
             {
                 // TODO: confirm this is !PS2
                 Unknown = buf.ReadBool();
                 buf.ReadBytes(3);
             }
 
-            Debug.Assert(buf.Offset == SizeOf<Weapon>(fmt));
+            Debug.Assert(buf.Offset == SizeOf<Weapon>(prm));
         }
 
-        protected override void WriteData(DataBuffer buf, FileType fmt)
+        protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
+            var p = (VCSaveParams) prm;
+
             buf.Write((uint) Type);
             buf.Write((uint) State);
             buf.Write(AmmoInClip);
             buf.Write(AmmoTotal);
             buf.Write(Timer);
-            if (!fmt.IsPS2)
+            if (!p.IsPS2)
             {
                 buf.Write(Unknown);
                 buf.Write(new byte[3]);
             }
 
-            Debug.Assert(buf.Offset == SizeOf<Weapon>(fmt));
+            Debug.Assert(buf.Offset == SizeOf<Weapon>(prm));
         }
 
-        protected override int GetSize(FileType fmt)
+        protected override int GetSize(SerializationParams prm)
         {
-            if (fmt.IsPS2)
+            var p = (VCSaveParams) prm;
+
+            if (p.IsPS2)
             {
                 return 20;
             }

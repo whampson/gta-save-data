@@ -11,7 +11,7 @@ namespace GTASaveData.LCS.Tests
         public override SimpleVariables GenerateTestObject(LCSSaveParams p)
         {
             Faker<SimpleVariables> model = new Faker<SimpleVariables>()
-                .RuleFor(x => x.LastMissionPassedName, f => (p.FileType.IsMobile64 || p.FileType.IsMobile32) ? Generator.Words(f, SimpleVariables.MaxMissionPassedNameLength - 1) : "")
+                .RuleFor(x => x.LastMissionPassedName, f => (p.IsMobile64 || p.IsMobile32) ? Generator.Words(f, SimpleVariables.MaxMissionPassedNameLength - 1) : "")
                 .RuleFor(x => x.CurrentLevel, f => f.Random.Int())
                 .RuleFor(x => x.CurrentArea, f => f.Random.Int())
                 .RuleFor(x => x.Language, f => f.Random.Int())
@@ -42,29 +42,29 @@ namespace GTASaveData.LCS.Tests
                 .RuleFor(x => x.ShowSubtitles, f => f.Random.Bool())
                 .RuleFor(x => x.RadarMode, f => f.PickRandom<RadarMode>())
                 .RuleFor(x => x.BlurOn, f => f.Random.Bool())
-                .RuleFor(x => x.UseWideScreen, f => (p.FileType.IsPS2) ? f.Random.Bool() : false)
+                .RuleFor(x => x.UseWideScreen, f => (p.IsPS2) ? f.Random.Bool() : false)
                 .RuleFor(x => x.MusicVolume, f => f.Random.Int())
                 .RuleFor(x => x.SfxVolume, f => f.Random.Int())
                 .RuleFor(x => x.RadioStation, f => f.PickRandom<RadioStation>())
                 .RuleFor(x => x.StereoOutput, f => f.Random.Bool())
                 .RuleFor(x => x.PadMode, f => f.Random.Short())
                 .RuleFor(x => x.InvertLook, f => f.Random.Bool())
-                .RuleFor(x => x.UseVibration, f => (p.FileType.IsPS2) ? f.Random.Bool() : false)
-                .RuleFor(x => x.SwapNippleAndDPad, f => (!p.FileType.IsPS2) ? f.Random.Bool() : false)
+                .RuleFor(x => x.UseVibration, f => (p.IsPS2) ? f.Random.Bool() : false)
+                .RuleFor(x => x.SwapNippleAndDPad, f => (!p.IsPS2) ? f.Random.Bool() : false)
                 .RuleFor(x => x.HasPlayerCheated, f => f.Random.Bool())
                 .RuleFor(x => x.AllTaxisHaveNitro, f => f.Random.Bool())
                 .RuleFor(x => x.TargetIsOn, f => f.Random.Bool())
                 .RuleFor(x => x.TargetPosition, f => Generator.Vector2(f))
-                .RuleFor(x => x.TimeStamp, f => (p.FileType.IsPS2) ? new Date(Generator.DateTime(f)) : Date.MinValue)
-                .RuleFor(x => x.Unknown78hPS2, f => (p.FileType.IsPS2) ? f.Random.Int() : 0)
-                .RuleFor(x => x.Unknown7ChPS2, f => (p.FileType.IsPS2) ? f.Random.Int() : 0)
-                .RuleFor(x => x.Unknown90hPS2, f => (p.FileType.IsPS2) ? f.Random.Int() : 0);
+                .RuleFor(x => x.TimeStamp, f => (p.IsPS2) ? new Date(Generator.DateTime(f)) : Date.MinValue)
+                .RuleFor(x => x.Unknown78hPS2, f => (p.IsPS2) ? f.Random.Int() : 0)
+                .RuleFor(x => x.Unknown7ChPS2, f => (p.IsPS2) ? f.Random.Int() : 0)
+                .RuleFor(x => x.Unknown90hPS2, f => (p.IsPS2) ? f.Random.Int() : 0);
 
             return model.Generate();
         }
 
         [Theory]
-        [MemberData(nameof(FileFormats))]
+        [MemberData(nameof(FileLayouts))]
         public void RandomDataSerialization(LCSSaveParams p)
         {
             SimpleVariables x0 = GenerateTestObject(p);

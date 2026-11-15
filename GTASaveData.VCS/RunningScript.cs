@@ -8,7 +8,7 @@ using System.Linq;
 
 namespace GTASaveData.VCS
 {
-    public class RunningScript : SaveDataObject, IRunningScript,
+    public class RunningScript : SaveDataObject,
         IEquatable<RunningScript>, IDeepClonable<RunningScript>
     {
         public const int MaxNameLength = 8;
@@ -150,9 +150,6 @@ namespace GTASaveData.VCS
             set { m_unknown217h = value; OnPropertyChanged(); }
         }
 
-        IEnumerable<int> IRunningScript.Stack => m_stack;
-        IEnumerable<int> IRunningScript.Locals => m_localVariables;
-
         public RunningScript()
         {
             m_name = "noname";
@@ -219,7 +216,7 @@ namespace GTASaveData.VCS
             Locals[index] = value;
         }
 
-        protected override void ReadData(DataBuffer buf, FileType fmt)
+        protected override void ReadData(DataBuffer buf, SerializationParams p)
         {
             NextScriptPointer = buf.ReadUInt32();
             PrevScriptPointer = buf.ReadUInt32();
@@ -242,10 +239,10 @@ namespace GTASaveData.VCS
             Name = buf.ReadString(MaxNameLength);
             Field217h = buf.ReadByte();
 
-            Debug.Assert(buf.Offset == GetSize(fmt));
+            Debug.Assert(buf.Offset == GetSize(p));
         }
 
-        protected override void WriteData(DataBuffer buf, FileType fmt)
+        protected override void WriteData(DataBuffer buf, SerializationParams p)
         {
             buf.Write(NextScriptPointer);
             buf.Write(PrevScriptPointer);
@@ -268,10 +265,10 @@ namespace GTASaveData.VCS
             buf.Write(Name, MaxNameLength);
             buf.Write(Field217h);
 
-            Debug.Assert(buf.Offset == GetSize(fmt));
+            Debug.Assert(buf.Offset == GetSize(p));
         }
 
-        protected override int GetSize(FileType fmt)
+        protected override int GetSize(SerializationParams p)
         {
             return 0x218;
         }

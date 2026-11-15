@@ -9,7 +9,7 @@ namespace GTASaveData.LCS.Tests
     {
         public override RunningScript GenerateTestObject(LCSSaveParams p)
         {
-            bool is64 = p.FileType.IsMobile64;
+            bool is64 = p.IsMobile64;
             Faker<RunningScript> model = new Faker<RunningScript>()
                 .RuleFor(x => x.NextScriptPointer, f => is64 ? f.Random.ULong() : f.Random.UInt())
                 .RuleFor(x => x.PrevScriptPointer, f => is64 ? f.Random.ULong() : f.Random.UInt())
@@ -37,7 +37,7 @@ namespace GTASaveData.LCS.Tests
         }
 
         [Theory]
-        [MemberData(nameof(FileFormats))]
+        [MemberData(nameof(FileLayouts))]
         public void RandomDataSerialization(LCSSaveParams p)
         {
             RunningScript x0 = GenerateTestObject(p);

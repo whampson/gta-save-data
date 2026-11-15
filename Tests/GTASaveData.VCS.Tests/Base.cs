@@ -3,27 +3,27 @@ using TestFramework;
 
 namespace GTASaveData.VCS.Tests
 {
-    public abstract class Base<T> : SaveDataObjectTestBase<T>
+    public abstract class Base<T> : SaveDataObjectTestBase<T, VCSSaveParams>
         where T : SaveDataObject, new()
     {
-        public static IEnumerable<object[]> FileFormats => new[]
+        public static IEnumerable<object[]> FileLayouts => new[]
         {
-            new object[] { SaveFileVCS.FileFormats.PS2 },
-            new object[] { SaveFileVCS.FileFormats.PSP },
+            new object[] { VCSSaveParams.GetDefaults(SaveFileVCS.FileLayouts.PS2) },
+            new object[] { VCSSaveParams.GetDefaults(SaveFileVCS.FileLayouts.PSP) },
         };
 
         public static IEnumerable<object[]> TestFiles => new[]
         {
-             new object[] { SaveFileVCS.FileFormats.PS2, "PHI_A02" },
-             new object[] { SaveFileVCS.FileFormats.PS2, "DIA_C05" },
-             new object[] { SaveFileVCS.FileFormats.PS2, "LAN_C04" },
-             new object[] { SaveFileVCS.FileFormats.PSP, "DIA_C04" },
-             new object[] { SaveFileVCS.FileFormats.PSP, "DIA_C05" },
-             new object[] { SaveFileVCS.FileFormats.PSP, "DIA_C05 2" },
-             new object[] { SaveFileVCS.FileFormats.PSP, "DIA_C05 3" },
-             new object[] { SaveFileVCS.FileFormats.PSP, "JER_A01" },
-             new object[] { SaveFileVCS.FileFormats.PSP, "JER_A03" },
-             new object[] { SaveFileVCS.FileFormats.PSP, "LAN_B06" },
+             new object[] { SaveFileVCS.FileLayouts.PS2, "PHI_A02" },
+             new object[] { SaveFileVCS.FileLayouts.PS2, "DIA_C05" },
+             new object[] { SaveFileVCS.FileLayouts.PS2, "LAN_C04" },
+             new object[] { SaveFileVCS.FileLayouts.PSP, "DIA_C04" },
+             new object[] { SaveFileVCS.FileLayouts.PSP, "DIA_C05" },
+             new object[] { SaveFileVCS.FileLayouts.PSP, "DIA_C05 2" },
+             new object[] { SaveFileVCS.FileLayouts.PSP, "DIA_C05 3" },
+             new object[] { SaveFileVCS.FileLayouts.PSP, "JER_A01" },
+             new object[] { SaveFileVCS.FileLayouts.PSP, "JER_A03" },
+             new object[] { SaveFileVCS.FileLayouts.PSP, "LAN_B06" },
         };
     }
 }

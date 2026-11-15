@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Diagnostics;
 using GTASaveData.Interfaces;
+using GTASaveData.Types;
 
 namespace GTASaveData.VC
 {
@@ -163,15 +164,17 @@ namespace GTASaveData.VC
             EndOfLifeTime = other.EndOfLifeTime;
         }
 
-        protected override void ReadData(DataBuffer buf, FileType fmt)
+        protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
+            var p = (VCSaveParams) prm;
+
             ModelIndex = buf.ReadInt16();
             Handle = buf.ReadInt32();
             Matrix = buf.ReadStruct<CompressedMatrix>().Decompress();
-            if ((fmt.IsPS2 && fmt.IsJapanese) || !fmt.IsPS2) buf.Skip(4);
+            if ((p.IsPS2 && p.IsJapanese) || !p.IsPS2) buf.Skip(4);
             UprootLimit = buf.ReadFloat();
             ObjectMatrix = buf.ReadStruct<CompressedMatrix>().Decompress();
-            if ((fmt.IsPS2 && fmt.IsJapanese) || !fmt.IsPS2) buf.Skip(4);
+            if ((p.IsPS2 && p.IsJapanese) || !p.IsPS2) buf.Skip(4);
             CreatedBy = (ObjectCreatedBy) buf.ReadByte();
             IsPickup = buf.ReadBool();
             IsPickupInShop = buf.ReadBool();
@@ -187,20 +190,21 @@ namespace GTASaveData.VC
             CollisionDamageEffect = buf.ReadByte();
             SpecialCollisionResponseCases = buf.ReadByte();
             EndOfLifeTime = buf.ReadUInt32();
-            LoadEntityFlags(buf, fmt);
-
-            Debug.Assert(buf.Offset == SizeOf<PhysicalObject>(fmt));
+            LoadEntityFlags(buf, prm);
+            Debug.Assert(buf.Offset == SizeOf<PhysicalObject>(prm));
         }
 
-        protected override void WriteData(DataBuffer buf, FileType fmt)
+        protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
+            var p = (VCSaveParams) prm;
+
             buf.Write(ModelIndex);
             buf.Write(Handle);
             buf.Write(Matrix.Compress());
-            if ((fmt.IsPS2 && fmt.IsJapanese) || !fmt.IsPS2) buf.Skip(4);
+            if ((p.IsPS2 && p.IsJapanese) || !p.IsPS2) buf.Skip(4);
             buf.Write(UprootLimit);
             buf.Write(ObjectMatrix.Compress());
-            if ((fmt.IsPS2 && fmt.IsJapanese) || !fmt.IsPS2) buf.Skip(4);
+            if ((p.IsPS2 && p.IsJapanese) || !p.IsPS2) buf.Skip(4);
             buf.Write((byte) CreatedBy);
             buf.Write(IsPickup);
             buf.Write(IsPickupInShop);
@@ -216,15 +220,16 @@ namespace GTASaveData.VC
             buf.Write(CollisionDamageEffect);
             buf.Write(SpecialCollisionResponseCases);
             buf.Write(EndOfLifeTime);
-            SaveEntityFlags(buf, fmt);
-
-            Debug.Assert(buf.Offset == SizeOf<PhysicalObject>(fmt));
+            SaveEntityFlags(buf, prm);
+            Debug.Assert(buf.Offset == SizeOf<PhysicalObject>(prm));
         }
 
-        protected override int GetSize(FileType fmt)
+        protected override int GetSize(SerializationParams prm)
         {
-            if (fmt.IsPS2 && !fmt.IsJapanese) return 0x50;
-            if (fmt.IsiOS) return 0x56;
+            var p = (VCSaveParams) prm;
+
+            if (p.IsPS2 && !p.IsJapanese) return 0x50;
+            if (p.IsiOS) return 0x56;
             return 0x58;
         }
 

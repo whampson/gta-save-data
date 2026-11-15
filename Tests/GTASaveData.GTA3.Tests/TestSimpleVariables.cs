@@ -17,7 +17,7 @@ namespace GTASaveData.GTA3.Tests
 
             Faker<SimpleVariables> model = new Faker<SimpleVariables>()
                 .RuleFor(x => x.LastMissionPassedName, f => (!isPS2) ? Generator.Words(f, p.LastMissionPassedNameLength - 1) : "")
-                .RuleFor(x => x.TimeStamp, f => (isPC || isXbox) ? new SystemTime(Generator.Date(f)) : SystemTime.MinValue)
+                .RuleFor(x => x.TimeStamp, f => (isPC || isXbox) ? new SystemTime(Generator.DateTime(f)) : SystemTime.MinValue)
                 .RuleFor(x => x.SizeOfGameInBytes, f => (isPS2JP) ? 0x31400 : 0x31401)
                 .RuleFor(x => x.CurrentLevel, f => f.PickRandom<Level>())
                 .RuleFor(x => x.CameraPosition, f => Generator.Vector3(f))
@@ -48,7 +48,7 @@ namespace GTASaveData.GTA3.Tests
                 .RuleFor(x => x.Language, f => (isPS2) ? f.PickRandom<Language>() : default)
                 .RuleFor(x => x.UseWideScreen, f => (isPS2) ? f.Random.Bool() : default)
                 .RuleFor(x => x.Trails, f => (isPS2) ? f.Random.Bool() : default)
-                .RuleFor(x => x.CompileDateAndTime, f => new Date(Generator.Date(f)))
+                .RuleFor(x => x.CompileDateAndTime, f => new Date(Generator.DateTime(f)))
                 .RuleFor(x => x.WeatherTypeInList, f => f.Random.Int())
                 .RuleFor(x => x.CameraModeInCar, f => f.PickRandom<CameraMode>())
                 .RuleFor(x => x.CameraModeOnFoot, f => f.PickRandom<CameraMode>())
@@ -58,8 +58,8 @@ namespace GTASaveData.GTA3.Tests
         }
 
         [Theory]
-        [MemberData(nameof(FileTypes))]
-        public void RandomDataSerialization(FileType t)
+        [MemberData(nameof(FileLayouts))]
+        public void RandomDataSerialization(FileLayout t)
         {
             GTA3SaveParams p = GTA3SaveParams.GetDefaults(t);
             SimpleVariables x0 = GenerateTestObject(p);
@@ -108,8 +108,8 @@ namespace GTASaveData.GTA3.Tests
         }
 
         [Theory]
-        [MemberData(nameof(FileTypes))]
-        public void CopyConstructor(FileType t)
+        [MemberData(nameof(FileLayouts))]
+        public void CopyConstructor(FileLayout t)
         {
             GTA3SaveParams p = GTA3SaveParams.GetDefaults(t);
             SimpleVariables x0 = GenerateTestObject(p);

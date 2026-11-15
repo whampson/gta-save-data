@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using GTASaveData.Interfaces;
+using GTASaveData.Helpers;
 
 namespace GTASaveData.GTA3
 {
@@ -46,17 +47,17 @@ namespace GTASaveData.GTA3
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            int size = GTA3Save.ReadBlockHeader(buf, out string tag);
+            int size = SaveHelper.ReadBlockHeader(buf, out string tag);
             Debug.Assert(tag == "RDR");
             RadarBlips = buf.ReadArray<RadarBlip>(MaxNumRadarBlips);
 
-            Debug.Assert(buf.Offset == size + GTA3Save.BlockHeaderSize);
-            Debug.Assert(size == SizeOf<RadarData>() - GTA3Save.BlockHeaderSize);
+            Debug.Assert(buf.Offset == size + SaveHelper.BlockHeaderSize);
+            Debug.Assert(size == SizeOf<RadarData>() - SaveHelper.BlockHeaderSize);
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            GTA3Save.WriteBlockHeader(buf, "RDR", SizeOf<RadarData>() - GTA3Save.BlockHeaderSize);
+            SaveHelper.WriteBlockHeader(buf, "RDR", SizeOf<RadarData>() - SaveHelper.BlockHeaderSize);
             buf.Write(RadarBlips, MaxNumRadarBlips);
 
             Debug.Assert(buf.Offset == SizeOf<RadarData>());

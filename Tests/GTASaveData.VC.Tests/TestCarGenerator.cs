@@ -6,7 +6,7 @@ namespace GTASaveData.VC.Tests
 {
     public class TestCarGenerator : Base<CarGenerator>
     {
-        public override CarGenerator GenerateTestObject(FileType format)
+        public override CarGenerator GenerateTestObject(VCSaveParams p)
         {
             Faker<CarGenerator> model = new Faker<CarGenerator>()
                 .RuleFor(x => x.Model, f => f.Random.Int())

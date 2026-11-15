@@ -1,4 +1,5 @@
 ﻿using Bogus;
+using GTASaveData.Types;
 using TestFramework;
 using Xunit;
 
@@ -6,16 +7,16 @@ namespace GTASaveData.VC.Tests
 {
     public class TestSimpleVariables : Base<SimpleVariables>
     {
-        public override SimpleVariables GenerateTestObject(FileType format)
+        public override SimpleVariables GenerateTestObject(VCSaveParams p)
         {
-            int nameLength = (format.IsMobile) ? SimpleVariables.MaxMissionPassedNameLengthMobile : SimpleVariables.MaxMissionPassedNameLength;
+            int nameLength = (p.IsMobile) ? SimpleVariables.MaxMissionPassedNameLengthMobile : SimpleVariables.MaxMissionPassedNameLength;
             Faker<SimpleVariables> model = new Faker<SimpleVariables>()
-                .RuleFor(x => x.SaveVersionNumber, f => (format.IsMobile) ? f.Random.Int() : 0)
+                .RuleFor(x => x.SaveVersionNumber, f => (p.IsMobile) ? f.Random.Int() : 0)
                 .RuleFor(x => x.LastMissionPassedName, f => Generator.UnicodeString(f, nameLength - 1))
-                .RuleFor(x => x.TimeStamp, f => (format.IsPC) ? new SystemTime(Generator.Date(f)) : SystemTime.MinValue)
+                .RuleFor(x => x.TimeStamp, f => (p.IsPC) ? new SystemTime(Generator.DateTime(f)) : SystemTime.MinValue)
                 .RuleFor(x => x.CurrLevel, f => f.PickRandom<Level>())
                 .RuleFor(x => x.CameraPosition, f => Generator.Vector3(f))
-                .RuleFor(x => x.SteamMagicNumber, (format.IsPC && format.FlagSteam) ? SimpleVariables.SteamMagic : 0)
+                .RuleFor(x => x.SteamMagicNumber, (p.IsPC && p.IsSteam) ? SimpleVariables.SteamMagic : 0)
                 .RuleFor(x => x.MillisecondsPerGameMinute, f => f.Random.Int())
                 .RuleFor(x => x.LastClockTick, f => f.Random.UInt())
                 .RuleFor(x => x.GameClockHours, f => f.Random.Byte())
@@ -48,11 +49,11 @@ namespace GTASaveData.VC.Tests
         }
 
         [Theory]
-        [MemberData(nameof(FileFormats))]
-        public void RandomDataSerialization(FileType format)
+        [MemberData(nameof(FileLayouts))]
+        public void RandomDataSerialization(VCSaveParams p)
         {
-            SimpleVariables x0 = GenerateTestObject(format);
-            SimpleVariables x1 = CreateSerializedCopy(x0, format, out byte[] data);
+            SimpleVariables x0 = GenerateTestObject(p);
+            SimpleVariables x1 = CreateSerializedCopy(x0, p, out byte[] data);
 
             Assert.Equal(x0.SaveVersionNumber, x1.SaveVersionNumber);
             Assert.Equal(x0.LastMissionPassedName, x1.LastMissionPassedName);
@@ -89,7 +90,7 @@ namespace GTASaveData.VC.Tests
             Assert.Equal(x0.RadioStationPositionList, x1.RadioStationPositionList);
 
             Assert.Equal(x0, x1);
-            Assert.Equal(GetSizeOfTestObject(x0, format), data.Length);
+            Assert.Equal(GetSizeOfTestObject(x0, p), data.Length);
         }
 
         [Fact]

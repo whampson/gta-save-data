@@ -1,15 +1,16 @@
 ﻿using GTASaveData.Extensions;
 using GTASaveData.Interfaces;
+using GTASaveData.Types;
 using System;
-using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
 
 namespace GTASaveData.VC
 {
     /// <summary>
     /// Represents a saved <i>Grand Theft Auto: Vice City</i> game.
     /// </summary>
-    public class SaveFileVC : SaveFileGTA3VC, ISaveFile,
+    public class SaveFileVC : SaveFileGTA3VC<VCSaveParams>, ISaveFile,
         IEquatable<SaveFileVC>, IDeepClonable<SaveFileVC>
     {
         public const int MaxNumPaddingBlocks = 4;
@@ -185,71 +186,156 @@ namespace GTASaveData.VC
             set { m_pedType = value; OnPropertyChanged(); }
         }
 
-        public override string Title
+        public string Title
         {
             get { return SimpleVars.LastMissionPassedName; }
             set { SimpleVars.LastMissionPassedName = value; OnPropertyChanged(); }
         }
 
-        public override DateTime TimeStamp
+        public DateTime TimeStamp
         {
             get { return (DateTime) SimpleVars.TimeStamp; }
             set { SimpleVars.TimeStamp = new SystemTime(value); OnPropertyChanged(); }
         }
 
-        bool ISaveFile.HasSimpleVariables => true;
-        bool ISaveFile.HasScriptData => false;      // TODO
-        bool ISaveFile.HasGarageData => false;      // TODO
-        bool ISaveFile.HasCarGenerators => true;    // TODO
-        bool ISaveFile.HasPlayerInfo => false;      // TODO
-        bool ISaveFile.HasStats => true;
-
-        ISimpleVariables ISaveFile.SimpleVars => SimpleVars;
-        IScriptData ISaveFile.ScriptData => throw new NotImplementedException();
-        IGarageData ISaveFile.GarageData => throw new NotImplementedException();
-        ICarGeneratorData ISaveFile.CarGenerators => CarGenerators;
-        IPlayerInfo ISaveFile.PlayerInfo => throw new NotImplementedException();
-        IStats ISaveFile.Stats => Stats;
-
-        IReadOnlyList<ISaveDataObject> ISaveFile.Blocks => new List<SaveDataObject>()
+        public static bool TryGetFileLayout(string path, out FileLayout t)
         {
-            SimpleVars,
-            Scripts,
-            PedPool,
-            Garages,
-            GameLogic,
-            Vehicles,
-            Objects,
-            Paths,
-            Cranes,
-            Pickups,
-            PhoneInfo,
-            RestartPoints,
-            RadarBlips,
-            Zones,
-            Gangs,
-            CarGenerators,
-            ParticleObjects,
-            AudioScriptObjects,
-            ScriptPaths,
-            PlayerInfo,
-            Stats,
-            SetPieces,
-            Streaming,
-            PedTypeInfo
-        };
+            if (File.Exists(path))
+            {
+                FileInfo info = new FileInfo(path);
+                if (info.Length > MaxFileSize)
+                {
+                    goto Fail;
+                }
+
+                byte[] data = File.ReadAllBytes(path);
+                return TryGetFileLayout(data, out t);
+            }
+
+        Fail:
+            t = FileLayout.Default;
+            return false;
+        }
+
+        public static bool TryGetFileLayout(byte[] buf, out FileLayout t)
+        {
+            return new SaveFileVC().DetectFileLayout(buf, out t);
+        }
+
+        public static bool TryLoad(string path, out SaveFileVC saveFile)
+        {
+            return TryLoad(path, FileLayout.Default, out saveFile);
+        }
+
+        public static bool TryLoad(string path, FileLayout t, out SaveFileVC saveFile)
+        {
+            if (path == null) throw new ArgumentNullException(nameof(path));
+
+            try
+            {
+                saveFile = Load(path, t);
+                return true;
+            }
+            catch (Exception e)
+            {
+                if (!(e is InvalidDataException && e is SerializationException))
+                {
+                    throw;
+                }
+            }
+
+            saveFile = null;
+            return false;
+        }
+
+        public static bool TryLoad(string path, VCSaveParams param, out SaveFileVC saveFile)
+        {
+            if (path == null) throw new ArgumentNullException(nameof(path));
+            if (param == null) throw new ArgumentNullException(nameof(param));
+
+            try
+            {
+                saveFile = Load(path, param);
+                return true;
+            }
+            catch (Exception e)
+            {
+                if (!(e is InvalidDataException && e is SerializationException))
+                {
+                    throw;
+                }
+            }
+
+            saveFile = null;
+            return false;
+        }
+
+        public static bool TryLoad(byte[] buf, VCSaveParams param, out SaveFileVC saveFile)
+        {
+            if (buf == null) throw new ArgumentNullException(nameof(buf));
+            if (param == null) throw new ArgumentNullException(nameof(param));
+
+            try
+            {
+                saveFile = Load(buf, param);
+                return true;
+            }
+            catch (Exception e)
+            {
+                if (!(e is InvalidDataException && e is SerializationException))
+                {
+                    throw;
+                }
+            }
+
+            saveFile = null;
+            return false;
+        }
 
         public static SaveFileVC Load(string path)
         {
-            return Load<SaveFileVC>(path);
+            return Load(path, FileLayout.Default);
         }
 
-        public static SaveFileVC Load(string path, FileType fmt)
+        public static SaveFileVC Load(string path, FileLayout t)
         {
-            return Load<SaveFileVC>(path, fmt);
+            if (path == null) throw new ArgumentNullException(nameof(path));
+
+            if (t == FileLayout.Default)
+            {
+                if (!TryGetFileLayout(path, out t))
+                {
+                    throw new InvalidDataException("Unable to detect file type!");      // TODO: strings.resx
+                }
+            }
+
+            VCSaveParams param = VCSaveParams.GetDefaults(t)
+                ?? throw new InvalidDataException($"Invalid file type! ({t})");
+
+            return LoadFromFile<SaveFileVC>(path, param, out _);
+        }
+
+        public static SaveFileVC Load(string path, VCSaveParams param)
+        {
+            if (path == null) throw new ArgumentNullException(nameof(path));
+            if (param == null) throw new ArgumentNullException(nameof(param));
+
+            return LoadFromFile<SaveFileVC>(path, param, out _);
+        }
+
+        public static SaveFileVC Load(byte[] buf, VCSaveParams param)
+        {
+            if (buf == null) throw new ArgumentNullException(nameof(buf));
+            if (param == null) throw new ArgumentNullException(nameof(param));
+
+            SaveFileVC s = new SaveFileVC { Params = param };
+            Serializer.Read(s, buf, param);
+
+            return s;
         }
 
         public SaveFileVC()
+            : base(Game.VC)
         {
             SimpleVars = new SimpleVariables();
             Scripts = new Dummy();
@@ -278,6 +364,7 @@ namespace GTASaveData.VC
         }
 
         public SaveFileVC(SaveFileVC other)
+            : base(Game.VC)
         {
             SimpleVars = new SimpleVariables(other.SimpleVars);
             Scripts = new Dummy(other.Scripts);
@@ -310,30 +397,30 @@ namespace GTASaveData.VC
             int dataSize = 0;
 
             dataSize += FillWorkBuffer(file);
-            SimpleVars = WorkBuff.ReadObject<SimpleVariables>(FileType);
-            Scripts = GetWithBuffer<Dummy>();
-            dataSize += FillWorkBuffer(file); PedPool = Get<PedPool>();
-            dataSize += FillWorkBuffer(file); Garages = GetWithBuffer<Dummy>();
-            dataSize += FillWorkBuffer(file); GameLogic = GetWithBuffer<Dummy>();
-            dataSize += FillWorkBuffer(file); Vehicles = GetWithBuffer<Dummy>();
-            dataSize += FillWorkBuffer(file); Objects = Get<ObjectPool>();
-            dataSize += FillWorkBuffer(file); Paths = GetWithBuffer<Dummy>();
-            dataSize += FillWorkBuffer(file); Cranes = GetWithBuffer<Dummy>();
-            dataSize += FillWorkBuffer(file); Pickups = GetWithBuffer<Dummy>();
-            dataSize += FillWorkBuffer(file); PhoneInfo = GetWithBuffer<Dummy>();
-            dataSize += FillWorkBuffer(file); RestartPoints = GetWithBuffer<Dummy>();
-            dataSize += FillWorkBuffer(file); RadarBlips = GetWithBuffer<Dummy>();
-            dataSize += FillWorkBuffer(file); Zones = GetWithBuffer<Dummy>();
-            dataSize += FillWorkBuffer(file); Gangs = GetWithBuffer<Dummy>();
-            dataSize += FillWorkBuffer(file); CarGenerators = Get<CarGeneratorData>();
-            dataSize += FillWorkBuffer(file); ParticleObjects = GetWithBuffer<Dummy>();
-            dataSize += FillWorkBuffer(file); AudioScriptObjects = GetWithBuffer<Dummy>();
-            dataSize += FillWorkBuffer(file); ScriptPaths = GetWithBuffer<Dummy>();
-            dataSize += FillWorkBuffer(file); PlayerInfo = GetWithBuffer<Dummy>();
-            dataSize += FillWorkBuffer(file); Stats = Get<Stats>();
-            dataSize += FillWorkBuffer(file); SetPieces = GetWithBuffer<Dummy>();
-            dataSize += FillWorkBuffer(file); Streaming = GetWithBuffer<Dummy>();
-            dataSize += FillWorkBuffer(file); PedTypeInfo = GetWithBuffer<Dummy>();
+            SimpleVars = WorkBuff.ReadObject<SimpleVariables>();
+            Scripts = ReadBlock<Dummy>();
+            dataSize += FillWorkBuffer(file); PedPool = ReadBlock<PedPool>();
+            dataSize += FillWorkBuffer(file); Garages = ReadBlock<Dummy>();
+            dataSize += FillWorkBuffer(file); GameLogic = ReadBlock<Dummy>();
+            dataSize += FillWorkBuffer(file); Vehicles = ReadBlock<Dummy>();
+            dataSize += FillWorkBuffer(file); Objects = ReadBlock<ObjectPool>();
+            dataSize += FillWorkBuffer(file); Paths = ReadBlock<Dummy>();
+            dataSize += FillWorkBuffer(file); Cranes = ReadBlock<Dummy>();
+            dataSize += FillWorkBuffer(file); Pickups = ReadBlock<Dummy>();
+            dataSize += FillWorkBuffer(file); PhoneInfo = ReadBlock<Dummy>();
+            dataSize += FillWorkBuffer(file); RestartPoints = ReadBlock<Dummy>();
+            dataSize += FillWorkBuffer(file); RadarBlips = ReadBlock<Dummy>();
+            dataSize += FillWorkBuffer(file); Zones = ReadBlock<Dummy>();
+            dataSize += FillWorkBuffer(file); Gangs = ReadBlock<Dummy>();
+            dataSize += FillWorkBuffer(file); CarGenerators = ReadBlock<CarGeneratorData>();
+            dataSize += FillWorkBuffer(file); ParticleObjects = ReadBlock<Dummy>();
+            dataSize += FillWorkBuffer(file); AudioScriptObjects = ReadBlock<Dummy>();
+            dataSize += FillWorkBuffer(file); ScriptPaths = ReadBlock<Dummy>();
+            dataSize += FillWorkBuffer(file); PlayerInfo = ReadBlock<Dummy>();
+            dataSize += FillWorkBuffer(file); Stats = ReadBlock<Stats>();
+            dataSize += FillWorkBuffer(file); SetPieces = ReadBlock<Dummy>();
+            dataSize += FillWorkBuffer(file); Streaming = ReadBlock<Dummy>();
+            dataSize += FillWorkBuffer(file); PedTypeInfo = ReadBlock<Dummy>();
 
             // Skip over padding
             int numPaddingBlocks = 0;
@@ -360,38 +447,38 @@ namespace GTASaveData.VC
             CheckSum = 0;
             SimpleVars.SizeOfGameInBytes = DataSize + 1;
 
-            WorkBuff.Write(SimpleVars, FileType);
-            Put(Scripts); dataSize += FlushWorkBuffer(file);
-            Put(PedPool); dataSize += FlushWorkBuffer(file);
-            Put(Garages); dataSize += FlushWorkBuffer(file);
-            Put(GameLogic); dataSize += FlushWorkBuffer(file);
-            Put(Vehicles); dataSize += FlushWorkBuffer(file);
-            Put(Objects); dataSize += FlushWorkBuffer(file);
-            Put(Paths); dataSize += FlushWorkBuffer(file);
-            Put(Cranes); dataSize += FlushWorkBuffer(file);
-            Put(Pickups); dataSize += FlushWorkBuffer(file);
-            Put(PhoneInfo); dataSize += FlushWorkBuffer(file);
-            Put(RestartPoints); dataSize += FlushWorkBuffer(file);
-            Put(RadarBlips); dataSize += FlushWorkBuffer(file);
-            Put(Zones); dataSize += FlushWorkBuffer(file);
-            Put(Gangs); dataSize += FlushWorkBuffer(file);
-            Put(CarGenerators); dataSize += FlushWorkBuffer(file);
-            Put(ParticleObjects); dataSize += FlushWorkBuffer(file);
-            Put(AudioScriptObjects); dataSize += FlushWorkBuffer(file);
-            Put(ScriptPaths); dataSize += FlushWorkBuffer(file);
-            Put(PlayerInfo); dataSize += FlushWorkBuffer(file);
-            Put(Stats); dataSize += FlushWorkBuffer(file);
-            Put(SetPieces); dataSize += FlushWorkBuffer(file);
-            Put(Streaming); dataSize += FlushWorkBuffer(file);
-            Put(PedTypeInfo); dataSize += FlushWorkBuffer(file);
+            WorkBuff.Write(SimpleVars);
+            WriteBlock(Scripts); dataSize += FlushWorkBuffer(file);
+            WriteBlock(PedPool); dataSize += FlushWorkBuffer(file);
+            WriteBlock(Garages); dataSize += FlushWorkBuffer(file);
+            WriteBlock(GameLogic); dataSize += FlushWorkBuffer(file);
+            WriteBlock(Vehicles); dataSize += FlushWorkBuffer(file);
+            WriteBlock(Objects); dataSize += FlushWorkBuffer(file);
+            WriteBlock(Paths); dataSize += FlushWorkBuffer(file);
+            WriteBlock(Cranes); dataSize += FlushWorkBuffer(file);
+            WriteBlock(Pickups); dataSize += FlushWorkBuffer(file);
+            WriteBlock(PhoneInfo); dataSize += FlushWorkBuffer(file);
+            WriteBlock(RestartPoints); dataSize += FlushWorkBuffer(file);
+            WriteBlock(RadarBlips); dataSize += FlushWorkBuffer(file);
+            WriteBlock(Zones); dataSize += FlushWorkBuffer(file);
+            WriteBlock(Gangs); dataSize += FlushWorkBuffer(file);
+            WriteBlock(CarGenerators); dataSize += FlushWorkBuffer(file);
+            WriteBlock(ParticleObjects); dataSize += FlushWorkBuffer(file);
+            WriteBlock(AudioScriptObjects); dataSize += FlushWorkBuffer(file);
+            WriteBlock(ScriptPaths); dataSize += FlushWorkBuffer(file);
+            WriteBlock(PlayerInfo); dataSize += FlushWorkBuffer(file);
+            WriteBlock(Stats); dataSize += FlushWorkBuffer(file);
+            WriteBlock(SetPieces); dataSize += FlushWorkBuffer(file);
+            WriteBlock(Streaming); dataSize += FlushWorkBuffer(file);
+            WriteBlock(PedTypeInfo); dataSize += FlushWorkBuffer(file);
 
             int numPaddingBlocks = 0;
             for (int i = 0; i < MaxNumPaddingBlocks; i++)
             {
                 size = (SimpleVars.SizeOfGameInBytes - dataSize - 1) & 0x7FFFFFFC;
-                if (size > GetWorkBufferSize())
+                if (size > Params.WorkBufferSize)
                 {
-                    size = GetWorkBufferSize();
+                    size = Params.WorkBufferSize;
                 }
                 if (size > 4)
                 {
@@ -412,7 +499,7 @@ namespace GTASaveData.VC
             Debug.WriteLine("Save successful!");
         }
 
-        protected override bool DetectFileType(byte[] data, out FileType fmt)
+        protected override bool DetectFileLayout(byte[] data, out FileLayout t)
         {
             // TODO: PS2, Xbox
 
@@ -435,12 +522,12 @@ namespace GTASaveData.VC
             {
                 if (scrOffset == 0xEC)
                 {
-                    fmt = FileFormats.PC;
+                    t = FileLayouts.PC;
                     return true;
                 }
                 else if (scrOffset == 0xF0)
                 {
-                    fmt = FileFormats.PC_Steam;
+                    t = FileLayouts.PC_Steam;
                     return true;
                 }
             }
@@ -460,64 +547,56 @@ namespace GTASaveData.VC
             {
                 if (sizeOfPlayerPed == 0x754)
                 {
-                    fmt = FileFormats.iOS;
+                    t = FileLayouts.iOS;
                     return true;
                 }
                 else if (sizeOfPlayerPed == 0x75C)
                 {
-                    fmt = FileFormats.Android;
+                    t = FileLayouts.Android;
                     return true;
                 }
             }
 
         DetectionFailed:
-            fmt = FileType.Default;
+            t = FileLayout.Default;
             return false;
         }
 
-        protected override int GetWorkBufferSize()
+        protected override int GetSize(SerializationParams prm)
         {
-            if (FileType.IsMobile)
-            {
-                return 0x10000;
-            }
+            var p = (VCSaveParams) prm;
 
-            return 55000;
-        }
-
-        protected override int GetSize(FileType fmt)
-        {
             int size = 0;
 
             // data blocks
-            size += SizeOf(SimpleVars, fmt);
-            size += SizeOf(Scripts, fmt) + sizeof(int);
-            size += SizeOf(PedPool, fmt) + sizeof(int);
-            size += SizeOf(Garages, fmt) + sizeof(int);
-            size += SizeOf(GameLogic, fmt) + sizeof(int);
-            size += SizeOf(Vehicles, fmt) + sizeof(int);
-            size += SizeOf(Objects, fmt) + sizeof(int);
-            size += SizeOf(Paths, fmt) + sizeof(int);
-            size += SizeOf(Cranes, fmt) + sizeof(int);
-            size += SizeOf(Pickups, fmt) + sizeof(int);
-            size += SizeOf(PhoneInfo, fmt) + sizeof(int);
-            size += SizeOf(RestartPoints, fmt) + sizeof(int);
-            size += SizeOf(RadarBlips, fmt) + sizeof(int);
-            size += SizeOf(Zones, fmt) + sizeof(int);
-            size += SizeOf(Gangs, fmt) + sizeof(int);
-            size += SizeOf(CarGenerators, fmt) + sizeof(int);
-            size += SizeOf(ParticleObjects, fmt) + sizeof(int);
-            size += SizeOf(AudioScriptObjects, fmt) + sizeof(int);
-            size += SizeOf(ScriptPaths, fmt) + sizeof(int);
-            size += SizeOf(PlayerInfo, fmt) + sizeof(int);
-            size += SizeOf(Stats, fmt) + sizeof(int);
-            size += SizeOf(SetPieces, fmt) + sizeof(int);
-            size += SizeOf(Streaming, fmt) + sizeof(int);
-            size += SizeOf(PedTypeInfo, fmt) + sizeof(int);
+            size += SizeOf(SimpleVars, prm);
+            size += SizeOf(Scripts, prm) + sizeof(int);
+            size += SizeOf(PedPool, prm) + sizeof(int);
+            size += SizeOf(Garages, prm) + sizeof(int);
+            size += SizeOf(GameLogic, prm) + sizeof(int);
+            size += SizeOf(Vehicles, prm) + sizeof(int);
+            size += SizeOf(Objects, prm) + sizeof(int);
+            size += SizeOf(Paths, prm) + sizeof(int);
+            size += SizeOf(Cranes, prm) + sizeof(int);
+            size += SizeOf(Pickups, prm) + sizeof(int);
+            size += SizeOf(PhoneInfo, prm) + sizeof(int);
+            size += SizeOf(RestartPoints, prm) + sizeof(int);
+            size += SizeOf(RadarBlips, prm) + sizeof(int);
+            size += SizeOf(Zones, prm) + sizeof(int);
+            size += SizeOf(Gangs, prm) + sizeof(int);
+            size += SizeOf(CarGenerators, prm) + sizeof(int);
+            size += SizeOf(ParticleObjects, prm) + sizeof(int);
+            size += SizeOf(AudioScriptObjects, prm) + sizeof(int);
+            size += SizeOf(ScriptPaths, prm) + sizeof(int);
+            size += SizeOf(PlayerInfo, prm) + sizeof(int);
+            size += SizeOf(Stats, prm) + sizeof(int);
+            size += SizeOf(SetPieces, prm) + sizeof(int);
+            size += SizeOf(Streaming, prm) + sizeof(int);
+            size += SizeOf(PedTypeInfo, prm) + sizeof(int);
 
             // padding blocks
             int numRemaining = DataSize - size;
-            int numPadding = (numRemaining / (GetWorkBufferSize() - sizeof(int))) + 1;
+            int numPadding = (numRemaining / (p.WorkBufferSize - sizeof(int))) + 1;
             size += numRemaining;
 
             // "outer" block sizes
@@ -572,41 +651,26 @@ namespace GTASaveData.VC
             return new SaveFileVC(this);
         }
 
-        public static class FileFormats
+        /// <summary>
+        /// Supported <see cref="FileLayout"/>s for Vice City saves.
+        /// </summary>
+        public static class FileLayouts
         {
-            public static readonly FileType Android = new FileType(
-                "Android", GameSystem.Android
-            );
+            public static readonly FileLayout Android = new FileLayout(nameof(Android));
 
-            public static readonly FileType iOS = new FileType(
-                "iOS", GameSystem.iOS
-            );
+            public static readonly FileLayout iOS = new FileLayout(nameof(iOS));
 
-            public static readonly FileType PC = new FileFormat(
-                "PC", "PC", "Windows (Retail Version), Mac OS",
-                GameSystem.Windows,
-                GameSystem.macOS
-            );
+            public static readonly FileLayout PC = new FileLayout(nameof(PC));
 
-            public static readonly FileType PC_Steam = new FileType(
-                "PC_Steam", "PC (Steam)", "Windows (Steam Version)",
-                FileTypeFlags.Steam,
-                GameSystem.Windows
-            );
+            public static readonly FileLayout PC_Steam = new FileLayout(nameof(PC_Steam));
 
-            public static readonly FileType PS2 = new FileType(
-                "PS2", "PS2", "PlayStation 2",
-                GameSystem.PS2
-            );
+            public static readonly FileLayout PS2 = new FileLayout(nameof(PS2));
 
-            public static readonly FileType Xbox = new FileType(
-                "Xbox",
-                GameSystem.Xbox
-            );
+            public static readonly FileLayout Xbox = new FileLayout(nameof(Xbox));
 
-            public static FileType[] GetAll()
+            public static FileLayout[] GetAll()
             {
-                return new FileType[] { Android, iOS, PC, PC_Steam, PS2, Xbox };
+                return new FileLayout[] { Android, iOS, PC, PC_Steam, PS2, Xbox };
             }
         }
     }

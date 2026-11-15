@@ -2,6 +2,7 @@
 using System.Diagnostics;
 using System.Linq;
 using GTASaveData.Interfaces;
+using GTASaveData.Helpers;
 
 namespace GTASaveData.GTA3
 {
@@ -105,7 +106,7 @@ namespace GTASaveData.GTA3
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            int size = GTA3Save.ReadBlockHeader(buf, out string tag);
+            int size = SaveHelper.ReadBlockHeader(buf, out string tag);
             Debug.Assert(tag == "RST");
 
             WastedRestartPoints = buf.ReadArray<RestartPoint>(MaxNumWastedRestarts);
@@ -120,13 +121,13 @@ namespace GTASaveData.GTA3
             OverrideHospitalLevel = (Level) buf.ReadByte();
             OverridePoliceStationLevel = (Level) buf.ReadByte();
 
-            Debug.Assert(buf.Offset == size + GTA3Save.BlockHeaderSize);
-            Debug.Assert(size == SizeOf<RestartData>() - GTA3Save.BlockHeaderSize);
+            Debug.Assert(buf.Offset == size + SaveHelper.BlockHeaderSize);
+            Debug.Assert(size == SizeOf<RestartData>() - SaveHelper.BlockHeaderSize);
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            GTA3Save.WriteBlockHeader(buf, "RST", SizeOf<RestartData>() - GTA3Save.BlockHeaderSize);
+            SaveHelper.WriteBlockHeader(buf, "RST", SizeOf<RestartData>() - SaveHelper.BlockHeaderSize);
 
             buf.Write(WastedRestartPoints, MaxNumWastedRestarts);
             buf.Write(BustedRestartPoints, MaxNumBustedRestarts);

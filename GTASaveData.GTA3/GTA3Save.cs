@@ -187,19 +187,19 @@ namespace GTASaveData.GTA3
             set { m_pedType = value; OnPropertyChanged(); }
         }
 
-        public override string Title
+        public string Title
         {
             get { return SimpleVars.LastMissionPassedName; }
             set { SimpleVars.LastMissionPassedName = value; OnPropertyChanged(); }
         }
 
-        public override DateTime TimeStamp
+        public DateTime TimeStamp
         {
             get { return (DateTime) SimpleVars.TimeStamp; }
             set { SimpleVars.TimeStamp = new SystemTime(value); OnPropertyChanged(); }
         }
 
-        public static bool TryGetFileType(string path, out FileType t)
+        public static bool TryGetFileLayout(string path, out FileLayout t)
         {
             if (File.Exists(path))
             {
@@ -210,25 +210,25 @@ namespace GTASaveData.GTA3
                 }
 
                 byte[] data = File.ReadAllBytes(path);
-                return TryGetFileType(data, out t);
+                return TryGetFileLayout(data, out t);
             }
 
         Fail:
-            t = FileType.Default;
+            t = FileLayout.Default;
             return false;
         }
 
-        public static bool TryGetFileType(byte[] buf, out FileType t)
+        public static bool TryGetFileLayout(byte[] buf, out FileLayout t)
         {
-            return new GTA3Save().DetectFileType(buf, out t);
+            return new GTA3Save().DetectFileLayout(buf, out t);
         }
 
         public static bool TryLoad(string path, out GTA3Save saveFile)
         {
-            return TryLoad(path, FileType.Default, out saveFile);
+            return TryLoad(path, FileLayout.Default, out saveFile);
         }
 
-        public static bool TryLoad(string path, FileType t, out GTA3Save saveFile)
+        public static bool TryLoad(string path, FileLayout t, out GTA3Save saveFile)
         {
             if (path == null) throw new ArgumentNullException(nameof(path));
 
@@ -295,29 +295,25 @@ namespace GTASaveData.GTA3
 
         public static GTA3Save Load(string path)
         {
-            return Load(path, FileType.Default);
+            return Load(path, FileLayout.Default);
         }
 
-        public static GTA3Save Load(string path, FileType t)
+        public static GTA3Save Load(string path, FileLayout t)
         {
             if (path == null) throw new ArgumentNullException(nameof(path));
 
-            if (t == FileType.Default)
+            if (t == FileLayout.Default)
             {
-                if (!TryGetFileType(path, out t))
+                if (!TryGetFileLayout(path, out t))
                 {
                     throw new InvalidDataException("Unable to detect file type!");      // TODO: strings.resx
                 }
             }
 
-            var s = new GTA3Save
-            {
-                Params = GTA3SaveParams.GetDefaults(t)
-                    ?? throw new InvalidDataException($"Invalid file type! ({t})")
-            };
-            s.LoadInternal(path);
+            GTA3SaveParams param = GTA3SaveParams.GetDefaults(t)
+                ?? throw new InvalidDataException($"Invalid file type! ({t})");
 
-            return s;
+            return LoadFromFile<GTA3Save>(path, param, out _);
         }
 
         public static GTA3Save Load(string path, GTA3SaveParams param)
@@ -325,10 +321,7 @@ namespace GTASaveData.GTA3
             if (path == null) throw new ArgumentNullException(nameof(path));
             if (param == null) throw new ArgumentNullException(nameof(param));
 
-            GTA3Save s = new GTA3Save { Params = param };
-            s.LoadInternal(path);
-
-            return s;
+            return LoadFromFile<GTA3Save>(path, param, out _);
         }
 
         public static GTA3Save Load(byte[] buf, GTA3SaveParams param)
@@ -337,7 +330,7 @@ namespace GTASaveData.GTA3
             if (param == null) throw new ArgumentNullException(nameof(param));
 
             GTA3Save s = new GTA3Save { Params = param };
-            s.LoadInternal(buf);
+            Serializer.Read(s, buf, param);
 
             return s;
         }
@@ -410,7 +403,7 @@ namespace GTASaveData.GTA3
             if (IsPS2)
             {
                 dataSize += FillWorkBuffer(file);
-                SimpleVars = WorkBuff.ReadObject<SimpleVariables>(Params);
+                SimpleVars = WorkBuff.ReadObject<SimpleVariables>();
                 Script = ReadBlock<ScriptBlock>();
                 PedPool = ReadBlock<PedPool>();
                 Garages = ReadBlock<GarageBlock>();
@@ -441,7 +434,7 @@ namespace GTASaveData.GTA3
             else
             {
                 dataSize += FillWorkBuffer(file);
-                SimpleVars = WorkBuff.ReadObject<SimpleVariables>(Params);
+                SimpleVars = WorkBuff.ReadObject<SimpleVariables>();
                 Script = ReadBlock<ScriptBlock>();
                 dataSize += FillWorkBuffer(file); PedPool = ReadBlock<PedPool>();
                 dataSize += FillWorkBuffer(file); Garages = ReadBlock<GarageBlock>();
@@ -504,7 +497,7 @@ namespace GTASaveData.GTA3
 
             if (IsPS2)
             {
-                WorkBuff.Write(SimpleVars, Params);
+                WorkBuff.Write(SimpleVars);
                 WriteBlock(Script);
                 WriteBlock(PedPool);
                 WriteBlock(Garages);
@@ -535,7 +528,7 @@ namespace GTASaveData.GTA3
             }
             else
             {
-                WorkBuff.Write(SimpleVars, Params);
+                WorkBuff.Write(SimpleVars);
                 WriteBlock(Script); dataSize += FlushWorkBuffer(file);
                 WriteBlock(PedPool); dataSize += FlushWorkBuffer(file);
                 WriteBlock(Garages); dataSize += FlushWorkBuffer(file);
@@ -685,7 +678,7 @@ namespace GTASaveData.GTA3
         {
             long mark = file.Position;
             int size = file.ReadInt32();
-            T block = file.ReadObject<T>(Params);
+            T block = file.ReadObject<T>();
 
             Debug.Assert(size + 4 == file.Position - mark);
 
@@ -702,19 +695,19 @@ namespace GTASaveData.GTA3
         private void LoadDE(DataBuffer file)
         {
             m_deHeader = file.ReadStruct<DEHeader>();
-            SimpleVars = file.ReadObject<SimpleVariables>(Params);
-            Script = file.ReadObject<ScriptBlock>(Params);
+            SimpleVars = file.ReadObject<SimpleVariables>();
+            Script = file.ReadObject<ScriptBlock>();
             PedPool = ReadBlockDE<PedPool>(file);
             Garages = ReadBlockDE<GarageBlock>(file);
 
             m_deBlocks = new List<Block>();
             for (int i = 3; i < 20; i++)
             {
-                m_deBlocks.Add(file.ReadObject<Block>(Params));
+                m_deBlocks.Add(file.ReadObject<Block>());
             }
-            
+
             m_dePadding = new PaddingBlock(file.Length - file.Position);
-            file.ReadObject(m_dePadding, Params);
+            file.ReadObject(m_dePadding);
         }
 
         private void SaveDE(DataBuffer file)
@@ -726,21 +719,21 @@ namespace GTASaveData.GTA3
             };
 
             file.Write(hdr);
-            file.Write(SimpleVars, Params);
-            file.Write(Script, Params);
+            file.Write(SimpleVars);
+            file.Write(Script);
             WriteBlockDE(file, PedPool);
             WriteBlockDE(file, Garages);
 
             foreach (var block in m_deBlocks)
             {
-                file.Write(block, Params);
+                file.Write(block);
             }
 
-            file.Write(m_dePadding, Params);
+            file.Write(m_dePadding);
 
             using MD5 md5 = MD5.Create();
             byte[] hashBytes = md5.ComputeHash(file.GetBuffer());
-            
+
             file.Seek(0);
             file.Write(m_deHeader.Field00h);
             file.Write(m_deHeader.Field04h);
@@ -772,7 +765,7 @@ namespace GTASaveData.GTA3
             }
         }
 
-        private bool DetectFileType(byte[] data, out FileType t)
+        protected override bool DetectFileLayout(byte[] data, out FileLayout t)
         {
             if (data.Length < 0x10000)
             {
@@ -800,24 +793,24 @@ namespace GTASaveData.GTA3
 
             if (saveSizeOffset == 0x28 + deTitleSize)
             {
-                t = FileTypes.PCDE;
+                t = FileLayouts.PCDE;
                 return true;
             }
             else if (scrOffset == 0xB0 && saveSizeOffset == 0x04)
             {
-                t = FileTypes.PS2AU;
+                t = FileLayouts.PS2AU;
                 return true;
             }
             else if (scrOffset == 0xB8)
             {
                 if (saveSizeOffsetJP == 0x04)
                 {
-                    t = FileTypes.PS2JP;
+                    t = FileLayouts.PS2JP;
                     return true;
                 }
                 else if (saveSizeOffset == 0x04)
                 {
-                    t = FileTypes.PS2;
+                    t = FileLayouts.PS2;
                     return true;
                 }
                 else if (saveSizeOffset == 0x34)
@@ -845,12 +838,12 @@ namespace GTASaveData.GTA3
             {
                 if (sizeOfPlayerPed == 0x63E)
                 {
-                    t = FileTypes.iOS;
+                    t = FileLayouts.iOS;
                     return true;
                 }
                 else if (sizeOfPlayerPed == 0x642)
                 {
-                    t = FileTypes.Android;
+                    t = FileLayouts.Android;
                     return true;
                 }
             }
@@ -858,25 +851,24 @@ namespace GTASaveData.GTA3
             {
                 if (sizeOfPlayerPed == 0x61A)
                 {
-                    t = FileTypes.PC;
+                    t = FileLayouts.PC;
                     return true;
                 }
                 else if (sizeOfPlayerPed == 0x61E)
                 {
-                    t = FileTypes.Xbox;
+                    t = FileLayouts.Xbox;
                     return true;
                 }
             }
 
         DetectionFailed:
-            t = FileType.Default;
+            t = FileLayout.Default;
             return false;
         }
 
         protected override int GetSize(SerializationParams prm)
         {
             var p = (GTA3SaveParams) prm;
-            var t = p.FileType;
 
             if (p.IsDE)
             {
@@ -916,14 +908,14 @@ namespace GTASaveData.GTA3
             size += numRemaining;
 
             // "outer" block sizes
-            if (t.IsPS2) size += sizeof(int) * (NumOuterBlocksPS2 + numPadding);
+            if (p.IsPS2) size += sizeof(int) * (NumOuterBlocksPS2 + numPadding);
             else size += sizeof(int) * (NumOuterBlocks + numPadding);
 
             // checksum
             size += sizeof(int);
-            
+
             // Xbox signature
-            if (t.IsXbox) size += XboxHelper.SignatureLength;
+            if (p.IsXbox) size += XboxHelper.SignatureLength;
 
             return size;
         }
@@ -969,55 +961,29 @@ namespace GTASaveData.GTA3
         }
 
         /// <summary>
-        /// Supported <see cref="FileType"/>s for GTA3 saves.
+        /// Supported <see cref="FileLayout"/>s for GTA3 saves.
         /// </summary>
-        public static class FileTypes
+        public static class FileLayouts
         {
-            public static readonly FileType Android = new FileType(
-                nameof(Android),
-                GameVersionId.Android
-            );
+            public static readonly FileLayout Android = new FileLayout(nameof(Android));
 
-            public static readonly FileType iOS = new FileType(
-                nameof(iOS),
-                GameVersionId.iOS
-            );
+            public static readonly FileLayout iOS = new FileLayout(nameof(iOS));
 
-            public static readonly FileType PC = new FileType(
-                nameof(PC),
-                GameVersionId.Windows
-            );
+            public static readonly FileLayout PC = new FileLayout(nameof(PC));
 
-            public static readonly FileType PCDE = new FileType(
-                nameof(PCDE),
-                GameVersionId.DefinitiveEdition
-            );
+            public static readonly FileLayout PCDE = new FileLayout(nameof(PCDE));
 
-            public static readonly FileType PS2 = new FileType(
-                nameof(PS2),
-                GameVersionId.PS2
-            );
+            public static readonly FileLayout PS2 = new FileLayout(nameof(PS2));
 
-            public static readonly FileType PS2AU = new FileType(
-                nameof(PS2AU),
-                GTA3SaveParams.FlagPS2AU,
-                GameVersionId.PS2
-            );
+            public static readonly FileLayout PS2AU = new FileLayout(nameof(PS2AU));
 
-            public static readonly FileType PS2JP = new FileType(
-                nameof(PS2JP),
-                GTA3SaveParams.FlagPS2JP,
-                GameVersionId.PS2
-            );
+            public static readonly FileLayout PS2JP = new FileLayout(nameof(PS2JP));
 
-            public static readonly FileType Xbox = new FileType(
-                nameof(Xbox),
-                GameVersionId.Xbox
-            );
+            public static readonly FileLayout Xbox = new FileLayout(nameof(Xbox));
 
-            public static FileType[] GetAll()
+            public static FileLayout[] GetAll()
             {
-                return new FileType[] { Android, iOS, PC, PCDE, PS2, PS2AU, PS2JP, Xbox };
+                return new FileLayout[] { Android, iOS, PC, PCDE, PS2, PS2AU, PS2JP, Xbox };
             }
         }
 

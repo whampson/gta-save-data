@@ -4,18 +4,8 @@ using System.ComponentModel;
 {
     /// <summary>
     /// Identifies the mission script (main.scm) that produced a save, as recorded
-    /// in <see cref="ScriptData.MainScriptSize"/>. This is a *separate* axis from
-    /// the <see cref="FileType"/>: the <see cref="FileType"/> describes the save-file
-    /// layout (pointer width), while <see cref="ScriptVersion"/> describes the script
-    /// content shipped with the game build.
+    /// in <see cref="ScriptData.MainScriptSize"/>.
     /// </summary>
-    /// <remarks>
-    /// The mobile platforms ship two distinct scripts that are independent of pointer
-    /// width: Android (32-bit *and* 64-bit) uses the <see cref="Android"/> script, while
-    /// iOS (32-bit *and* 64-bit) uses the <see cref="iOS"/> script. A 64-bit Android save
-    /// therefore has a <see cref="FileType"/> of <c>Mobile64</c> but a
-    /// <see cref="ScriptVersion"/> of <see cref="Android"/>.
-    /// </remarks>
     public enum ScriptVersion
     {
         Unknown,
@@ -80,10 +70,10 @@ using System.ComponentModel;
                 case MainScriptSizeAndroid: return ScriptVersion.Android;
                 case MainScriptSizeiOS: return ScriptVersion.iOS;
                 case MainScriptSizePS2: return ScriptVersion.PS2;
-                case MainScriptSizePSP105:
-                case MainScriptSizePSP300:
-                case MainScriptSizePSPJapan:
-                case MainScriptSizePSPUnk1:
+                case MainScriptSizePSP105: return ScriptVersion.PSP;
+                case MainScriptSizePSP300: return ScriptVersion.PSP;
+                case MainScriptSizePSPJapan: return ScriptVersion.PSP;
+                case MainScriptSizePSPUnk1: return ScriptVersion.PSP;
                 case MainScriptSizePSPUnk2: return ScriptVersion.PSP;
                 default: return ScriptVersion.Unknown;
             }
@@ -105,7 +95,7 @@ using System.ComponentModel;
                 case MainScriptSizePSP105: return GameVersion.PSP105;
                 case MainScriptSizePSP300: return GameVersion.PSP300;
                 case MainScriptSizePSPJapan: return GameVersion.PSPJapan;
-                case MainScriptSizePSPUnk1:
+                case MainScriptSizePSPUnk1: return GameVersion.PSPUnidentified;
                 case MainScriptSizePSPUnk2: return GameVersion.PSPUnidentified;
                 default: return GameVersion.Unknown;
             }

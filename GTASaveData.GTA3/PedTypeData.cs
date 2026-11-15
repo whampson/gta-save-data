@@ -2,6 +2,7 @@
 using System.Diagnostics;
 using System.Linq;
 using GTASaveData.Interfaces;
+using GTASaveData.Helpers;
 
 namespace GTASaveData.GTA3
 {
@@ -9,7 +10,7 @@ namespace GTASaveData.GTA3
         IEquatable<PedTypeData>, IDeepClonable<PedTypeData>
     {
         public const int NumPedTypes = 23;
-        
+
         private ObservableArray<PedType> m_pedTypes;
         public ObservableArray<PedType> PedTypes
         {
@@ -112,18 +113,18 @@ namespace GTASaveData.GTA3
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            int size = GTA3Save.ReadBlockHeader(buf, out string tag);
+            int size = SaveHelper.ReadBlockHeader(buf, out string tag);
             Debug.Assert(tag == "PTP");
 
             PedTypes = buf.ReadArray<PedType>(NumPedTypes);
 
             Debug.Assert(buf.Offset == SizeOf<PedTypeData>());
-            Debug.Assert(size == SizeOf<PedTypeData>() - GTA3Save.BlockHeaderSize);
+            Debug.Assert(size == SizeOf<PedTypeData>() - SaveHelper.BlockHeaderSize);
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            GTA3Save.WriteBlockHeader(buf, "PTP", SizeOf<PedTypeData>() - GTA3Save.BlockHeaderSize);
+            SaveHelper.WriteBlockHeader(buf, "PTP", SizeOf<PedTypeData>() - SaveHelper.BlockHeaderSize);
 
             buf.Write(PedTypes, NumPedTypes);
 

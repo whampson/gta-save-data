@@ -39,7 +39,7 @@ namespace Examples.GTA3
                 : throw new ArgumentOutOfRangeException(nameof(slotNum), "Slot number cannot be less than 1 or greater than 9.");
         }
 
-        public static string GetFileFromTestData(string name, FileType platform)
+        public static string GetFileFromTestData(string name, FileLayout platform)
         {
             return TestFramework.TestData.GetTestDataPath(Game.GTA3, platform, name);
         }

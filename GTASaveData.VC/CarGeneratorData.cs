@@ -3,11 +3,12 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using GTASaveData.Helpers;
 using GTASaveData.Interfaces;
 
 namespace GTASaveData.VC
 {
-    public class CarGeneratorData : SaveDataObject, ICarGeneratorData,
+    public class CarGeneratorData : SaveDataObject,
         IEquatable<CarGeneratorData>, IDeepClonable<CarGeneratorData>,
         IEnumerable<CarGenerator>
     {
@@ -58,14 +59,6 @@ namespace GTASaveData.VC
             set { CarGenerators[i] = value; OnPropertyChanged(); }
         }
 
-        ICarGenerator ICarGeneratorData.this[int index]
-        {
-            get { return CarGenerators[index]; }
-            set { CarGenerators[index] = (CarGenerator) value; OnPropertyChanged(); }
-        }
-
-        IEnumerable<ICarGenerator> ICarGeneratorData.CarGenerators => m_carGeneratorArray;
-
         public CarGeneratorData()
         {
             CarGenerators = ArrayHelper.CreateArray<CarGenerator>(MaxNumCarGenerators);
@@ -80,9 +73,10 @@ namespace GTASaveData.VC
             CarGenerators = ArrayHelper.DeepClone(other.CarGenerators);
         }
 
-        protected override void ReadData(DataBuffer buf, FileType fmt)
+        protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            int size = SaveFileGTA3VC.ReadBlockHeader(buf, "CGN");
+            int size = SaveHelper.ReadBlockHeader(buf, out string tag);
+            Debug.Assert(tag == "CGN");
 
             int infoSize = buf.ReadInt32();
             Debug.Assert(infoSize == CarGeneratorDataSize);
@@ -95,13 +89,13 @@ namespace GTASaveData.VC
             Debug.Assert(carGensSize == CarGeneratorArraySize);
             CarGenerators = buf.ReadArray<CarGenerator>(MaxNumCarGenerators);
 
-            Debug.Assert(buf.Offset == GetSize(fmt));
-            Debug.Assert(size == GetSize(fmt) - SaveFileGTA3VC.BlockHeaderSize);
+            Debug.Assert(buf.Offset == SizeOf<CarGeneratorData>());
+            Debug.Assert(size == SizeOf<CarGeneratorData>() - SaveHelper.BlockHeaderSize);
         }
 
-        protected override void WriteData(DataBuffer buf, FileType fmt)
+        protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            SaveFileGTA3VC.WriteBlockHeader(buf, "CGN", SizeOf<CarGeneratorData>() - SaveFileGTA3VC.BlockHeaderSize);
+            SaveHelper.WriteBlockHeader(buf, "CGN", SizeOf<CarGeneratorData>() - SaveHelper.BlockHeaderSize);
 
             buf.Write(CarGeneratorDataSize);
             buf.Write(NumberOfCarGenerators);
@@ -112,10 +106,10 @@ namespace GTASaveData.VC
             buf.Write(CarGeneratorArraySize);
             buf.Write(CarGenerators, MaxNumCarGenerators);
 
-            Debug.Assert(buf.Offset == GetSize(fmt));
+            Debug.Assert(buf.Offset == SizeOf<CarGeneratorData>());
         }
 
-        protected override int GetSize(FileType fmt)
+        protected override int GetSize(SerializationParams prm)
         {
             return 0x1FE8;
         }

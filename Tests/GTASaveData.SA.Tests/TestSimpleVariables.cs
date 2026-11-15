@@ -1,4 +1,5 @@
 ﻿using Bogus;
+using GTASaveData.Types;
 using TestFramework;
 using Xunit;
 
@@ -6,7 +7,7 @@ namespace GTASaveData.SA.Tests
 {
     public class TestSimpleVariables : Base<SimpleVariables>
     {
-        public override SimpleVariables GenerateTestObject(FileType format)
+        public override SimpleVariables GenerateTestObject(SASaveParams p)
         {
             Faker<SimpleVariables> model = new Faker<SimpleVariables>()
                 .RuleFor(x => x.VersionId, f => f.Random.UInt())
@@ -56,7 +57,7 @@ namespace GTASaveData.SA.Tests
                 .RuleFor(x => x.FrenchGame, f => f.Random.Bool())
                 .RuleFor(x => x.NastyGame, f => f.Random.Bool())
                 .RuleFor(x => x.CinematicCamMessagesLeftToDisplay, f => f.Random.Byte())
-                .RuleFor(x => x.TimeLastSaved, f => new SystemTime(Generator.Date(f)))
+                .RuleFor(x => x.TimeLastSaved, f => new SystemTime(Generator.DateTime(f)))
                 .RuleFor(x => x.TargetMarkerHandle, f => f.Random.Int())
                 .RuleFor(x => x.HasDisplayedPlayerQuitEnterCarHelpText, f => f.Random.Bool())
                 .RuleFor(x => x.AllTaxisHaveNitro, f => f.Random.Bool())
@@ -66,11 +67,11 @@ namespace GTASaveData.SA.Tests
         }
 
         [Theory]
-        [MemberData(nameof(FileFormats))]
-        public void Serialization(FileType format)
+        [MemberData(nameof(FileLayouts))]
+        public void Serialization(SASaveParams p)
         {
-            SimpleVariables x0 = GenerateTestObject(format);
-            SimpleVariables x1 = CreateSerializedCopy(x0, format, out byte[] data);
+            SimpleVariables x0 = GenerateTestObject(p);
+            SimpleVariables x1 = CreateSerializedCopy(x0, p, out byte[] data);
 
             Assert.Equal(x0.VersionId, x1.VersionId);
             Assert.Equal(x0.LastMissionPassedName, x1.LastMissionPassedName);
@@ -125,7 +126,7 @@ namespace GTASaveData.SA.Tests
             Assert.Equal(x0.AllTaxisHaveNitro, x1.AllTaxisHaveNitro);
             Assert.Equal(x0.ProstiutesPayYou, x1.ProstiutesPayYou);
             Assert.Equal(x0, x1);
-            Assert.Equal(GetSizeOfTestObject(x0, format), data.Length);
+            Assert.Equal(GetSizeOfTestObject(x0, p), data.Length);
         }
     }
 }

@@ -2,10 +2,11 @@
 using System.Diagnostics;
 using System.Numerics;
 using GTASaveData.Interfaces;
+using GTASaveData.Types;
 
 namespace GTASaveData.SA
 {
-    public class SimpleVariables : SaveDataObject, ISimpleVariables,
+    public class SimpleVariables : SaveDataObject,
         IEquatable<SimpleVariables>, IDeepClonable<SimpleVariables>
     {
         public const int MaxNameLength = 100;   // PC, not sure if different on other platforms
@@ -378,36 +379,6 @@ namespace GTASaveData.SA
             set { m_prostiutesPayYou = value; OnPropertyChanged(); }
         }
 
-        int ISimpleVariables.GameClockHours
-        {
-            get { return GameClockHours; }
-            set { GameClockHours = (byte) value; OnPropertyChanged(); }
-        }
-
-        int ISimpleVariables.GameClockMinutes
-        {
-            get { return GameClockMinutes; }
-            set { GameClockMinutes = (byte) value; OnPropertyChanged(); }
-        }
-
-        int ISimpleVariables.OldWeatherType
-        {
-            get { return (int) OldWeatherType; }
-            set { OldWeatherType = (WeatherType) value; OnPropertyChanged(); }
-        }
-
-        int ISimpleVariables.NewWeatherType
-        {
-            get { return (int) NewWeatherType; }
-            set { NewWeatherType = (WeatherType) value; OnPropertyChanged(); }
-        }
-
-        int ISimpleVariables.ForcedWeatherType
-        {
-            get { return (int) ForcedWeatherType; }
-            set { ForcedWeatherType = (WeatherType) value; OnPropertyChanged(); }
-        }
-
         public SimpleVariables()
         {
             LastMissionPassedName = "";
@@ -471,8 +442,10 @@ namespace GTASaveData.SA
             ProstiutesPayYou = other.ProstiutesPayYou;
         }
 
-        protected override void ReadData(DataBuffer buf, FileType fmt)
+        protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
+            SASaveParams p = (SASaveParams) prm;
+
             VersionId = buf.ReadUInt32();
             LastMissionPassedName = buf.ReadString(MaxNameLength);
             MissionPackGame = buf.ReadByte();
@@ -537,11 +510,13 @@ namespace GTASaveData.SA
             ProstiutesPayYou = buf.ReadBool();
             buf.Align4();
 
-            Debug.Assert(buf.Offset == GetSize(fmt));
+            Debug.Assert(buf.Offset == GetSize(p));
         }
 
-        protected override void WriteData(DataBuffer buf, FileType fmt)
+        protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
+            SASaveParams p = (SASaveParams) prm;
+
             buf.Write(VersionId);
             buf.Write(LastMissionPassedName, MaxNameLength);
             buf.Write(MissionPackGame);
@@ -606,12 +581,14 @@ namespace GTASaveData.SA
             buf.Write(ProstiutesPayYou);
             buf.Align4();
 
-            Debug.Assert(buf.Offset == GetSize(fmt));
+            Debug.Assert(buf.Offset == GetSize(p));
         }
 
-        protected override int GetSize(FileType fmt)
+        protected override int GetSize(SerializationParams prm)
         {
-            if (fmt.IsPC)
+            SASaveParams p = (SASaveParams) prm;
+
+            if (p.IsPC)
             {
                 return SizeOfSimpleVariablesPC;
             }

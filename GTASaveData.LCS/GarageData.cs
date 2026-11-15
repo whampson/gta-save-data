@@ -229,8 +229,8 @@ namespace GTASaveData.LCS
         {
             LCSSaveParams param = p as LCSSaveParams;
 
-            if (param.FileType.IsPS2) return 0x29C4;
-            if (param.FileType.IsPSP || param.FileType.IsMobile) return 0x25C4;
+            if (param.IsPS2) return 0x29C4;
+            if (param.IsPSP || param.IsMobile) return 0x25C4;
             throw SizeNotDefined(param);
         }
 

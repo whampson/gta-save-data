@@ -455,7 +455,7 @@ namespace GTASaveData.LCS
         {
             LCSSaveParams param = p as LCSSaveParams;
 
-            if (param.FileType.IsPS2)
+            if (param.IsPS2)
             {
                 m_type = (GarageType) buf.ReadByte();
                 m_state = (GarageState) buf.ReadByte();
@@ -515,7 +515,7 @@ namespace GTASaveData.LCS
 
                 Debug.Assert(buf.Offset == 0x100);
             }
-            else if (param.FileType.IsPSP)
+            else if (param.IsPSP)
             {
                 m_type = (GarageType) buf.ReadByte();
                 m_state = (GarageState) buf.ReadByte();
@@ -582,7 +582,7 @@ namespace GTASaveData.LCS
 
                 Debug.Assert(buf.Offset == 0xE0);
             }
-            else if (param.FileType.IsMobile)
+            else if (param.IsMobile)
             {
                 m_door1Pointer = buf.ReadUInt64();
                 m_door2Pointer = buf.ReadUInt64();
@@ -648,7 +648,7 @@ namespace GTASaveData.LCS
         {
             LCSSaveParams param = p as LCSSaveParams;
 
-            if (param.FileType.IsPS2)
+            if (param.IsPS2)
             {
                 buf.Write((byte) m_type);
                 buf.Write((byte) m_state);
@@ -707,7 +707,7 @@ namespace GTASaveData.LCS
 
                 Debug.Assert(buf.Offset == 0x100);
             }
-            else if (param.FileType.IsPSP)
+            else if (param.IsPSP)
             {
                 buf.Write((byte) m_type);
                 buf.Write((byte) m_state);
@@ -770,7 +770,7 @@ namespace GTASaveData.LCS
 
                 Debug.Assert(buf.Offset == 0xE0);
             }
-            else if (param.FileType.IsMobile)
+            else if (param.IsMobile)
             {
                 buf.Write(m_door1Pointer);
                 buf.Write(m_door2Pointer);
@@ -836,8 +836,8 @@ namespace GTASaveData.LCS
         {
             LCSSaveParams param = p as LCSSaveParams;
 
-            if (param.FileType.IsPS2) return 0x100;
-            if (param.FileType.IsPSP || param.FileType.IsMobile) return 0xE0;
+            if (param.IsPS2) return 0x100;
+            if (param.IsPSP || param.IsMobile) return 0xE0;
             throw SizeNotDefined(param);
         }
 

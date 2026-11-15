@@ -36,7 +36,7 @@ namespace GTASaveData.LCS.Tests
         }
 
         [Theory]
-        [MemberData(nameof(FileFormats))]
+        [MemberData(nameof(FileLayouts))]
         public void RandomDataSerialization(LCSSaveParams p)
         {
             ScriptData x0 = GenerateTestObject(p);
@@ -77,8 +77,8 @@ namespace GTASaveData.LCS.Tests
         public void GlobalVariables()
         {
             Faker f = new Faker();
-            string path = TestData.GetTestDataPath(Game.LCS, LCSSave.FileTypes.PS2, "NEDS4");
-            LCSSave x = LCSSave.LoadFromFile(path, LCSSave.FileTypes.PS2);
+            string path = TestData.GetTestDataPath(Game.LCS, LCSSave.FileLayouts.PS2, "NEDS4");
+            LCSSave x = LCSSave.LoadFromFile(path, LCSSave.FileLayouts.PS2);
 
             Assert.Equal(272.1489f, x.Scripts.GetGlobalAsFloat(7));
 

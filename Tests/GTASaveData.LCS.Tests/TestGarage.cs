@@ -9,7 +9,7 @@ namespace GTASaveData.LCS.Tests
     {
         public override Garage GenerateTestObject(LCSSaveParams p)
         {
-            bool is64 = p.FileType.IsMobile;
+            bool is64 = p.IsMobile;
             Faker<Garage> model = new Faker<Garage>()
                 .RuleFor(x => x.Type, f => f.PickRandom<GarageType>())
                 .RuleFor(x => x.State, f => f.PickRandom<GarageState>())
@@ -38,7 +38,7 @@ namespace GTASaveData.LCS.Tests
                 .RuleFor(x => x.Unknown1, f => f.Random.Int())
                 .RuleFor(x => x.Unknown2, f => f.Random.Int())
                 .RuleFor(x => x.Unknown3, f => f.Random.Int())
-                .RuleFor(x => x.Unknown4, f => (p.FileType.IsPSP) ? f.Random.Int() : 0)
+                .RuleFor(x => x.Unknown4, f => (p.IsPSP) ? f.Random.Int() : 0)
                 .RuleFor(x => x.Dir1Len, f => f.Random.Float())
                 .RuleFor(x => x.Dir2Len, f => f.Random.Float())
                 .RuleFor(x => x.InfX, f => f.Random.Float())
@@ -46,7 +46,7 @@ namespace GTASaveData.LCS.Tests
                 .RuleFor(x => x.InfY, f => f.Random.Float())
                 .RuleFor(x => x.SupY, f => f.Random.Float())
                 .RuleFor(x => x.TimeCrusherCraneActivated, f => f.Random.Int())
-                .RuleFor(x => x.ScriptTargetCar, f => (!p.FileType.IsMobile) ? f.Random.Int() : 0)
+                .RuleFor(x => x.ScriptTargetCar, f => (!p.IsMobile) ? f.Random.Int() : 0)
                 .RuleFor(x => x.DoorPos, f => f.Random.Float())
                 .RuleFor(x => x.DoorHeight, f => f.Random.Float())
                 .RuleFor(x => x.Door1X, f => f.Random.Float())
@@ -56,14 +56,14 @@ namespace GTASaveData.LCS.Tests
                 .RuleFor(x => x.Door1Z, f => f.Random.Float())
                 .RuleFor(x => x.Door2Z, f => f.Random.Float())
                 .RuleFor(x => x.TimeToStartAction, f => f.Random.Int())
-                .RuleFor(x => x.CollectedCarState, f => (p.FileType.IsPS2) ? f.Random.Int() : f.Random.Byte())
+                .RuleFor(x => x.CollectedCarState, f => (p.IsPS2) ? f.Random.Int() : f.Random.Byte())
                 .RuleFor(x => x.TargetCarPointer, f => is64 ? f.Random.ULong() : f.Random.UInt())
                 .RuleFor(x => x.StoredCar, f => Generator.Generate<StoredCar, TestStoredCar, LCSSaveParams>(p))
                 .RuleFor(x => x.Initialized, f => f.Random.Bool())
-                .RuleFor(x => x.MultiplayerCar, f => (p.FileType.IsPSP) ? f.Random.Int() : 0)
+                .RuleFor(x => x.MultiplayerCar, f => (p.IsPSP) ? f.Random.Int() : 0)
                 .RuleFor(x => x.ScriptGarageAcceptedCar, f => f.Random.Bool())
                 .RuleFor(x => x.Locked, f => f.Random.Bool())
-                .RuleFor(x => x.ScriptGarageState, f => (p.FileType.IsPS2) ? f.Random.Int() : f.Random.Byte())
+                .RuleFor(x => x.ScriptGarageState, f => (p.IsPS2) ? f.Random.Int() : f.Random.Byte())
                 .RuleFor(x => x.ScriptGarageStateChanging, f => f.Random.Bool())
             ;
 
@@ -71,7 +71,7 @@ namespace GTASaveData.LCS.Tests
         }
 
         [Theory]
-        [MemberData(nameof(FileFormats))]
+        [MemberData(nameof(FileLayouts))]
         public void RandomDataSerialization(LCSSaveParams p)
         {
             Garage x0 = GenerateTestObject(p);

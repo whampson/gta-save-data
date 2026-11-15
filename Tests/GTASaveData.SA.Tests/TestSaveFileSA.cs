@@ -1,4 +1,4 @@
-using Bogus;
+﻿using Bogus;
 using TestFramework;
 using Xunit;
 using System.Linq;
@@ -8,11 +8,11 @@ namespace GTASaveData.SA.Tests
 {
     public class TestSaveFileSA : Base<SaveFileSA>
     {
-        public override SaveFileSA GenerateTestObject(FileType format)
+        public override SaveFileSA GenerateTestObject(SASaveParams p)
         {
             Faker<SaveFileSA> model = new Faker<SaveFileSA>()
-                .RuleFor(x => x.FileType, format)
-                .RuleFor(x => x.SimpleVars, Generator.Generate<SimpleVariables, TestSimpleVariables>(format));
+                .RuleFor(x => x.FileLayout, p.FileLayout)
+                .RuleFor(x => x.SimpleVars, Generator.Generate<SimpleVariables, TestSimpleVariables, SASaveParams>(p));
             // TODO: the rest of the blocks
 
             return model.Generate();
@@ -20,20 +20,20 @@ namespace GTASaveData.SA.Tests
 
         [Theory]
         [MemberData(nameof(TestFiles))]
-        public void FileFormatDetection(FileType expectedFormat, string filename)
+        public void FileFormatDetection(FileLayout expectedFormat, string filename)
         {
-            string path = TestData.GetTestDataPath(TestFramework.Game.SA, expectedFormat, filename);
-            SaveFile.TryGetFileType<SaveFileSA>(path, out FileType detectedFormat);
+            string path = TestData.GetTestDataPath(Game.SA, expectedFormat, filename);
+            SaveFileSA.TryGetFileLayout(path, out FileLayout detectedFormat);
 
             Assert.Equal(expectedFormat, detectedFormat);
         }
 
         [Theory]
-        [MemberData(nameof(FileFormats))]
-        public void RandomDataSerialization(FileType format)
+        [MemberData(nameof(FileLayouts))]
+        public void RandomDataSerialization(SASaveParams p)
         {
-            using SaveFileSA x0 = GenerateTestObject(format);
-            using SaveFileSA x1 = CreateSerializedCopy(x0, format, out byte[] data);
+            using SaveFileSA x0 = GenerateTestObject(p);
+            using SaveFileSA x1 = CreateSerializedCopy(x0, p, out byte[] data);
 
             AssertSavesAreEqual(x0, x1);
 
@@ -44,12 +44,12 @@ namespace GTASaveData.SA.Tests
 
         [Theory]
         [MemberData(nameof(TestFiles))]
-        public void RealDataSerialization(FileType format, string filename)
+        public void RealDataSerialization(FileLayout format, string filename)
         {
-            string path = TestData.GetTestDataPath(TestFramework.Game.SA, format, filename);
+            string path = TestData.GetTestDataPath(Game.SA, format, filename);
 
-            using SaveFileSA x0 = SaveFile.Load<SaveFileSA>(path, format);
-            using SaveFileSA x1 = CreateSerializedCopy(x0, format, out byte[] data);
+            using SaveFileSA x0 = SaveFileSA.LoadFromFile(path, format);
+            using SaveFileSA x1 = CreateSerializedCopy(x0, SASaveParams.GetDefaults(format), out byte[] data);
 
             AssertSavesAreEqual(x0, x1);
 

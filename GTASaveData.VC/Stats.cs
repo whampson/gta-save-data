@@ -5,7 +5,7 @@ using GTASaveData.Interfaces;
 
 namespace GTASaveData.VC
 {
-    public class Stats : SaveDataObject, IStats,
+    public class Stats : SaveDataObject,
         IEquatable<Stats>, IDeepClonable<Stats>
     {
         public const int NumPedTypes = 23;
@@ -750,7 +750,7 @@ namespace GTASaveData.VC
             FavoriteRadioStationList = ArrayHelper.DeepClone(other.FavoriteRadioStationList);
         }
 
-        protected override void ReadData(DataBuffer buf, FileType fmt)
+        protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             PeopleKilledByPlayer = buf.ReadInt32();
             PeopleKilledByOthers = buf.ReadInt32();
@@ -841,10 +841,10 @@ namespace GTASaveData.VC
             CheatedCount = buf.ReadInt32();
             FavoriteRadioStationList = buf.ReadArray<float>(NumRadioStations);
 
-            Debug.Assert(buf.Offset == GetSize(fmt));
+            Debug.Assert(buf.Offset == GetSize(prm));
         }
 
-        protected override void WriteData(DataBuffer buf, FileType fmt)
+        protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
             buf.Write(PeopleKilledByPlayer);
             buf.Write(PeopleKilledByOthers);
@@ -935,10 +935,10 @@ namespace GTASaveData.VC
             buf.Write(CheatedCount);
             buf.Write(FavoriteRadioStationList, NumRadioStations);
 
-            Debug.Assert(buf.Offset == GetSize(fmt));
+            Debug.Assert(buf.Offset == GetSize(prm));
         }
 
-        protected override int GetSize(FileType fmt)
+        protected override int GetSize(SerializationParams prm)
         {
             return 0x253;
         }

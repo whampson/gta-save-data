@@ -195,13 +195,13 @@ namespace GTASaveData.LCS
         {
             LCSSaveParams param = p as LCSSaveParams;
 
-            if (param.FileType.IsMobile)
+            if (param.IsMobile)
             {
                 PlayerName = buf.ReadString(MaxPlayerNameLength, unicode: true);
                 buf.Skip(58);
             }
             Money = buf.ReadInt32();
-            if (param.FileType.IsPS2 || param.FileType.IsPSP)
+            if (param.IsPS2 || param.IsPSP)
             {
                 WastedBustedState = buf.ReadByte();
                 WastedBustedTime = buf.ReadUInt32();
@@ -215,7 +215,7 @@ namespace GTASaveData.LCS
             MoneyOnScreen = buf.ReadInt32();
             PackagesCollected = buf.ReadInt32();
             PackagesTotal = buf.ReadInt32();
-            if (param.FileType.IsMobile)
+            if (param.IsMobile)
             {
                 RoadDensity = buf.ReadFloat();
                 TrafficMultiplier = buf.ReadInt16();
@@ -232,7 +232,7 @@ namespace GTASaveData.LCS
                 UnknownFlag = buf.ReadByte();
                 buf.Skip(2);
             }
-            else if (param.FileType.IsPSP)
+            else if (param.IsPSP)
             {
                 InfiniteSprint = buf.ReadBool();
                 FastReload = buf.ReadBool();
@@ -244,7 +244,7 @@ namespace GTASaveData.LCS
                 PspUnknownData = buf.ReadBytes(74);
                 buf.Skip(260);
             }
-            else if (param.FileType.IsPS2)
+            else if (param.IsPS2)
             {
                 InfiniteSprint = buf.ReadBool(4);
                 FastReload = buf.ReadBool(4);
@@ -264,13 +264,13 @@ namespace GTASaveData.LCS
         {
             LCSSaveParams param = p as LCSSaveParams;
 
-            if (param.FileType.IsMobile)
+            if (param.IsMobile)
             {
                 buf.Write(PlayerName, MaxPlayerNameLength, unicode: true);
                 buf.Skip(58);
             }
             buf.Write(Money);
-            if (param.FileType.IsPS2 || param.FileType.IsPSP)
+            if (param.IsPS2 || param.IsPSP)
             {
                 buf.Write(WastedBustedState);
                 buf.Write(WastedBustedTime);
@@ -284,7 +284,7 @@ namespace GTASaveData.LCS
             buf.Write(MoneyOnScreen);
             buf.Write(PackagesCollected);
             buf.Write(PackagesTotal);
-            if (param.FileType.IsMobile)
+            if (param.IsMobile)
             {
                 buf.Write(RoadDensity);
                 buf.Write(TrafficMultiplier);
@@ -301,7 +301,7 @@ namespace GTASaveData.LCS
                 buf.Write(UnknownFlag);
                 buf.Skip(2);
             }
-            else if (param.FileType.IsPSP)
+            else if (param.IsPSP)
             {
                 buf.Write(InfiniteSprint);
                 buf.Write(FastReload);
@@ -313,7 +313,7 @@ namespace GTASaveData.LCS
                 buf.Write(PspUnknownData);
                 buf.Skip(260);
             }
-            else if (param.FileType.IsPS2)
+            else if (param.IsPS2)
             {
                 buf.Write(InfiniteSprint, 4);
                 buf.Write(FastReload, 4);
@@ -333,9 +333,9 @@ namespace GTASaveData.LCS
         {
             LCSSaveParams param = p as LCSSaveParams;
 
-            if (param.FileType.IsPSP) return 0x170;
-            if (param.FileType.IsPS2) return 0x190;
-            if (param.FileType.IsMobile) return 0xA8;
+            if (param.IsPSP) return 0x170;
+            if (param.IsPS2) return 0x190;
+            if (param.IsMobile) return 0xA8;
             throw SizeNotDefined(param);
         }
 

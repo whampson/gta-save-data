@@ -358,7 +358,7 @@ namespace GTASaveData.GTA3
             Position = buf.ReadStruct<Vector3>();
             if (p.IsPC || p.IsXbox) buf.Skip(288);
             if (p.IsiOS) buf.Skip(292);
-            if (p.IsAndroid || p.IsDE) buf.Skip(296);     // TODO: need to delineate between IsPC and FlagDE
+            if (p.IsAndroid || p.IsDE) buf.Skip(296);     // TODO: need to delineate between IsPC and IsDE
             if (p.IsPS2JP) buf.Skip(324);
             else if (p.IsPS2) buf.Skip(356);
             CharCreatedBy = (CharCreatedBy) buf.ReadByte();
@@ -368,7 +368,7 @@ namespace GTASaveData.GTA3
             Armor = buf.ReadFloat();
             if (p.IsPS2) buf.Skip(164);
             else buf.Skip(148);
-            Weapons = buf.ReadArray<Weapon>(NumWeapons, prm);
+            Weapons = buf.ReadArray<Weapon>(NumWeapons);
             buf.Skip(5);
             MaxWeaponTypeAllowed = buf.ReadByte();
             buf.Skip(178);
@@ -403,7 +403,7 @@ namespace GTASaveData.GTA3
             buf.Write(Armor);
             if (p.IsPS2) buf.Skip(164);
             else buf.Skip(148);
-            buf.Write(Weapons, prm, NumWeapons);
+            buf.Write(Weapons, NumWeapons);
             buf.Skip(5);
             buf.Write(MaxWeaponTypeAllowed);
             buf.Skip(178);

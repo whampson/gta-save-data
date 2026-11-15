@@ -1,5 +1,6 @@
 ﻿using GTASaveData.Types;
 using GTASaveData.Interfaces;
+using GTASaveData.Helpers;
 using GTASaveData.JsonConverters;
 using Newtonsoft.Json;
 using System;
@@ -812,7 +813,7 @@ namespace GTASaveData.GTA3
             }
 
             buf.Mark();
-            int size = GTA3Save.ReadBlockHeader(buf, out string tag);
+            int size = SaveHelper.ReadBlockHeader(buf, out string tag);
             Debug.Assert(tag == "SCR");
 
             int varSpace = buf.ReadInt32();
@@ -839,10 +840,10 @@ namespace GTASaveData.GTA3
             NumberOfMissionScripts = buf.ReadInt16();
             buf.ReadUInt16();
             int runningScripts = buf.ReadInt32();
-            RunningScripts = buf.ReadArray<RunningScript>(runningScripts, p);
+            RunningScripts = buf.ReadArray<RunningScript>(runningScripts);
 
-            Debug.Assert(buf.Offset == size + GTA3Save.BlockHeaderSize);
-            Debug.Assert(size == SizeOf(this, p) - GTA3Save.BlockHeaderSize);
+            Debug.Assert(buf.Offset == size + SaveHelper.BlockHeaderSize);
+            Debug.Assert(size == SizeOf(this, p) - SaveHelper.BlockHeaderSize);
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -851,7 +852,7 @@ namespace GTASaveData.GTA3
 
             if (p.IsDE)
             {
-                buf.Write(ScriptInfo, prm);
+                buf.Write(ScriptInfo);
             }
 
             int size = SizeOf(this, p);
@@ -864,7 +865,7 @@ namespace GTASaveData.GTA3
                 + 4 * sizeof(int);
 
             buf.Mark();
-            GTA3Save.WriteBlockHeader(buf, "SCR", size - GTA3Save.BlockHeaderSize);
+            SaveHelper.WriteBlockHeader(buf, "SCR", size - SaveHelper.BlockHeaderSize);
 
             buf.Write(ScriptSpace.Count);
             buf.Write(ScriptSpace);
@@ -883,7 +884,7 @@ namespace GTASaveData.GTA3
             buf.Write(NumberOfMissionScripts);
             buf.Write((short) 0);
             buf.Write(RunningScripts.Count);
-            buf.Write(RunningScripts, p);
+            buf.Write(RunningScripts);
 
             Debug.Assert(buf.Offset == size);
         }
@@ -892,7 +893,7 @@ namespace GTASaveData.GTA3
         {
             var p = (GTA3SaveParams) prm;
 
-            return GTA3Save.BlockHeaderSize
+            return SaveHelper.BlockHeaderSize
                 + sizeof(int)
                 + ScriptSpace.Count
                 + sizeof(int)

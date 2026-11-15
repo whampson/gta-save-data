@@ -5,7 +5,7 @@ using GTASaveData.Interfaces;
 
 namespace GTASaveData.VC
 {
-    public class CarGenerator : SaveDataObject, ICarGenerator,
+    public class CarGenerator : SaveDataObject,
         IEquatable<CarGenerator>, IDeepClonable<CarGenerator>
     {
         private int m_modelIndex;
@@ -107,30 +107,6 @@ namespace GTASaveData.VC
             set { m_isBlocking = value; OnPropertyChanged(); }
         }
 
-        int ICarGenerator.Color1
-        {
-            get { return Color1; }
-            set { Color1 = (short) value; OnPropertyChanged(); }
-        }
-
-        int ICarGenerator.Color2
-        {
-            get { return Color2; }
-            set { Color2 = (short) value; OnPropertyChanged(); }
-        }
-
-        int ICarGenerator.AlarmChance
-        {
-            get { return AlarmChance; }
-            set { AlarmChance = (byte) value; OnPropertyChanged(); }
-        }
-
-        int ICarGenerator.LockedChance
-        {
-            get { return LockedChance; }
-            set { LockedChance = (byte) value; OnPropertyChanged(); }
-        }
-
         public CarGenerator()
         { }
 
@@ -152,7 +128,7 @@ namespace GTASaveData.VC
             IsBlocking = other.IsBlocking;
 }
 
-        protected override void ReadData(DataBuffer buf, FileType fmt)
+        protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             Model = buf.ReadInt32();
             Position = buf.ReadStruct<Vector3>();
@@ -171,10 +147,10 @@ namespace GTASaveData.VC
             IsBlocking = buf.ReadBool();
             buf.ReadByte();
 
-            Debug.Assert(buf.Offset == GetSize(fmt));
+            Debug.Assert(buf.Offset == GetSize(prm));
         }
 
-        protected override void WriteData(DataBuffer buf, FileType fmt)
+        protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
             buf.Write(Model);
             buf.Write(Position);
@@ -193,10 +169,10 @@ namespace GTASaveData.VC
             buf.Write(IsBlocking);
             buf.Write((byte) 0);
 
-            Debug.Assert(buf.Offset == GetSize(fmt));
+            Debug.Assert(buf.Offset == GetSize(prm));
         }
 
-        protected override int GetSize(FileType fmt)
+        protected override int GetSize(SerializationParams prm)
         {
             return 0x2C;
         }

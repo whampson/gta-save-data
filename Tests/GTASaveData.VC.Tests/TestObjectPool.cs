@@ -6,26 +6,26 @@ namespace GTASaveData.VC.Tests
 {
     public class TestObjectPool : Base<ObjectPool>
     {
-        public override ObjectPool GenerateTestObject(FileType format)
+        public override ObjectPool GenerateTestObject(VCSaveParams p)
         {
             Faker<ObjectPool> model = new Faker<ObjectPool>()
                 .RuleFor(x => x.Objects,
-                    f => Generator.Array(f.Random.Int(1, 25), g => Generator.Generate<PhysicalObject, TestPhysicalObject>(format)));
+                    f => Generator.Array(f.Random.Int(1, 25), g => Generator.Generate<PhysicalObject, TestPhysicalObject, VCSaveParams>(p)));
 
             return model.Generate();
         }
 
         [Theory]
-        [MemberData(nameof(FileFormats))]
-        public void RandomDataSerialization(FileType format)
+        [MemberData(nameof(FileLayouts))]
+        public void RandomDataSerialization(VCSaveParams p)
         {
-            ObjectPool x0 = GenerateTestObject(format);
-            ObjectPool x1 = CreateSerializedCopy(x0, format, out byte[] data);
+            ObjectPool x0 = GenerateTestObject(p);
+            ObjectPool x1 = CreateSerializedCopy(x0, p, out byte[] data);
 
             Assert.Equal(x0.Objects, x1.Objects);
 
             Assert.Equal(x0, x1);
-            Assert.Equal(GetSizeOfTestObject(x0, format), data.Length);
+            Assert.Equal(GetSizeOfTestObject(x0, p), data.Length);
         }
 
 

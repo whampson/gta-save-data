@@ -1,9 +1,10 @@
 ﻿using GTASaveData.Extensions;
 using GTASaveData.Interfaces;
-using Newtonsoft.Json;
+using GTASaveData.Types;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Text;
 
@@ -12,7 +13,7 @@ namespace GTASaveData.SA
     /// <summary>
     /// Represents a <i>Grand Theft Auto: San Andreas</i> save file.
     /// </summary>
-    public class SaveFileSA : SaveFile, ISaveFile,
+    public class SaveFileSA : SaveFile<SASaveParams>, ISaveFile,
         IEquatable<SaveFileSA>, IDeepClonable<SaveFileSA>,
         IDisposable
     {
@@ -24,7 +25,7 @@ namespace GTASaveData.SA
         private const string BlockTagName = "BLOCK";
 
         private readonly DataBuffer m_workBuffer;
-        private int m_bufferSize => (FileType.IsMobile) ? 65000 : 51200;
+        private int m_bufferSize => (Params.IsMobile) ? 65000 : 51200;
         private int m_checkSum;
         private bool m_disposed;
 
@@ -233,76 +234,59 @@ namespace GTASaveData.SA
             set { m_postEffects = value; }
         }
 
-        public override string Title
+        public string Title
         {
             get { return SimpleVars.LastMissionPassedName; }
             set { SimpleVars.LastMissionPassedName = value; OnPropertyChanged(); }
         }
 
-        public override DateTime TimeStamp
+        public DateTime TimeStamp
         {
-            get { return SimpleVars.TimeLastSaved; }
+            get { return (DateTime) SimpleVars.TimeLastSaved; }
             set { SimpleVars.TimeLastSaved = new SystemTime(value); OnPropertyChanged(); }
         }
 
-        bool ISaveFile.HasSimpleVariables => true;
-        bool ISaveFile.HasScriptData => false;      // todo
-        bool ISaveFile.HasGarageData => false;      // todo
-        bool ISaveFile.HasCarGenerators => false;   // todo
-        bool ISaveFile.HasPlayerInfo => false;      // todo
-        bool ISaveFile.HasStats => false;      // todo
-
-        ISimpleVariables ISaveFile.SimpleVars => SimpleVars;
-        IScriptData ISaveFile.ScriptData => throw new NotSupportedException();
-        IGarageData ISaveFile.GarageData => throw new NotSupportedException();
-        ICarGeneratorData ISaveFile.CarGenerators => throw new NotSupportedException();
-        IPlayerInfo ISaveFile.PlayerInfo => throw new NotSupportedException();
-        IStats ISaveFile.Stats => throw new NotSupportedException();
-
-        IReadOnlyList<ISaveDataObject> ISaveFile.Blocks => new List<SaveDataObject>()
+        public static SaveFileSA LoadFromFile(string path, FileLayout t)
         {
-            SimpleVars,
-            Scripts,
-            Pools,
-            Garages,
-            GameLogic,
-            Paths,
-            Pickups,
-            PhoneInfo,
-            RestartPoints,
-            RadarBlips,
-            Zones,
-            GangData,
-            CarGenerators,
-            PedGenerators,
-            AudioScriptObjects,
-            PlayerInfo,
-            Stats,
-            SetPieces,
-            Streaming,
-            PedTypeInfo,
-            Tags,
-            IplStore,
-            Shopping,
-            GangWars,
-            StuntJumps,
-            EntryExits,
-            Radio,
-            User3dMarkers,
-            PostEffects
-        };
+            if (path == null) throw new ArgumentNullException(nameof(path));
 
-        public static SaveFileSA Load(string path)
-        {
-            return Load<SaveFileSA>(path);
+            if (t == FileLayout.Default)
+            {
+                if (!TryGetFileLayout<SaveFileSA>(path, out t))
+                {
+                    throw new InvalidDataException("Unable to detect file type!");
+                }
+            }
+
+            SASaveParams p = SASaveParams.GetDefaults(t)
+                ?? throw new InvalidDataException($"Invalid file type! ({t})");
+
+            return LoadFromFile<SaveFileSA>(path, p, out _);
         }
 
-        public static SaveFileSA Load(string path, FileType fmt)
+        public static bool TryLoadFromFile(string path, FileLayout t, out SaveFileSA saveData)
         {
-            return Load<SaveFileSA>(path, fmt);
+            if (t == FileLayout.Default)
+            {
+                if (!TryGetFileLayout<SaveFileSA>(path, out t))
+                {
+                    throw new InvalidDataException("Unable to detect file type!");
+                }
+            }
+
+            SASaveParams p = SASaveParams.GetDefaults(t)
+                ?? throw new InvalidDataException($"Invalid file type! ({t})");
+
+            return TryLoadFromFile<SaveFileSA>(path, p, out saveData);
+        }
+
+        public static bool TryGetFileLayout(string path, out FileLayout t)
+        {
+            return TryGetFileLayout<SaveFileSA>(path, out t);
         }
 
         public SaveFileSA()
+            : base(Game.SA)
         {
             m_disposed = false;
             m_workBuffer = new DataBuffer(new byte[MaxBufferSize]);
@@ -339,6 +323,7 @@ namespace GTASaveData.SA
         }
 
         public SaveFileSA(SaveFileSA other)
+            : base(Game.SA)
         {
             SimpleVars = new SimpleVariables(other.SimpleVars);
             Scripts = new Dummy(other.Scripts);
@@ -389,7 +374,7 @@ namespace GTASaveData.SA
         {
             LoadDataFromWorkBuffer(size, out byte[] data);
             Dummy obj = new Dummy(size);
-            int count = Serializer.Read(obj, data, FileType);
+            int count = Serializer.Read(obj, data, Params);
 
             Debug.Assert(count == size);
             return obj;
@@ -398,7 +383,7 @@ namespace GTASaveData.SA
         private T LoadObject<T>(int size) where T : SaveDataObject, new()
         {
             LoadDataFromWorkBuffer(size, out byte[] data);
-            int count = Serializer.Read(data, FileType, out T obj);
+            int count = Serializer.Read(data, Params, out T obj);
 
             Debug.Assert(size == count);
             return obj;
@@ -407,7 +392,7 @@ namespace GTASaveData.SA
         private int SaveObject(SaveDataObject o)
         {
             // TODO: padding not applied
-            int count = Serializer.Write(o, FileType, out byte[] data);
+            int count = Serializer.Write(o, Params, out byte[] data);
             int written = SaveDataToWorkBuffer(data, count);
 
             Debug.Assert(written == count);
@@ -498,6 +483,31 @@ namespace GTASaveData.SA
             m_workBuffer.Reset();
         }
 
+        private static int FindFirst(byte[] src, byte[] seq, int start)
+        {
+            if (src == null || seq == null ||
+                src.Length == 0 || seq.Length == 0 ||
+                src.Length < seq.Length)
+                return -1;
+
+            for (int i = start; i <= src.Length - seq.Length; i++)
+            {
+                bool match = true;
+                for (int j = 0; j < seq.Length; j++)
+                {
+                    if (src[i + j] != seq[j])
+                    {
+                        match = false;
+                        break;
+                    }
+                }
+
+                if (match) return i;
+            }
+
+            return -1;
+        }
+
         protected override void Load(DataBuffer file)
         {
             List<int> blockSizes;
@@ -509,8 +519,8 @@ namespace GTASaveData.SA
             m_file = file;
             fileData = file.GetBuffer();
             blockSizes = new List<int>();
-            
-            offset = fileData.FindFirst(BlockTagName.GetAsciiBytes(), 0);
+
+            offset = FindFirst(fileData, BlockTagName.GetAsciiBytes(), 0);
             numCounted = 0;
 
             // Get block sizes
@@ -518,15 +528,15 @@ namespace GTASaveData.SA
             {
                 offset += BlockHeaderSize;
                 mark = offset;
-                offset = fileData.FindFirst(BlockTagName.GetAsciiBytes(), mark);
+                offset = FindFirst(fileData, BlockTagName.GetAsciiBytes(), mark);
 
                 // Padding after final block has no clear beginning marker,
                 // need to know exact size of last block
-                if (numCounted == 27 && !FileType.IsMobile)
+                if (numCounted == 27 && !Params.IsMobile)
                 {
                     size = 0x8C;    // TODO: use SizeOf<C3dMarkers>()
                 }
-                else if (numCounted == 28 && FileType.IsMobile)
+                else if (numCounted == 28 && Params.IsMobile)
                 {
                     size = 0x160;   // TODO: use SizeOf<PostEffects>();
                 }
@@ -539,12 +549,12 @@ namespace GTASaveData.SA
                 numCounted++;
             }
 
-            numBlocks = (FileType.IsMobile) ? BlockCountMobile : BlockCount;
+            numBlocks = (Params.IsMobile) ? BlockCountMobile : BlockCount;
             Debug.Assert(numCounted >= numBlocks);
 
             // Init pointer at end so loader thinks buffer is full and refills it
             m_workBuffer.Seek(m_bufferSize);
-            
+
             for (offset = 0; offset < numBlocks; offset++)
             {
                 size = blockSizes[offset];
@@ -598,7 +608,7 @@ namespace GTASaveData.SA
             m_checkSum = 0;
             m_workBuffer.Seek(0);
 
-            count = (FileType.IsMobile) ? BlockCountMobile : BlockCount;
+            count = (Params.IsMobile) ? BlockCountMobile : BlockCount;
             for (index = 0; index < count; index++)
             {
                 size = 0;
@@ -677,14 +687,14 @@ namespace GTASaveData.SA
             Debug.Assert(m_file.Position == SizeOfOneGameInBytes);
         }
 
-        protected override bool DetectFileType(byte[] data, out FileType fmt)
+        protected override bool DetectFileLayout(byte[] data, out FileLayout fmt)
         {
             // TODO
-            fmt = FileFormats.PC;
+            fmt = FileLayouts.PC;
             return true;
         }
 
-        protected override int GetSize(FileType fmt)
+        protected override int GetSize(SerializationParams prm)
         {
             // TODO: calculate size
 
@@ -779,36 +789,17 @@ namespace GTASaveData.SA
             return new SaveFileSA(this);
         }
 
-        public static class FileFormats
+        public static class FileLayouts
         {
             // TODO: 1.05 and 1.06 different?
-            public static readonly FileType Mobile = new FileType(
-                "Mobile", "Mobile", "Android, iOS",
-                GameSystem.Android,
-                GameSystem.iOS
-            );
+            public static readonly FileLayout Mobile = new FileLayout(nameof(Mobile));
+            public static readonly FileLayout PC = new FileLayout(nameof(PC));
+            public static readonly FileLayout PS2 = new FileLayout(nameof(PS2));
+            public static readonly FileLayout Xbox = new FileLayout(nameof(Xbox));
 
-            public static readonly FileType PC = new FileFormat(
-                "PC", "PC", "Windows, macOS",
-                GameSystem.Windows,
-                GameSystem.macOS,
-                GameSystem.Windows,
-                GameSystem.macOS
-            );
-
-            public static readonly FileType PS2 = new FileType(
-                "PS2", "PS2", "PlayStation 2",
-                GameSystem.PS2
-            );
-
-            public static readonly FileType Xbox = new FileType(
-                "Xbox", "Xbox", "Xbox",
-                GameSystem.Xbox
-            );
-
-            public static FileType[] GetAll()
+            public static FileLayout[] GetAll()
             {
-                return new FileType[] { Mobile, PC, PS2, Xbox };
+                return new FileLayout[] { Mobile, PC, PS2, Xbox };
             }
         }
     }

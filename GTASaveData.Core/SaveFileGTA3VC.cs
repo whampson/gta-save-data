@@ -22,7 +22,7 @@ namespace GTASaveData
         /// A fixed-size buffer used while parsing and building GTA3/VC saves.
         /// </summary>
         /// <remarks>
-        /// The buffer size may vary by the file type.
+        /// The buffer size may vary by the file layout.
         /// </remarks>
         protected DataBuffer WorkBuff { get; private set; }
 
@@ -49,7 +49,8 @@ namespace GTASaveData
             WorkBuff.Reset();
 
             int size = src.ReadInt32();
-            if ((uint) size > WorkBuff.Length) throw new SerializationException(Strings.Error_Serialization_BadBlockSize, (uint) size, WorkBuff.Length);
+            if ((uint) size > WorkBuff.Length)
+                throw new SerializationException(Strings.Error_Serialization_BadBlockSize, (uint) size, WorkBuff.Length);
 
             WorkBuff.Write(src.ReadBytes(size));
             src.Align4();
@@ -178,17 +179,6 @@ namespace GTASaveData
             Params = (P) p;
             InitWorkBuffer();
         }
-
-        //protected override void OnFileLoad(string path)
-        //{
-        //    base.OnFileLoad(path);
-
-        //    var t = GetFileType();
-        //    if (t.IsPS2 || t.IsMobile)
-        //    {
-        //        TimeStamp = File.GetLastWriteTime(path);
-        //    }
-        //}
 
         private void InitWorkBuffer()
         {

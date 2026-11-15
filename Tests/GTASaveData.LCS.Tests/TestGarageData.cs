@@ -28,7 +28,7 @@ namespace GTASaveData.LCS.Tests
         }
 
         [Theory]
-        [MemberData(nameof(FileFormats))]
+        [MemberData(nameof(FileLayouts))]
         public void RandomDataSerialization(LCSSaveParams p)
         {
             GarageData x0 = GenerateTestObject(p);

@@ -44,8 +44,8 @@ namespace GTASaveData.GTA3.Tests
         }
 
         [Theory]
-        [MemberData(nameof(FileTypes))]
-        public void RandomDataSerialization(FileType t)
+        [MemberData(nameof(FileLayouts))]
+        public void RandomDataSerialization(FileLayout t)
         {
             GTA3SaveParams p = GTA3SaveParams.GetDefaults(t);
             Crane x0 = GenerateTestObject(p);
@@ -88,8 +88,8 @@ namespace GTASaveData.GTA3.Tests
 
 
         [Theory]
-        [MemberData(nameof(FileTypes))]
-        public void CopyConstructor(FileType t)
+        [MemberData(nameof(FileLayouts))]
+        public void CopyConstructor(FileLayout t)
         {
             GTA3SaveParams p = GTA3SaveParams.GetDefaults(t);
             Crane x0 = GenerateTestObject(p);

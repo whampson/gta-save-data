@@ -78,7 +78,7 @@ namespace GTASaveData.GTA3
                 buf.Write((int) v.Type);
                 buf.Write(v.ModelIndex);
                 buf.Write(v.Handle);
-                buf.Write(v, prm);
+                buf.Write(v);
             }
 
             Debug.Assert(buf.Offset == SizeOf(this, prm));

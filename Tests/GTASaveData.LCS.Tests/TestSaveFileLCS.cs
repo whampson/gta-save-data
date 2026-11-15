@@ -12,7 +12,7 @@ namespace GTASaveData.LCS.Tests
         public override LCSSave GenerateTestObject(LCSSaveParams p)
         {
             Faker<LCSSave> model = new Faker<LCSSave>()
-                .RuleFor(x => x.FileType, p.FileType)
+                .RuleFor(x => x.FileLayout, p.FileLayout)
                 .RuleFor(x => x.SimpleVars, Generator.Generate<SimpleVariables, TestSimpleVariables, LCSSaveParams>(p))
                 .RuleFor(x => x.Scripts, Generator.Generate<ScriptData, TestScriptData, LCSSaveParams>(p))
                 .RuleFor(x => x.Garages, Generator.Generate<GarageData, TestGarageData, LCSSaveParams>(p))
@@ -25,28 +25,28 @@ namespace GTASaveData.LCS.Tests
 
         [Theory]
         [MemberData(nameof(TestFiles))]
-        public void FileFormatDetection(FileType expectedFileType, ScriptVersion platform, string filename)
+        public void FileFormatDetection(FileLayout expectedFileType, ScriptVersion platform, string filename)
         {
             string path = TestData.GetTestDataPath(Game.LCS, platform.ToString(), filename);
-            LCSSave.TryGetFileType(path, out FileType detectedFormat);
+            LCSSave.TryGetFileLayout(path, out FileLayout detectedFormat);
 
             Assert.Equal(expectedFileType, detectedFormat);
         }
 
         [Theory]
-        [MemberData(nameof(FileFormats))]
+        [MemberData(nameof(FileLayouts))]
         public void RandomDataSerialization(LCSSaveParams p)
         {
             LCSSave x0 = GenerateTestObject(p);
             LCSSave x1 = CreateSerializedCopy(x0, p, out byte[] data);
 
             AssertSavesAreEqual(x0, x1);
-            AssertCheckSumValid(data, p.FileType);
+            AssertCheckSumValid(data, p.FileLayout);
             Assert.Equal(GetSizeOfTestObject(x0, p), data.Length);
         }
 
         [Theory]
-        [MemberData(nameof(FileFormats))]
+        [MemberData(nameof(FileLayouts))]
         public void RandomDataJsonSerialization(LCSSaveParams p)
         {
             LCSSave x0 = GenerateTestObject(p);
@@ -57,7 +57,7 @@ namespace GTASaveData.LCS.Tests
 
         [Theory]
         [MemberData(nameof(TestFiles))]
-        public void RealDataSerialization(FileType fileType, ScriptVersion platform, string filename)
+        public void RealDataSerialization(FileLayout fileType, ScriptVersion platform, string filename)
         {
             string path = TestData.GetTestDataPath(Game.LCS, platform.ToString(), filename);
 
@@ -66,13 +66,13 @@ namespace GTASaveData.LCS.Tests
             LCSSave x1 = CreateSerializedCopy(x0, p, out byte[] data);
 
             AssertSavesAreEqual(x0, x1);
-            AssertCheckSumValid(data, p.FileType);
+            AssertCheckSumValid(data, p.FileLayout);
             Assert.Equal(GetSizeOfTestObject(x0, p), data.Length);
         }
 
         [Theory]
         [MemberData(nameof(TestFiles))]
-        public void RealDataJsonSerialization(FileType fileType, ScriptVersion platform, string filename)
+        public void RealDataJsonSerialization(FileLayout fileType, ScriptVersion platform, string filename)
         {
             string path = TestData.GetTestDataPath(Game.LCS, platform.ToString(), filename);
 
@@ -85,7 +85,7 @@ namespace GTASaveData.LCS.Tests
 
         [Theory]
         [MemberData(nameof(TestFiles))]
-        public void RealDataCorrectness(FileType fileType, ScriptVersion platform, string filename)
+        public void RealDataCorrectness(FileLayout fileType, ScriptVersion platform, string filename)
         {
             string path = TestData.GetTestDataPath(Game.LCS, platform.ToString(), filename);
 
@@ -126,7 +126,7 @@ namespace GTASaveData.LCS.Tests
         [Fact]
         public void BlockStructure()
         {
-            string path = TestData.GetTestDataPath(Game.LCS, LCSSave.FileTypes.PS2, "NEDS4");
+            string path = TestData.GetTestDataPath(Game.LCS, LCSSave.FileLayouts.PS2, "NEDS4");
             byte[] data = File.ReadAllBytes(path);
 
             Assert.Equal(0x19000, data.Length);
@@ -148,8 +148,8 @@ namespace GTASaveData.LCS.Tests
 
             try
             {
-                Assert.False(LCSSave.TryGetFileType(path, out FileType detected));
-                Assert.Equal(FileType.Default, detected);
+                Assert.False(LCSSave.TryGetFileLayout(path, out FileLayout detected));
+                Assert.Equal(FileLayout.Default, detected);
             }
             finally
             {
@@ -164,7 +164,7 @@ namespace GTASaveData.LCS.Tests
 
             try
             {
-                Assert.Throws<InvalidDataException>(() => LCSSave.LoadFromFile(path, FileType.Default));
+                Assert.Throws<InvalidDataException>(() => LCSSave.LoadFromFile(path, FileLayout.Default));
             }
             finally
             {
@@ -175,21 +175,21 @@ namespace GTASaveData.LCS.Tests
         [Fact]
         public void LoadFromFileInvalidType()
         {
-            string path = TestData.GetTestDataPath(Game.LCS, LCSSave.FileTypes.PS2, "NEDS4");
-            Assert.Throws<InvalidDataException>(() => LCSSave.LoadFromFile(path, new FileType("unknown")));
+            string path = TestData.GetTestDataPath(Game.LCS, LCSSave.FileLayouts.PS2, "NEDS4");
+            Assert.Throws<InvalidDataException>(() => LCSSave.LoadFromFile(path, new FileLayout("unknown")));
         }
 
         [Fact]
         public void LoadFromFileTruncated()
         {
-            string src = TestData.GetTestDataPath(Game.LCS, LCSSave.FileTypes.PS2, "NEDS4");
+            string src = TestData.GetTestDataPath(Game.LCS, LCSSave.FileLayouts.PS2, "NEDS4");
             byte[] full = File.ReadAllBytes(src);
             string path = Path.Combine(Path.GetTempPath(), $"lcs_truncated_{Guid.NewGuid():N}.bin");
             File.WriteAllBytes(path, full.Take(0x200).ToArray());
 
             try
             {
-                Assert.Throws<EndOfStreamException>(() => LCSSave.LoadFromFile(path, LCSSave.FileTypes.PS2));
+                Assert.Throws<EndOfStreamException>(() => LCSSave.LoadFromFile(path, LCSSave.FileLayouts.PS2));
             }
             finally
             {
@@ -201,7 +201,7 @@ namespace GTASaveData.LCS.Tests
         public void TryLoadFromFileFailure()
         {
             string path = Path.Combine(Path.GetTempPath(), $"does_not_exist_{Guid.NewGuid():N}.bin");
-            Assert.False(LCSSave.TryLoadFromFile(path, LCSSave.FileTypes.PS2, out LCSSave save));
+            Assert.False(LCSSave.TryLoadFromFile(path, LCSSave.FileLayouts.PS2, out LCSSave save));
             Assert.Null(save);
         }
 
@@ -209,8 +209,8 @@ namespace GTASaveData.LCS.Tests
         public void TryGetFileTypeFailure()
         {
             string path = Path.Combine(Path.GetTempPath(), $"does_not_exist_{Guid.NewGuid():N}.bin");
-            Assert.False(LCSSave.TryGetFileType(path, out FileType t));
-            Assert.Equal(FileType.Default, t);
+            Assert.False(LCSSave.TryGetFileLayout(path, out FileLayout t));
+            Assert.Equal(FileLayout.Default, t);
         }
 
         private static string WriteTempFile(int length, Random rng)
@@ -232,9 +232,9 @@ namespace GTASaveData.LCS.Tests
             Assert.Equal(x0, x1);
         }
 
-        private void AssertCheckSumValid(byte[] data, FileType format)
+        private void AssertCheckSumValid(byte[] data, FileLayout format)
         {
-            if (format.IsPS2)
+            if (format == LCSSave.FileLayouts.PS2)
             {
                 int sumOffset = data.Length - 4;
                 int calculatedSum = data.Take(sumOffset).Sum(x => x);

@@ -2,6 +2,7 @@
 using System.Diagnostics;
 using System.Linq;
 using GTASaveData.Interfaces;
+using GTASaveData.Helpers;
 
 #pragma warning disable CS0618 // Type or member is obsolete
 namespace GTASaveData.GTA3
@@ -118,7 +119,7 @@ namespace GTASaveData.GTA3
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            int size = GTA3Save.ReadBlockHeader(buf, out string tag);
+            int size = SaveHelper.ReadBlockHeader(buf, out string tag);
             Debug.Assert(tag == "ZNS");
 
             CurrentZoneIndex = buf.ReadInt32();
@@ -134,13 +135,13 @@ namespace GTASaveData.GTA3
             NumberOfMapZones = buf.ReadInt16();
             NumberOfAudioZones = buf.ReadInt16();
 
-            Debug.Assert(buf.Offset == size + GTA3Save.BlockHeaderSize);
-            Debug.Assert(size == SizeOf<ZoneData>() - GTA3Save.BlockHeaderSize);
+            Debug.Assert(buf.Offset == size + SaveHelper.BlockHeaderSize);
+            Debug.Assert(size == SizeOf<ZoneData>() - SaveHelper.BlockHeaderSize);
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            GTA3Save.WriteBlockHeader(buf, "ZNS", SizeOf<ZoneData>() - GTA3Save.BlockHeaderSize);
+            SaveHelper.WriteBlockHeader(buf, "ZNS", SizeOf<ZoneData>() - SaveHelper.BlockHeaderSize);
 
             buf.Write(CurrentZoneIndex);
             buf.Write((int) CurrentLevel);

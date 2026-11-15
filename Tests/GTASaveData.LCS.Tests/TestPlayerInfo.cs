@@ -14,12 +14,12 @@ namespace GTASaveData.LCS.Tests
                 .RuleFor(x => x.WastedBustedTime, f => f.Random.UInt())
                 .RuleFor(x => x.TrafficMultiplier, f => f.Random.Short())
                 .RuleFor(x => x.RoadDensity, f => f.Random.Float())
-                .RuleFor(x => x.CarDensity, f => p.FileType.IsMobile ? f.Random.Short() : (short) 0)
+                .RuleFor(x => x.CarDensity, f => p.IsMobile ? f.Random.Short() : (short) 0)
                 .RuleFor(x => x.PackagesTotal, f => f.Random.Int())
-                .RuleFor(x => x.UnknownData, f => p.FileType.IsPS2 ? f.Random.Bytes(77) : new byte[77])
-                .RuleFor(x => x.PspUnknownData, f => p.FileType.IsPSP ? f.Random.Bytes(74) : new byte[74])
-                .RuleFor(x => x.UnknownState, f => p.FileType.IsMobile ? f.Random.Byte() : (byte) 0)
-                .RuleFor(x => x.UnknownFlag, f => p.FileType.IsMobile ? f.Random.Byte() : (byte) 0)
+                .RuleFor(x => x.UnknownData, f => p.IsPS2 ? f.Random.Bytes(77) : new byte[77])
+                .RuleFor(x => x.PspUnknownData, f => p.IsPSP ? f.Random.Bytes(74) : new byte[74])
+                .RuleFor(x => x.UnknownState, f => p.IsMobile ? f.Random.Byte() : (byte) 0)
+                .RuleFor(x => x.UnknownFlag, f => p.IsMobile ? f.Random.Byte() : (byte) 0)
                 .RuleFor(x => x.MoneyOnScreen, f => f.Random.Int())
                 .RuleFor(x => x.PackagesCollected, f => f.Random.Int())
                 .RuleFor(x => x.MaxHealth, f => f.Random.Byte())
@@ -29,13 +29,13 @@ namespace GTASaveData.LCS.Tests
                 .RuleFor(x => x.FireProof, f => f.Random.Bool())
                 .RuleFor(x => x.GetOutOfJailFree, f => f.Random.Bool())
                 .RuleFor(x => x.GetOutOfHospitalFree, f => f.Random.Bool())
-                .RuleFor(x => x.PlayerName, f => p.FileType.IsMobile ? Generator.Words(f, PlayerInfo.MaxPlayerNameLength - 1) : "");
+                .RuleFor(x => x.PlayerName, f => p.IsMobile ? Generator.Words(f, PlayerInfo.MaxPlayerNameLength - 1) : "");
 
             return model.Generate();
         }
 
         [Theory]
-        [MemberData(nameof(FileFormats))]
+        [MemberData(nameof(FileLayouts))]
         public void RandomDataSerialization(LCSSaveParams p)
         {
             PlayerInfo x0 = GenerateTestObject(p);

@@ -8,6 +8,11 @@ namespace GTASaveData
         public PaddingScheme PaddingType { get; set; }
         public byte[] PaddingBytes { get; set; }
 
+        /// <summary>
+        /// The file layout used to read and write this save.
+        /// </summary>
+        public FileLayout FileLayout { get; set; }
+
         public SerializationParams()
         {
             BigEndian = false;
@@ -21,6 +26,7 @@ namespace GTASaveData
             PaddingType = other.PaddingType;
             PaddingBytes = new byte[other.PaddingBytes.Length];
             Array.Copy(other.PaddingBytes, PaddingBytes, PaddingBytes.Length);
+            FileLayout = other.FileLayout;
         }
     }
 }

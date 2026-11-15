@@ -12,14 +12,14 @@ namespace GTASaveData.GTA3.Tests
                 .RuleFor(x => x.State, f => f.PickRandom<WeaponState>())
                 .RuleFor(x => x.AmmoInClip, f => f.Random.Int())
                 .RuleFor(x => x.AmmoInClip, f => f.Random.Int())
-                .RuleFor(x => x.AddRotOffset, f => (!p.FileType.IsPS2) ? f.Random.Bool() : default);
+                .RuleFor(x => x.AddRotOffset, f => (!p.IsPS2) ? f.Random.Bool() : default);
 
             return model.Generate();
         }
 
         [Theory]
-        [MemberData(nameof(FileTypes))]
-        public void RandomDataSerialization(FileType t)
+        [MemberData(nameof(FileLayouts))]
+        public void RandomDataSerialization(FileLayout t)
         {
             GTA3SaveParams p = GTA3SaveParams.GetDefaults(t);
             Weapon x0 = GenerateTestObject(p);
@@ -36,8 +36,8 @@ namespace GTASaveData.GTA3.Tests
         }
 
         [Theory]
-        [MemberData(nameof(FileTypes))]
-        public void CopyConstructor(FileType t)
+        [MemberData(nameof(FileLayouts))]
+        public void CopyConstructor(FileLayout t)
         {
             GTA3SaveParams p = GTA3SaveParams.GetDefaults(t);
             Weapon x0 = GenerateTestObject(p);

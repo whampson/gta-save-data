@@ -8,12 +8,12 @@ namespace GTASaveData.VCS.Tests
 {
     public class TestSaveFileVCS : Base<SaveFileVCS>
     {
-        public override SaveFileVCS GenerateTestObject(FileType format)
+        public override SaveFileVCS GenerateTestObject(VCSSaveParams p)
         {
             Faker<SaveFileVCS> model = new Faker<SaveFileVCS>()
-                .RuleFor(x => x.FileType, format)
-                .RuleFor(x => x.SimpleVars, Generator.Generate<SimpleVariables, TestSimpleVariables>(format))
-                .RuleFor(x => x.Scripts, Generator.Generate<ScriptData, TestScriptData>(format))
+                .RuleFor(x => x.FileLayout, p.FileLayout)
+                .RuleFor(x => x.SimpleVars, Generator.Generate<SimpleVariables, TestSimpleVariables, VCSSaveParams>(p))
+                .RuleFor(x => x.Scripts, Generator.Generate<ScriptData, TestScriptData, VCSSaveParams>(p))
                 // .RuleFor(x => x.Garages, Generator.Generate<GarageData, TestGarageData>(format))
                 // .RuleFor(x => x.PlayerInfo, Generator.Generate<PlayerInfo, TestPlayerInfo>(format))
                 // .RuleFor(x => x.Stats, Generator.Generate<Stats, TestStats>(format))
@@ -24,38 +24,39 @@ namespace GTASaveData.VCS.Tests
 
         [Theory]
         [MemberData(nameof(TestFiles))]
-        public void FileFormatDetection(FileType expectedFormat, string filename)
+        public void FileFormatDetection(FileLayout expectedFormat, string filename)
         {
-            string path = TestData.GetTestDataPath(TestFramework.Game.VCS, expectedFormat, filename);
-            SaveFile.TryGetFileType<SaveFileVCS>(path, out FileType detectedFormat);
+            string path = TestData.GetTestDataPath(Game.VCS, expectedFormat, filename);
+            SaveFileVCS.TryGetFileLayout(path, out FileLayout detectedFormat);
 
             Assert.Equal(expectedFormat, detectedFormat);
         }
 
         [Theory]
-        [MemberData(nameof(FileFormats))]
-        public void RandomDataSerialization(FileType format)
+        [MemberData(nameof(FileLayouts))]
+        public void RandomDataSerialization(VCSSaveParams p)
         {
-            SaveFileVCS x0 = GenerateTestObject(format);
-            SaveFileVCS x1 = CreateSerializedCopy(x0, format, out byte[] data);
+            SaveFileVCS x0 = GenerateTestObject(p);
+            SaveFileVCS x1 = CreateSerializedCopy(x0, p, out byte[] data);
 
             AssertSavesAreEqual(x0, x1);
-            AssertCheckSumValid(data, format);
-            Assert.Equal(GetSizeOfTestObject(x0, format), data.Length);
+            AssertCheckSumValid(data, p.FileLayout);
+            Assert.Equal(GetSizeOfTestObject(x0, p), data.Length);
         }
 
         [Theory]
         [MemberData(nameof(TestFiles))]
-        public void RealDataSerialization(FileType format, string filename)
+        public void RealDataSerialization(FileLayout format, string filename)
         {
-            string path = TestData.GetTestDataPath(TestFramework.Game.VCS, format, filename);
+            string path = TestData.GetTestDataPath(Game.VCS, format, filename);
 
-            SaveFileVCS x0 = SaveFile.Load<SaveFileVCS>(path, format);
-            SaveFileVCS x1 = CreateSerializedCopy(x0, format, out byte[] data);
+            SaveFileVCS x0 = SaveFileVCS.LoadFromFile(path, format);
+            VCSSaveParams p = VCSSaveParams.GetDefaults(format);
+            SaveFileVCS x1 = CreateSerializedCopy(x0, p, out byte[] data);
 
             AssertSavesAreEqual(x0, x1);
             AssertCheckSumValid(data, format);
-            Assert.Equal(GetSizeOfTestObject(x0, format), data.Length);
+            Assert.Equal(GetSizeOfTestObject(x0, p), data.Length);
         }
 
         [Fact]
@@ -77,9 +78,9 @@ namespace GTASaveData.VCS.Tests
             Assert.Equal(x0, x1);
         }
 
-        private void AssertCheckSumValid(byte[] data, FileType format)
+        private void AssertCheckSumValid(byte[] data, FileLayout format)
         {
-            if (format.IsPS2)
+            if (format == SaveFileVCS.FileLayouts.PS2)
             {
                 int sumOffset = data.Length - 4;
                 int calculatedSum = data.Take(sumOffset).Sum(x => x);

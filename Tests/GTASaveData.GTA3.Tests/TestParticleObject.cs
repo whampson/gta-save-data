@@ -26,14 +26,14 @@ namespace GTASaveData.GTA3.Tests
                 .RuleFor(x => x.Color, f => f.Random.UInt())
                 .RuleFor(x => x.DestroyWhenFar, f => f.Random.Bool())
                 .RuleFor(x => x.CreationChance, f => f.Random.SByte())
-                .RuleFor(x => x.Unknown, f => (p.FileType.IsPS2) ? f.Random.Int() : default);
+                .RuleFor(x => x.Unknown, f => (p.IsPS2) ? f.Random.Int() : default);
 
             return model.Generate();
         }
 
         [Theory]
-        [MemberData(nameof(FileTypes))]
-        public void RandomDataSerialization(FileType t)
+        [MemberData(nameof(FileLayouts))]
+        public void RandomDataSerialization(FileLayout t)
         {
             GTA3SaveParams p = GTA3SaveParams.GetDefaults(t);
             ParticleObject x0 = GenerateTestObject(p);
@@ -64,8 +64,8 @@ namespace GTASaveData.GTA3.Tests
 
 
         [Theory]
-        [MemberData(nameof(FileTypes))]
-        public void CopyConstructor(FileType t)
+        [MemberData(nameof(FileLayouts))]
+        public void CopyConstructor(FileLayout t)
         {
             GTA3SaveParams p = GTA3SaveParams.GetDefaults(t);
             ParticleObject x0 = GenerateTestObject(p);

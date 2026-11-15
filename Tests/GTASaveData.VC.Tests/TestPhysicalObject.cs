@@ -7,7 +7,7 @@ namespace GTASaveData.VC.Tests
 {
     public class TestPhysicalObject : Base<PhysicalObject>
     {
-        public override PhysicalObject GenerateTestObject(FileType format)
+        public override PhysicalObject GenerateTestObject(VCSaveParams p)
         {
             Faker<PhysicalObject> model = new Faker<PhysicalObject>()
                 .RuleFor(x => x.ModelIndex, f => f.Random.Short())
@@ -35,11 +35,11 @@ namespace GTASaveData.VC.Tests
         }
 
         [Theory]
-        [MemberData(nameof(FileFormats))]
-        public void RandomDataSerialization(FileType format)
+        [MemberData(nameof(FileLayouts))]
+        public void RandomDataSerialization(VCSaveParams p)
         {
-            PhysicalObject x0 = GenerateTestObject(format);
-            PhysicalObject x1 = CreateSerializedCopy(x0, format, out byte[] data);
+            PhysicalObject x0 = GenerateTestObject(p);
+            PhysicalObject x1 = CreateSerializedCopy(x0, p, out byte[] data);
 
             Assert.Equal(x0.ModelIndex, x1.ModelIndex);
             Assert.Equal(x0.Handle, x1.Handle);
@@ -62,7 +62,7 @@ namespace GTASaveData.VC.Tests
             Assert.Equal(x0.EntityFlags, x1.EntityFlags);
 
             Assert.Equal(x0, x1);
-            Assert.Equal(GetSizeOfTestObject(x0, format), data.Length);
+            Assert.Equal(GetSizeOfTestObject(x0, p), data.Length);
         }
 
 

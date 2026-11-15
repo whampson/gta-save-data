@@ -236,7 +236,7 @@ namespace GTASaveData.LCS
         protected override void ReadData(DataBuffer buf, SerializationParams p)
         {
             LCSSaveParams param = p as LCSSaveParams;
-            bool is64 = param.FileType.IsMobile64;
+            bool is64 = param.IsMobile64;
 
             NextScriptPointer = is64 ? buf.ReadUInt64() : buf.ReadUInt32();
             PrevScriptPointer = is64 ? buf.ReadUInt64() : buf.ReadUInt32();
@@ -270,7 +270,7 @@ namespace GTASaveData.LCS
         protected override void WriteData(DataBuffer buf, SerializationParams p)
         {
             LCSSaveParams param = p as LCSSaveParams;
-            bool is64 = param.FileType.IsMobile64;
+            bool is64 = param.IsMobile64;
 
             if (is64)
             {
@@ -313,8 +313,8 @@ namespace GTASaveData.LCS
         {
             Debug.Assert(Size64 == Size32 + (3 * sizeof(int)));
 
-            return ((p as LCSSaveParams).FileType.IsMobile64)
-                ? Size64 : Size32; 
+            return (p as LCSSaveParams).IsMobile64
+                ? Size64 : Size32;
         }
 
         public override bool Equals(object obj)

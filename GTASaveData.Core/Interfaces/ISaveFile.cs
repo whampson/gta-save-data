@@ -12,5 +12,10 @@ namespace GTASaveData.Interfaces
         /// The <i>Grand Theft Auto</i> game this save belongs to.
         /// </summary>
         Game Game { get; }
+
+        /// <summary>
+        /// The file layout used to read and write this save.
+        /// </summary>
+        FileLayout FileLayout { get; set; }
     }
 }

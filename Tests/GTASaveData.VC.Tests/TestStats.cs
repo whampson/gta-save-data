@@ -7,7 +7,7 @@ namespace GTASaveData.VC.Tests
 {
     public class TestStats : Base<Stats>
     {
-        public override Stats GenerateTestObject(FileType format)
+        public override Stats GenerateTestObject(VCSaveParams p)
         {
             Faker<Stats> model = new Faker<Stats>()
                 .RuleFor(x => x.PeopleKilledByPlayer, f => f.Random.Int())
@@ -103,11 +103,11 @@ namespace GTASaveData.VC.Tests
         }
 
         [Theory]
-        [MemberData(nameof(FileFormats))]
-        public void RandomDataSerialization(FileType format)
+        [MemberData(nameof(FileLayouts))]
+        public void RandomDataSerialization(VCSaveParams p)
         {
-            Stats x0 = GenerateTestObject(format);
-            Stats x1 = CreateSerializedCopy(x0, format, out byte[] data);
+            Stats x0 = GenerateTestObject(p);
+            Stats x1 = CreateSerializedCopy(x0, p, out byte[] data);
 
             Assert.Equal(x0.PeopleKilledByPlayer, x1.PeopleKilledByPlayer);
             Assert.Equal(x0.PeopleKilledByOthers, x1.PeopleKilledByOthers);
@@ -199,7 +199,7 @@ namespace GTASaveData.VC.Tests
             Assert.Equal(x0.FavoriteRadioStationList, x1.FavoriteRadioStationList);
 
             Assert.Equal(x0, x1);
-            Assert.Equal(GetSizeOfTestObject(x0, format), data.Length);
+            Assert.Equal(GetSizeOfTestObject(x0, p), data.Length);
         }
 
         [Fact]

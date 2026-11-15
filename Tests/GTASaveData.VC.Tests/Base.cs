@@ -3,51 +3,51 @@ using TestFramework;
 
 namespace GTASaveData.VC.Tests
 {
-    public abstract class Base<T> : SaveDataObjectTestBase<T>
+    public abstract class Base<T> : SaveDataObjectTestBase<T, VCSaveParams>
         where T : SaveDataObject, new()
     {
-        public static IEnumerable<object[]> FileFormats => new[]
+        public static IEnumerable<object[]> FileLayouts => new[]
         {
-            new object[] { SaveFileVC.FileFormats.Android },
-            new object[] { SaveFileVC.FileFormats.iOS },
-            new object[] { SaveFileVC.FileFormats.PC },
-            new object[] { SaveFileVC.FileFormats.PC_Steam },
-            //new object[] { SaveFileVC.FileFormats.PS2 },
-            //new object[] { SaveFileVC.FileFormats.Xbox },
+            new object[] { VCSaveParams.GetDefaults(SaveFileVC.FileLayouts.Android) },
+            new object[] { VCSaveParams.GetDefaults(SaveFileVC.FileLayouts.iOS) },
+            new object[] { VCSaveParams.GetDefaults(SaveFileVC.FileLayouts.PC) },
+            new object[] { VCSaveParams.GetDefaults(SaveFileVC.FileLayouts.PC_Steam) },
+            //new object[] { VCSaveParams.GetDefaults(SaveFileVC.FileLayouts.PS2) },
+            //new object[] { VCSaveParams.GetDefaults(SaveFileVC.FileLayouts.Xbox) },
         };
 
         public static IEnumerable<object[]> TestFiles => new[]
         {
-            new object[] { SaveFileVC.FileFormats.Android, "CAP_1" },
-            new object[] { SaveFileVC.FileFormats.Android, "COK_4" },
-            new object[] { SaveFileVC.FileFormats.Android, "CUB_1" },
-            new object[] { SaveFileVC.FileFormats.Android, "FIN_1 0" },
-            new object[] { SaveFileVC.FileFormats.Android, "FIN_1 1" },
-            new object[] { SaveFileVC.FileFormats.Android, "LAW_3" },
-            new object[] { SaveFileVC.FileFormats.iOS, "FIN_1 0" },
-            new object[] { SaveFileVC.FileFormats.iOS, "FIN_1 1" },
-            new object[] { SaveFileVC.FileFormats.iOS, "FIN_1 2" },
-            new object[] { SaveFileVC.FileFormats.iOS, "ITBEG" },
-            new object[] { SaveFileVC.FileFormats.PC, "COK_2" },
-            new object[] { SaveFileVC.FileFormats.PC, "CREAM" },
-            new object[] { SaveFileVC.FileFormats.PC, "FIN_1" },
-            new object[] { SaveFileVC.FileFormats.PC, "ITBEG" },
-            new object[] { SaveFileVC.FileFormats.PC, "ITBEG Japan" },
-            new object[] { SaveFileVC.FileFormats.PC, "ITBEG StarterSave" },
-            new object[] { SaveFileVC.FileFormats.PC, "JOB_5" },
-            new object[] { SaveFileVC.FileFormats.PC, "TEX_3" },
-            new object[] { SaveFileVC.FileFormats.PC_Steam, "BUD_3" },
-            new object[] { SaveFileVC.FileFormats.PC_Steam, "COK_3" },
-            new object[] { SaveFileVC.FileFormats.PC_Steam, "FIN_1" },
-            //new object[] { SaveFileVC.FileFormats.PS2, "CREAM" },
-            //new object[] { SaveFileVC.FileFormats.PS2, "FIN_1 1" },
-            //new object[] { SaveFileVC.FileFormats.PS2, "FIN_1 2" },
-            //new object[] { SaveFileVC.FileFormats.PS2, "FIN_1 3" },
-            //new object[] { SaveFileVC.FileFormats.PS2, "TEX_1" },
-            //new object[] { SaveFileVC.FileFormats.PS2, "TEX_2" },
-            //new object[] { SaveFileVC.FileFormats.Xbox, "CAP_1" },
-            //new object[] { SaveFileVC.FileFormats.Xbox, "FIN_1" },
-            //new object[] { SaveFileVC.FileFormats.Xbox, "LAW_2" },
+            new object[] { SaveFileVC.FileLayouts.Android, "CAP_1" },
+            new object[] { SaveFileVC.FileLayouts.Android, "COK_4" },
+            new object[] { SaveFileVC.FileLayouts.Android, "CUB_1" },
+            new object[] { SaveFileVC.FileLayouts.Android, "FIN_1 0" },
+            new object[] { SaveFileVC.FileLayouts.Android, "FIN_1 1" },
+            new object[] { SaveFileVC.FileLayouts.Android, "LAW_3" },
+            new object[] { SaveFileVC.FileLayouts.iOS, "FIN_1 0" },
+            new object[] { SaveFileVC.FileLayouts.iOS, "FIN_1 1" },
+            new object[] { SaveFileVC.FileLayouts.iOS, "FIN_1 2" },
+            new object[] { SaveFileVC.FileLayouts.iOS, "ITBEG" },
+            new object[] { SaveFileVC.FileLayouts.PC, "COK_2" },
+            new object[] { SaveFileVC.FileLayouts.PC, "CREAM" },
+            new object[] { SaveFileVC.FileLayouts.PC, "FIN_1" },
+            new object[] { SaveFileVC.FileLayouts.PC, "ITBEG" },
+            new object[] { SaveFileVC.FileLayouts.PC, "ITBEG Japan" },
+            new object[] { SaveFileVC.FileLayouts.PC, "ITBEG StarterSave" },
+            new object[] { SaveFileVC.FileLayouts.PC, "JOB_5" },
+            new object[] { SaveFileVC.FileLayouts.PC, "TEX_3" },
+            new object[] { SaveFileVC.FileLayouts.PC_Steam, "BUD_3" },
+            new object[] { SaveFileVC.FileLayouts.PC_Steam, "COK_3" },
+            new object[] { SaveFileVC.FileLayouts.PC_Steam, "FIN_1" },
+            //new object[] { SaveFileVC.FileLayouts.PS2, "CREAM" },
+            //new object[] { SaveFileVC.FileLayouts.PS2, "FIN_1 1" },
+            //new object[] { SaveFileVC.FileLayouts.PS2, "FIN_1 2" },
+            //new object[] { SaveFileVC.FileLayouts.PS2, "FIN_1 3" },
+            //new object[] { SaveFileVC.FileLayouts.PS2, "TEX_1" },
+            //new object[] { SaveFileVC.FileLayouts.PS2, "TEX_2" },
+            //new object[] { SaveFileVC.FileLayouts.Xbox, "CAP_1" },
+            //new object[] { SaveFileVC.FileLayouts.Xbox, "FIN_1" },
+            //new object[] { SaveFileVC.FileLayouts.Xbox, "LAW_2" },
         };
     }
 }

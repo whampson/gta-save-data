@@ -1,11 +1,12 @@
 ﻿using GTASaveData.Interfaces;
+using GTASaveData.Types;
 using System;
 using System.Diagnostics;
 using System.Numerics;
 
 namespace GTASaveData.VCS
 {
-    public class SimpleVariables : SaveDataObject, ISimpleVariables,
+    public class SimpleVariables : SaveDataObject,
         IEquatable<SimpleVariables>, IDeepClonable<SimpleVariables>
     {
         private int m_currentLevel;
@@ -374,36 +375,6 @@ namespace GTASaveData.VCS
             set { m_unknownD9hPS2 = value; OnPropertyChanged(); }
         }
 
-        int ISimpleVariables.GameClockHours
-        {
-            get { return GameClockHours; }
-            set { GameClockHours = (byte) value; OnPropertyChanged(); }
-        }
-
-        int ISimpleVariables.GameClockMinutes
-        {
-            get { return GameClockMinutes; }
-            set { GameClockMinutes = (byte) value; OnPropertyChanged(); }
-        }
-
-        int ISimpleVariables.OldWeatherType
-        {
-            get { return (int) OldWeatherType; }
-            set { OldWeatherType = (WeatherType) value; OnPropertyChanged(); }
-        }
-
-        int ISimpleVariables.NewWeatherType
-        {
-            get { return (int) NewWeatherType; }
-            set { NewWeatherType = (WeatherType) value; OnPropertyChanged(); }
-        }
-
-        int ISimpleVariables.ForcedWeatherType
-        {
-            get { return (int) ForcedWeatherType; }
-            set { ForcedWeatherType = (WeatherType) value; OnPropertyChanged(); }
-        }
-
         public SimpleVariables()
         {
             TimeStamp = Date.MinValue;
@@ -467,8 +438,10 @@ namespace GTASaveData.VCS
             UnknownD9hPS2 = other.UnknownD9hPS2;
         }
 
-        protected override void ReadData(DataBuffer buf, FileType fmt)
+        protected override void ReadData(DataBuffer buf, SerializationParams p)
         {
+            VCSSaveParams param = p as VCSSaveParams;
+
             buf.Skip(8); // unused
             CurrentLevel = buf.ReadInt32();
             CurrentArea = buf.ReadInt32();
@@ -501,7 +474,7 @@ namespace GTASaveData.VCS
             ShowSubtitles = buf.ReadBool();
             buf.Skip(2);
             RadarMode = (RadarMode) buf.ReadInt32();
-            if (fmt.IsPS2)
+            if (param.IsPS2)
             {
                 BlurOn = buf.ReadBool(4);
                 Unknown78hPS2 = buf.ReadInt32();    // possibly unused setting
@@ -531,7 +504,7 @@ namespace GTASaveData.VCS
                 TrailsOn = buf.ReadBool(4);
                 TimeStamp = buf.ReadStruct<Date>();
             }
-            else if (fmt.IsPSP)
+            else if (param.IsPSP)
             {
                 BlurOn = buf.ReadBool();
                 buf.Skip(3);
@@ -553,11 +526,13 @@ namespace GTASaveData.VCS
                 PlayerPosition = buf.ReadStruct<Vector3>();
             }
 
-            Debug.Assert(buf.Offset == GetSize(fmt));
+            Debug.Assert(buf.Offset == GetSize(param));
         }
 
-        protected override void WriteData(DataBuffer buf, FileType fmt)
+        protected override void WriteData(DataBuffer buf, SerializationParams p)
         {
+            VCSSaveParams param = p as VCSSaveParams;
+
             buf.Skip(4);    // unused
             buf.Write(3);   // always 3
             buf.Write(CurrentLevel);
@@ -591,7 +566,7 @@ namespace GTASaveData.VCS
             buf.Write(ShowSubtitles);
             buf.Skip(2);
             buf.Write((int) RadarMode);
-            if (fmt.IsPS2)
+            if (param.IsPS2)
             {
                 buf.Write(BlurOn, 4);
                 buf.Write(Unknown78hPS2);
@@ -621,7 +596,7 @@ namespace GTASaveData.VCS
                 buf.Write(TrailsOn, 4);
                 buf.Write(TimeStamp);
             }
-            else if (fmt.IsPSP)
+            else if (param.IsPSP)
             {
                 buf.Write(BlurOn);
                 buf.Skip(3);
@@ -643,14 +618,16 @@ namespace GTASaveData.VCS
                 buf.Write(PlayerPosition);
             }
 
-            Debug.Assert(buf.Offset == GetSize(fmt));
+            Debug.Assert(buf.Offset == GetSize(param));
         }
 
-        protected override int GetSize(FileType fmt)
+        protected override int GetSize(SerializationParams p)
         {
-            if (fmt.IsPSP) return 0xC8;
-            if (fmt.IsPS2) return 0x104;
-            throw SizeNotDefined(fmt);
+            VCSSaveParams param = p as VCSSaveParams;
+
+            if (param.IsPSP) return 0xC8;
+            if (param.IsPS2) return 0x104;
+            throw SizeNotDefined(param);
         }
 
         public override bool Equals(object obj)

@@ -9,13 +9,13 @@ namespace GTASaveData.VC.Tests
 {
     public class TestSaveFileVC : Base<SaveFileVC>
     {
-        public override SaveFileVC GenerateTestObject(FileType format)
+        public override SaveFileVC GenerateTestObject(VCSaveParams p)
         {
             Faker<SaveFileVC> model = new Faker<SaveFileVC>()
-                .RuleFor(x => x.FileType, format)
-                .RuleFor(x => x.SimpleVars, Generator.Generate<SimpleVariables, TestSimpleVariables>(format))
+                .RuleFor(x => x.Params, p)
+                .RuleFor(x => x.SimpleVars, Generator.Generate<SimpleVariables, TestSimpleVariables, VCSaveParams>(p))
                 //.RuleFor(x => x.Scripts, Generator.Generate<TheScripts, TestTheScripts>(format))
-                .RuleFor(x => x.PedPool, Generator.Generate<PedPool, TestPedPool>(format))
+                .RuleFor(x => x.PedPool, Generator.Generate<PedPool, TestPedPool, VCSaveParams>(p))
                 //.RuleFor(x => x.Garages, Generator.Generate<Garages, TestGarages>(format))
                 //.RuleFor(x => x.VehiclePool, Generator.Generate<VehiclePool, TestVehiclePool>(format))
                 //.RuleFor(x => x.ObjectPool, Generator.Generate<ObjectPool, TestObjectPool>(format))
@@ -27,11 +27,11 @@ namespace GTASaveData.VC.Tests
                 //.RuleFor(x => x.RadarBlips, Generator.Generate<RadarBlips, TestRadarBlips>(format))
                 //.RuleFor(x => x.Zones, Generator.Generate<Zones, TestZones>(format))
                 //.RuleFor(x => x.GangData, Generator.Generate<GangData, TestGangData>(format))
-                .RuleFor(x => x.CarGenerators, Generator.Generate<CarGeneratorData, TestCarGeneratorData>(format))
+                .RuleFor(x => x.CarGenerators, Generator.Generate<CarGeneratorData, TestCarGeneratorData, VCSaveParams>(p))
                 //.RuleFor(x => x.ParticleObjects, Generator.Generate<Particles, TestParticles>(format))
                 //.RuleFor(x => x.AudioScriptObjects, Generator.Generate<AudioScriptObjects, TestAudioScriptObjects>(format))
                 //.RuleFor(x => x.PlayerInfo, Generator.Generate<PlayerInfo, TestPlayerInfo>(format))
-                .RuleFor(x => x.Stats, Generator.Generate<Stats, TestStats>(format))
+                .RuleFor(x => x.Stats, Generator.Generate<Stats, TestStats, VCSaveParams>(p))
                 //.RuleFor(x => x.Streaming, Generator.Generate<Streaming, TestStreaming>(format))
                 //.RuleFor(x => x.PedTypeInfo, Generator.Generate<PedTypeInfo, TestPedTypeInfo>(format))
                 ;
@@ -41,38 +41,39 @@ namespace GTASaveData.VC.Tests
 
         [Theory]
         [MemberData(nameof(TestFiles))]
-        public void FileFormatDetection(FileType expectedFormat, string filename)
+        public void FileFormatDetection(FileLayout expectedFormat, string filename)
         {
-            string path = TestData.GetTestDataPath(TestFramework.Game.VC, expectedFormat, filename);
-            SaveFile.TryGetFileType<SaveFileVC>(path, out FileType detectedFormat);
+            string path = TestData.GetTestDataPath(Game.VC, expectedFormat, filename);
+            SaveFileVC.TryGetFileLayout(path, out FileLayout detectedFormat);
 
             Assert.Equal(expectedFormat, detectedFormat);
         }
 
         [Theory]
-        [MemberData(nameof(FileFormats))]
-        public void RandomDataSerialization(FileType format)
+        [MemberData(nameof(FileLayouts))]
+        public void RandomDataSerialization(VCSaveParams p)
         {
-            using SaveFileVC x0 = GenerateTestObject(format);
-            using SaveFileVC x1 = CreateSerializedCopy(x0, format, out byte[] data);
+            using SaveFileVC x0 = GenerateTestObject(p);
+            using SaveFileVC x1 = CreateSerializedCopy(x0, p, out byte[] data);
 
             AssertSavesAreEqual(x0, x1);
-            AssertCheckSumValid(data, format);
-            Assert.Equal(GetSizeOfTestObject(x0, format), data.Length);
+            AssertCheckSumValid(data, p.FileLayout);
+            Assert.Equal(GetSizeOfTestObject(x0, p), data.Length);
         }
 
         [Theory]
         [MemberData(nameof(TestFiles))]
-        public void RealDataSerialization(FileType format, string filename)
+        public void RealDataSerialization(FileLayout format, string filename)
         {
-            string path = TestData.GetTestDataPath(TestFramework.Game.VC, format, filename);
+            string path = TestData.GetTestDataPath(Game.VC, format, filename);
 
-            using SaveFileVC x0 = SaveFile.Load<SaveFileVC>(path, format);
-            using SaveFileVC x1 = CreateSerializedCopy(x0, format, out byte[] data);
+            VCSaveParams p = VCSaveParams.GetDefaults(format);
+            using SaveFileVC x0 = SaveFileVC.Load(path, format);
+            using SaveFileVC x1 = CreateSerializedCopy(x0, p, out byte[] data);
 
             AssertSavesAreEqual(x0, x1);
             AssertCheckSumValid(data, format);
-            Assert.Equal(GetSizeOfTestObject(x0, format), data.Length);
+            Assert.Equal(GetSizeOfTestObject(x0, p), data.Length);
         }
 
         [Fact]
@@ -87,7 +88,7 @@ namespace GTASaveData.VC.Tests
         [Fact]
         public void BlockBounds()
         {
-            string path = TestData.GetTestDataPath(TestFramework.Game.VC, SaveFileVC.FileFormats.PC, "COK_2");
+            string path = TestData.GetTestDataPath(Game.VC, SaveFileVC.FileLayouts.PC, "COK_2");
             byte[] data = File.ReadAllBytes(path);
 
             // Fudge the block size
@@ -95,11 +96,11 @@ namespace GTASaveData.VC.Tests
             data[1] = 0xBA;
             data[2] = 0xFE;
             data[3] = 0xCA;
-            Assert.Throws<SerializationException>(() => SaveFile.Load<SaveFileVC>(data, SaveFileVC.FileFormats.PC));
+            Assert.Throws<SerializationException>(() => SaveFileVC.Load(data, VCSaveParams.GetDefaults(SaveFileVC.FileLayouts.PC)));
 
             // TODO: uncomment when Scripts done
             // Make the script space huge
-            //VCSave x = SaveData.Load<VCSave>(path, VCSave.FileFormats.PC);
+            //VCSave x = SaveData.Load<VCSave>(path, VCSave.FileLayouts.PC);
             //x.Scripts.ScriptSpace = GTAObject.CreateArray<byte>(100000);
             //Assert.Throws<SerializationException>(() => x.Save(out byte[] _));
         }
@@ -133,9 +134,9 @@ namespace GTASaveData.VC.Tests
             Assert.Equal(x0, x1);
         }
 
-        private void AssertCheckSumValid(byte[] data, FileType format)
+        private void AssertCheckSumValid(byte[] data, FileLayout format)
         {
-            int sumOffset = (format.IsXbox) ? data.Length - 24 : data.Length - 4;
+            int sumOffset = (format == SaveFileVC.FileLayouts.Xbox) ? data.Length - 24 : data.Length - 4;
             int calculatedSum = data.Take(sumOffset).Sum(x => x);
             int storedSum = BitConverter.ToInt32(data, sumOffset);
             Assert.Equal(calculatedSum, storedSum);
