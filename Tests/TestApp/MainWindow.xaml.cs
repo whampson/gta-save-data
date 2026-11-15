@@ -46,9 +46,9 @@ namespace TestApp
             }
         }
 
-        private void FileTypeMenuItem_Click(object sender, RoutedEventArgs e)
+        private void FileLayoutMenuItem_Click(object sender, RoutedEventArgs e)
         {
-            if (sender is MenuItem item && item.Header is FileType fmt)
+            if (sender is MenuItem item && item.Header is FileLayout fmt)
             {
                 ViewModel.CurrentFileFormat = fmt;
             }

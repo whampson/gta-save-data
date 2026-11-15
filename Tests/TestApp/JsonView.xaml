@@ -9,31 +9,7 @@
     d:DesignHeight="450" d:DesignWidth="800">
 
     <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="35"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
-
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto"/>
-            <ColumnDefinition Width="175"/>
-            <ColumnDefinition Width="*"/>
-        </Grid.ColumnDefinitions>
-
-        <Label Grid.Row="0" Grid.Column="0"
-            HorizontalAlignment="Right"
-            VerticalAlignment="Center"
-            Content="Block:"
-            IsEnabled="{Binding MainViewModel.CurrentSaveFile, Converter={StaticResource NullBooleanConverter}}"/>
-
-        <ComboBox Grid.Row="0" Grid.Column="1"
-            Style="{StaticResource ComboBoxStyle}"
-            ItemsSource="{Binding MainViewModel.BlockNamesForCurrentGame, Mode=OneWay}"
-            SelectedIndex="{Binding SelectedBlockIndex}"
-            SelectionChanged="BlockComboBox_SelectionChanged"
-            IsEnabled="{Binding MainViewModel.CurrentSaveFile, Converter={StaticResource NullBooleanConverter}}"/>
-
-        <TextBox Grid.Row="1" Grid.ColumnSpan="3"
+        <TextBox
             IsReadOnly="True"
             FontFamily="Consolas"
             VerticalScrollBarVisibility="Auto"

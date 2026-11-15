@@ -16,13 +16,6 @@ using System.Windows.Input;
 using WpfEssentials;
 using WpfEssentials.Win32;
 
-using IIIBlock = GTASaveData.GTA3.DataBlock;
-using VCBlock = GTASaveData.VC.DataBlock;
-using SABlock = GTASaveData.SA.DataBlock;
-using LCSBlock = GTASaveData.LCS.DataBlock;
-using VCSBlock = GTASaveData.VCS.DataBlock;
-using IVBlock = GTASaveData.IV.DataBlock;
-
 
 namespace TestApp
 {
@@ -31,11 +24,11 @@ namespace TestApp
         #region Events, Variables, and Properties
         public EventHandler<FileDialogEventArgs> FileDialogRequested;
         public EventHandler<MessageBoxEventArgs> MessageBoxRequested;
-        public EventHandler<FileTypeListEventArgs> PopulateFileTypeList;
+        public EventHandler<FileLayoutListEventArgs> PopulateFileLayoutList;
         public event EventHandler<TabRefreshEventArgs> TabRefresh;
 
         private SaveFile m_currentSaveFile;
-        private FileType m_currentFileFormat;
+        private FileLayout m_currentFileFormat;
         private Game m_selectedGame;
         private string m_statusText;
         private ObservableCollection<TabPageViewModelBase> m_tabs;
@@ -59,7 +52,7 @@ namespace TestApp
             set { m_currentSaveFile = value; OnPropertyChanged(); }
         }
 
-        public FileType CurrentFileFormat
+        public FileLayout CurrentFileFormat
         {
             get { return m_currentFileFormat; }
             set { m_currentFileFormat = value; OnPropertyChanged(); }
@@ -70,8 +63,7 @@ namespace TestApp
             get { return m_selectedGame; }
             set{ m_selectedGame = value;
                 OnPropertyChanged();
-                OnPropertyChanged(nameof(BlockNamesForCurrentGame));
-                OnPropertyChanged(nameof(FileFormatsForCurrentGame));
+                OnPropertyChanged(nameof(FileLayoutsForCurrentGame));
             }
         }
 
@@ -81,36 +73,20 @@ namespace TestApp
             set { m_statusText = value; OnPropertyChanged(); }
         }
 
-        public static Dictionary<Game, IEnumerable<FileType>> FileFormats => new Dictionary<Game, IEnumerable<FileType>>()
+        public static Dictionary<Game, IEnumerable<FileLayout>> FileLayouts => new Dictionary<Game, IEnumerable<FileLayout>>()
         {
-            { Game.None, new List<FileType>() },
-            { Game.GTA3, GTA3Save.FileTypes.GetAll() },
-            { Game.VC, SaveFileVC.FileFormats.GetAll() },
-            { Game.SA, SaveFileSA.FileFormats.GetAll() },
-            { Game.LCS, SaveFileLCS.FileFormats.GetAll() },
-            { Game.VCS, SaveFileVCS.FileFormats.GetAll() },
-            { Game.IV, SaveFileIV.FileFormats.GetAll() },
+            { Game.None, new List<FileLayout>() },
+            { Game.GTA3, GTA3Save.FileLayouts.GetAll() },
+            { Game.VC, SaveFileVC.FileLayouts.GetAll() },
+            { Game.SA, SaveFileSA.FileLayouts.GetAll() },
+            { Game.LCS, LCSSave.FileLayouts.GetAll() },
+            { Game.VCS, SaveFileVCS.FileLayouts.GetAll() },
+            { Game.IV, GTA4Save.FileLayouts.GetAll() },
         };
 
-        public IEnumerable<FileType> FileFormatsForCurrentGame
+        public IEnumerable<FileLayout> FileLayoutsForCurrentGame
         {
-            get { return FileFormats[SelectedGame]; }
-        }
-
-        public static Dictionary<Game, string[]> BlockNames => new Dictionary<Game, string[]>()
-        {
-            { Game.None, new string[0] },
-            { Game.GTA3, Enum.GetNames(typeof(IIIBlock)) },
-            { Game.VC, Enum.GetNames(typeof(VCBlock)) },
-            { Game.SA, Enum.GetNames(typeof(SABlock)) },
-            { Game.LCS, Enum.GetNames(typeof(LCSBlock)) },
-            { Game.VCS, Enum.GetNames(typeof(VCSBlock)) },
-            { Game.IV, Enum.GetNames(typeof(IVBlock)) },
-        };
-
-        public string[] BlockNamesForCurrentGame
-        {
-            get { return BlockNames[SelectedGame]; }
+            get { return FileLayouts[SelectedGame]; }
         }
 
         public MainViewModel()
@@ -188,61 +164,28 @@ namespace TestApp
 
         public void LoadSaveData(string path)
         {
-            // lol
-            if (OpenIfValid<GTA3Save>(path, Game.GTA3)) { }
-            else if (OpenIfValid<SaveFileVC>(path, Game.VC)) { }
-            else if (OpenIfValid<SaveFileSA>(path, Game.SA)) { }
-            else if (OpenIfValid<SaveFileLCS>(path, Game.LCS)) { }
-            else if (OpenIfValid<SaveFileVCS>(path, Game.VCS)) { }
-            else if (OpenIfValid<SaveFileIV>(path, Game.IV)) { }
+            CleanupOldSaveData();
+            CurrentSaveFile = null;
+            FileLayout t = FileLayout.Default;
+
+            if (SaveFile.TryGetFileLayout<GTA3Save>(path, out t)) { CurrentSaveFile = GTA3Save.Load(path, t); SelectedGame = Game.GTA3; }
+            else if (SaveFile.TryGetFileLayout<SaveFileVC>(path, out t)) { CurrentSaveFile = SaveFileVC.Load(path, t); SelectedGame = Game.VC; }
+            else if (SaveFile.TryGetFileLayout<SaveFileSA>(path, out t)) { CurrentSaveFile = SaveFileSA.LoadFromFile(path, t); SelectedGame = Game.SA; }
+            else if (SaveFile.TryGetFileLayout<LCSSave>(path, out t)) { CurrentSaveFile = LCSSave.LoadFromFile(path, t); SelectedGame = Game.LCS; }
+            else if (SaveFile.TryGetFileLayout<SaveFileVCS>(path, out t)) { CurrentSaveFile = SaveFileVCS.LoadFromFile(path, t); SelectedGame = Game.VCS; }
+            else if (SaveFile.TryGetFileLayout<GTA4Save>(path, out t)) { CurrentSaveFile = GTA4Save.LoadFromFile(path, t); SelectedGame = Game.IV; }
 
             if (CurrentSaveFile != null)
             {
+                CurrentFileFormat = t;
                 OnTabRefresh(TabRefreshTrigger.FileLoaded);
                 StatusText = "Loaded " + path + ".";
 
                 OnLoadingFile();
             }
-        }
-
-        private bool OpenIfValid<T>(string path, Game game) where T : SaveFile, new()
-        {
-            if (SaveFile.TryLoad<T>(path, out var _))
+            else
             {
-                DoLoad<T>(path);
-                SelectedGame = game;
-                return true;
-            }
-
-            return false;
-        }
-
-        private bool DoLoad<T>(string path) where T : SaveFile, new()
-        {
-            try
-            {
-                bool detected = SaveFile.TryGetFileType<T>(path, out FileType fmt);
-                if (!detected)
-                {
-                    RequestMessageBoxError(string.Format("Unable to detect file type!"));
-                    return false;
-                }
-                CurrentFileFormat = fmt;
-
-                CleanupOldSaveData();
-                CurrentSaveFile = SaveFile.Load<T>(path, CurrentFileFormat);
-
-                return true;
-            }
-            catch (IOException e)
-            {
-                RequestMessageBoxError("Failed to open file: " + e.Message);
-                return false;
-            }
-            catch (SerializationException e)
-            {
-                RequestMessageBoxError("Failed to open file: " + e.Message);
-                return false;
+                RequestMessageBoxError("Unable to detect file type!");
             }
         }
 
@@ -266,7 +209,7 @@ namespace TestApp
         {
             CleanupOldSaveData();
             CurrentSaveFile = null;
-            CurrentFileFormat = FileType.Default;
+            CurrentFileFormat = FileLayout.Default;
 
             OnTabRefresh(TabRefreshTrigger.FileClosed);
             StatusText = "File closed.";
@@ -280,7 +223,7 @@ namespace TestApp
                 return;
             }
 
-            CurrentSaveFile.FileType = CurrentFileFormat;
+            CurrentSaveFile.FileLayout = CurrentFileFormat;
             CurrentSaveFile.Save(path);
             StatusText = "File saved.";
         }

@@ -144,7 +144,7 @@
 
                 <ComboBox Grid.Row="0" Grid.Column="3"
                     Style="{StaticResource ComboBoxStyle}"
-                    ItemsSource="{Binding FileFormatsForCurrentGame, Mode=OneWay}"
+                    ItemsSource="{Binding FileLayoutsForCurrentGame, Mode=OneWay}"
                     SelectedItem="{Binding CurrentFileFormat}"
                     IsEnabled="{Binding CurrentSaveFile, Converter={StaticResource NullBooleanConverter}}"/>
 
@@ -199,10 +199,10 @@
                             <ToolTip Content="{Binding CurrentFileFormat.Description}"/>
                         </TextBlock.ToolTip>
                         <TextBlock.ContextMenu>
-                            <ContextMenu ItemsSource="{Binding FileFormatsForCurrentGame}">
+                            <ContextMenu ItemsSource="{Binding FileLayoutsForCurrentGame}">
                                 <ContextMenu.ItemContainerStyle>
                                     <Style TargetType="MenuItem">
-                                        <EventSetter Event="Click" Handler="FileTypeMenuItem_Click"/>
+                                        <EventSetter Event="Click" Handler="FileLayoutMenuItem_Click"/>
                                         <Setter Property="Header" Value="{Binding}"/>
                                         <Setter Property="local:MenuItemExtensions.GroupName" Value="FileFormatGroup"/>
                                         <Setter Property="IsCheckable" Value="True"/>

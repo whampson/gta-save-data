@@ -28,10 +28,5 @@ namespace TestApp
             get { return (JsonViewModel) DataContext; }
             set { DataContext = value; }
         }
-
-        private void BlockComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            ViewModel.UpdateTextBox();
-        }
     }
 }
