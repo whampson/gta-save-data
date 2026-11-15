@@ -119,6 +119,7 @@ namespace GTASaveData.GTA3
             NumInvisibilitySettings = other.NumInvisibilitySettings;
             StackDepth = other.StackDepth;
             NumLocalVariables = other.NumLocalVariables;
+            NumGarages = other.NumGarages;
         }
 
         /// <summary>
