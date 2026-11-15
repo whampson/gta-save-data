@@ -6,7 +6,7 @@
              StartupUri="MainWindow.xaml">
     <Application.Resources>
         <econv:EnumDescriptionConverter x:Key="EnumDescriptionConverter"/>
-        <local:EnumBooleanConverter x:Key="EnumBooleanConverter"/>
+        <local:EnumToBooleanConverter x:Key="EnumToBooleanConverter"/>
         <local:NullBooleanConverter x:Key="NullBooleanConverter"/>
 
         <Style TargetType="ComboBox" x:Key="ComboBoxStyle">

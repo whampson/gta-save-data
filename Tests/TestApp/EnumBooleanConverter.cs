@@ -5,8 +5,11 @@ using System.Windows.Data;
 
 namespace TestApp
 {
-    // TODO: wtf does this do again?? attempt to convert a string to a matching enum value? If so, RENAME
-    public class EnumBooleanConverter : IValueConverter
+    /// <summary>
+    /// Converts between an enum value and a boolean, for binding a set of
+    /// radio buttons to a single enum-typed value.
+    /// </summary>
+    public class EnumToBooleanConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {

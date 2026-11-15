@@ -11,19 +11,6 @@ using System.Runtime.ExceptionServices;
 using System.Runtime.InteropServices;
 using System.Text;
 
-// TODO: need to just add a SerializarionParams member to this class
-// and forget about passing it as a parameter everywhere...
-// consider this:
-//
-//  DataBuffer<GTA4Save> buf;
-//  class DataBuffer<T> where T : ISerializationParams
-//  class Gta4Save : ISerializationParams
-//  using (DataBuffer<Gta4Save> buf = ...) {
-//      if (buf.Params.IsSomethingSpecificToGta4) {
-//          ...
-//      }
-//  }
-
 namespace GTASaveData
 {
     /// <summary>
