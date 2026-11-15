@@ -29,6 +29,38 @@ namespace GTASaveData.SA.Tests
         }
 
         [Theory]
+        [MemberData(nameof(PS2TestFiles))]
+        public void FileFormatDetection_PS2(FileLayout expectedFormat, string filename)
+        {
+            string path = TestData.GetTestDataPath(Game.SA, expectedFormat, filename);
+            SaveFileSA.TryGetFileLayout(path, out FileLayout detectedFormat);
+
+            Assert.Equal(expectedFormat, detectedFormat);
+        }
+
+        [Theory]
+        [MemberData(nameof(XboxTestFiles))]
+        public void FileFormatDetection_Xbox(FileLayout expectedFormat, string filename)
+        {
+            string path = TestData.GetTestDataPath(Game.SA, expectedFormat, filename);
+            SaveFileSA.TryGetFileLayout(path, out FileLayout detectedFormat);
+
+            Assert.Equal(expectedFormat, detectedFormat);
+        }
+
+        [Theory]
+        [MemberData(nameof(NonSAFiles))]
+        public void FileFormatDetection_RejectsNonSAFiles(Game game, string subDirectory, string filename)
+        {
+            string path = TestData.GetTestDataPath(game, subDirectory, filename);
+
+            bool detected = SaveFileSA.TryGetFileLayout(path, out FileLayout detectedFormat);
+
+            Assert.False(detected);
+            Assert.Equal(FileLayout.Default, detectedFormat);
+        }
+
+        [Theory]
         [MemberData(nameof(FileLayouts))]
         public void RandomDataSerialization(SASaveParams p)
         {

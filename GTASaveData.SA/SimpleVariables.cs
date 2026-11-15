@@ -11,9 +11,11 @@ namespace GTASaveData.SA
     {
         public const int MaxNameLength = 100;   // PC, not sure if different on other platforms
 
-        private const int SizeOfSimpleVariablesPC = 0x138;
-        private const int SizeOfSimpleVariablesAndroid = 0x1A8;
-        
+        internal const int SizeOfSimpleVariablesPC = 0x138;
+        internal const int SizeOfSimpleVariablesPS2 = 0x148;
+        internal const int SizeOfSimpleVariablesXbox = 0x150;
+        internal const int SizeOfSimpleVariablesAndroid = 0x1A8;
+
         private uint m_versionId;
         private string m_lastMissionPassedName;
         private byte m_missionPackGame;

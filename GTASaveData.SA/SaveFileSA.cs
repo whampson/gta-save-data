@@ -18,6 +18,8 @@ namespace GTASaveData.SA
         IDisposable
     {
         public const int SizeOfOneGameInBytes = 202752;
+        private const int XboxHeaderSize = 0x14;
+        private const int SizeOfOneGameInBytesXbox = SizeOfOneGameInBytes + XboxHeaderSize;
         private const int MaxBufferSize = 65000;
         private const int BlockHeaderSize = 5;
         private const int BlockCount = 28;
@@ -689,8 +691,69 @@ namespace GTASaveData.SA
 
         protected override bool DetectFileLayout(byte[] data, out FileLayout fmt)
         {
-            // TODO
-            fmt = FileLayouts.PC;
+            const int Block0SizePC = SimpleVariables.SizeOfSimpleVariablesPC;
+            const int Block0SizePS2 = SimpleVariables.SizeOfSimpleVariablesPS2;
+            const int Block0SizeMobile = SimpleVariables.SizeOfSimpleVariablesAndroid;
+            const int Block0SizeXbox = SimpleVariables.SizeOfSimpleVariablesXbox;
+
+            if (data == null || data.Length < BlockHeaderSize + Block0SizePC)
+            {
+                goto DetectionFailed;
+            }
+
+            // Xbox wraps the standard block sequence in a 0x14-byte header, so
+            // block 0 starts at the header offset rather than at offset 0.
+            if (HasBlockTag(data, XboxHeaderSize)
+                && HasBlockTag(data, XboxHeaderSize + BlockHeaderSize + Block0SizeXbox)
+                && data.Length == SizeOfOneGameInBytesXbox)
+            {
+                fmt = FileLayouts.Xbox;
+                return true;
+            }
+
+            if (!HasBlockTag(data, 0))
+            {
+                goto DetectionFailed;
+            }
+
+            if (HasBlockTag(data, BlockHeaderSize + Block0SizePC) && data.Length == SizeOfOneGameInBytes)
+            {
+                fmt = FileLayouts.PC;
+                return true;
+            }
+
+            if (HasBlockTag(data, BlockHeaderSize + Block0SizePS2) && data.Length == SizeOfOneGameInBytes)
+            {
+                fmt = FileLayouts.PS2;
+                return true;
+            }
+
+            if (HasBlockTag(data, BlockHeaderSize + Block0SizeMobile))
+            {
+                fmt = FileLayouts.Mobile;
+                return true;
+            }
+
+        DetectionFailed:
+            fmt = FileLayout.Default;
+            return false;
+        }
+
+        private static bool HasBlockTag(byte[] data, int offset)
+        {
+            if (offset < 0 || offset + BlockHeaderSize > data.Length)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < BlockHeaderSize; i++)
+            {
+                if (data[offset + i] != (byte) BlockTagName[i])
+                {
+                    return false;
+                }
+            }
+
             return true;
         }
 

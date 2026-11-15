@@ -64,6 +64,17 @@ namespace GTASaveData.GTA3.Tests
         }
 
         [Theory]
+        [MemberData(nameof(NonGTA3Files))]
+        public void FileFormatDetection_RejectsNonGTA3Files(Game game, string subDirectory, string filename)
+        {
+            string path = TestData.GetTestDataPath(game, subDirectory, filename);
+            bool detected = GTA3Save.TryGetFileLayout(path, out FileLayout detectedFormat);
+
+            Assert.False(detected);
+            Assert.Equal(FileLayout.Default, detectedFormat);
+        }
+
+        [Theory]
         [MemberData(nameof(FileLayouts))]
         public void RandomDataSerialization(FileLayout t)
         {

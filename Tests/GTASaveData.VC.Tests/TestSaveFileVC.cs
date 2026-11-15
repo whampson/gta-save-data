@@ -50,6 +50,28 @@ namespace GTASaveData.VC.Tests
         }
 
         [Theory]
+        [MemberData(nameof(PS2AndXboxTestFiles))]
+        public void FileFormatDetection_PS2AndXbox(FileLayout expectedFormat, string filename)
+        {
+            string path = TestData.GetTestDataPath(Game.VC, expectedFormat, filename);
+            SaveFileVC.TryGetFileLayout(path, out FileLayout detectedFormat);
+
+            Assert.Equal(expectedFormat, detectedFormat);
+        }
+
+        [Theory]
+        [MemberData(nameof(NonVCFiles))]
+        public void FileFormatDetection_RejectsNonVCFiles(Game game, string subDirectory, string filename)
+        {
+            string path = TestData.GetTestDataPath(game, subDirectory, filename);
+
+            bool detected = SaveFileVC.TryGetFileLayout(path, out FileLayout detectedFormat);
+
+            Assert.False(detected);
+            Assert.Equal(FileLayout.Default, detectedFormat);
+        }
+
+        [Theory]
         [MemberData(nameof(FileLayouts))]
         public void RandomDataSerialization(VCSaveParams p)
         {

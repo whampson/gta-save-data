@@ -501,8 +501,6 @@ namespace GTASaveData.VC
 
         protected override bool DetectFileLayout(byte[] data, out FileLayout t)
         {
-            // TODO: PS2, Xbox
-
             bool isMobile = false;
 
             int saveSizeOffset = data.FindFirst(BitConverter.GetBytes(DataSize + 1));
@@ -514,7 +512,12 @@ namespace GTASaveData.VC
                 goto DetectionFailed;
             }
 
-            if (saveSizeOffset == 0x40)
+            if (saveSizeOffset == 0x34)
+            {
+                t = FileLayouts.PS2;
+                return true;
+            }
+            else if (saveSizeOffset == 0x40)
             {
                 isMobile = true;
             }
@@ -530,6 +533,11 @@ namespace GTASaveData.VC
                     t = FileLayouts.PC_Steam;
                     return true;
                 }
+            }
+            else if (saveSizeOffset == 0x150)
+            {
+                t = FileLayouts.Xbox;
+                return true;
             }
 
             int sizeOfPlayerPed;

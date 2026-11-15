@@ -39,15 +39,28 @@ namespace GTASaveData.VC.Tests
             new object[] { SaveFileVC.FileLayouts.PC_Steam, "BUD_3" },
             new object[] { SaveFileVC.FileLayouts.PC_Steam, "COK_3" },
             new object[] { SaveFileVC.FileLayouts.PC_Steam, "FIN_1" },
-            //new object[] { SaveFileVC.FileLayouts.PS2, "CREAM" },
-            //new object[] { SaveFileVC.FileLayouts.PS2, "FIN_1 1" },
-            //new object[] { SaveFileVC.FileLayouts.PS2, "FIN_1 2" },
-            //new object[] { SaveFileVC.FileLayouts.PS2, "FIN_1 3" },
-            //new object[] { SaveFileVC.FileLayouts.PS2, "TEX_1" },
-            //new object[] { SaveFileVC.FileLayouts.PS2, "TEX_2" },
-            //new object[] { SaveFileVC.FileLayouts.Xbox, "CAP_1" },
-            //new object[] { SaveFileVC.FileLayouts.Xbox, "FIN_1" },
-            //new object[] { SaveFileVC.FileLayouts.Xbox, "LAW_2" },
+        };
+
+        // TODO: add these to the above list when proper PS2 and Xbox support added
+        public static IEnumerable<object[]> PS2AndXboxTestFiles => new[]
+        {
+            new object[] { SaveFileVC.FileLayouts.PS2, "CREAM" },
+            new object[] { SaveFileVC.FileLayouts.PS2, "FIN_1 1" },
+            new object[] { SaveFileVC.FileLayouts.PS2, "FIN_1 2" },
+            new object[] { SaveFileVC.FileLayouts.PS2, "FIN_1 3" },
+            new object[] { SaveFileVC.FileLayouts.PS2, "TEX_1" },
+            new object[] { SaveFileVC.FileLayouts.PS2, "TEX_2" },
+            new object[] { SaveFileVC.FileLayouts.Xbox, "CAP_1" },
+            new object[] { SaveFileVC.FileLayouts.Xbox, "FIN_1" },
+            new object[] { SaveFileVC.FileLayouts.Xbox, "LAW_2" },
+        };
+
+        public static IEnumerable<object[]> NonVCFiles => new[]
+        {
+            new object[] { Game.SA, "PC", "CASINO3" },
+            new object[] { Game.GTA3, "PC", "CAT2" },
+            new object[] { Game.LCS, "Android", "MAC3" },
+            new object[] { Game.VCS, "PS2", "DIA_C05" },
         };
     }
 }

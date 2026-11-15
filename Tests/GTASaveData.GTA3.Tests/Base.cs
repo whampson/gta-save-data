@@ -85,5 +85,13 @@ namespace GTASaveData.GTA3.Tests
             new object[] { GTA3Save.FileLayouts.PCDE, "KM4" },
             new object[] { GTA3Save.FileLayouts.PCDE, "AS1" },
         };
+
+        public static IEnumerable<object[]> NonGTA3Files => new[]
+        {
+            new object[] { Game.SA, "PC", "CASINO3" },
+            new object[] { Game.VC, "PC", "COK_2" },
+            new object[] { Game.LCS, "Android", "MAC3" },
+            new object[] { Game.VCS, "PS2", "DIA_C05" },
+        };
     }
 }
