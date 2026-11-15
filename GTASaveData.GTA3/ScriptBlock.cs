@@ -310,7 +310,7 @@ namespace GTASaveData.GTA3
                 swap.NewModel = newModel;
                 return;
             }
-            
+
             swap = FindNextFreeBuildingSwapSlot();
             if (swap != null && oldModel != newModel)
             {
@@ -337,7 +337,6 @@ namespace GTASaveData.GTA3
             return FindInvisibleObject(0);
         }
 
-        
         /// <summary>
         /// Changes a building's visibility.
         /// </summary>
@@ -499,7 +498,7 @@ namespace GTASaveData.GTA3
         public float GetGlobalVariableFloat(int index)
         {
             int bits = Read4BytesFromScript(index * 4);
-            return BitConverter.Int32BitsToSingle(bits);
+            return BitConverter.ToSingle(BitConverter.GetBytes(bits), 0);
         }
 
         /// <summary>
@@ -515,7 +514,7 @@ namespace GTASaveData.GTA3
         /// </summary>
         public void SetGlobalVariable(int index, float value)
         {
-            int bits = BitConverter.SingleToInt32Bits(value);
+            int bits = BitConverter.ToInt32(BitConverter.GetBytes(value), 0);
             Write4BytesToScript(index * 4, bits);
         }
 

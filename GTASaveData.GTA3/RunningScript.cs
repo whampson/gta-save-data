@@ -325,7 +325,7 @@ namespace GTASaveData.GTA3
         /// </summary>
         public float GetLocalAsFloat(int index)
         {
-            return BitConverter.Int32BitsToSingle(Locals[index]);
+            return BitConverter.ToSingle(BitConverter.GetBytes(Locals[index]), 0);
         }
 
         /// <summary>
@@ -341,7 +341,7 @@ namespace GTASaveData.GTA3
         /// </summary>
         public void SetLocal(int index, float value)
         {
-            Locals[index] = BitConverter.SingleToInt32Bits(value);
+            Locals[index] = BitConverter.ToInt32(BitConverter.GetBytes(value), 0);
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
