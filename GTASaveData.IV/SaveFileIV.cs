@@ -86,12 +86,12 @@ namespace GTASaveData.IV
             {
                 if (!TryGetFileLayout<GTA4Save>(path, out t))
                 {
-                    throw new InvalidDataException("Unable to detect file type!");
+                    throw new InvalidDataException("Unable to detect file layout!");
                 }
             }
 
             GTA4SaveParams p = GTA4SaveParams.GetDefaults(t)
-                ?? throw new InvalidDataException($"Invalid file type! ({t})");
+                ?? throw new InvalidDataException($"Invalid file layout! ({t})");
 
             return LoadFromFile<GTA4Save>(path, p, out _);
         }
@@ -102,12 +102,12 @@ namespace GTASaveData.IV
             {
                 if (!TryGetFileLayout<GTA4Save>(path, out t))
                 {
-                    throw new InvalidDataException("Unable to detect file type!");
+                    throw new InvalidDataException("Unable to detect file layout!");
                 }
             }
 
             GTA4SaveParams p = GTA4SaveParams.GetDefaults(t)
-                ?? throw new InvalidDataException($"Invalid file type! ({t})");
+                ?? throw new InvalidDataException($"Invalid file layout! ({t})");
 
             return TryLoadFromFile(path, p, out saveData);
         }

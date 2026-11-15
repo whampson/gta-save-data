@@ -60,12 +60,12 @@ namespace GTASaveData.VCS
             {
                 if (!TryGetFileLayout<SaveFileVCS>(path, out t))
                 {
-                    throw new InvalidDataException("Unable to detect file type!");
+                    throw new InvalidDataException("Unable to detect file layout!");
                 }
             }
 
             VCSSaveParams p = VCSSaveParams.GetDefaults(t)
-                ?? throw new InvalidDataException($"Invalid file type! ({t})");
+                ?? throw new InvalidDataException($"Invalid file layout! ({t})");
 
             return LoadFromFile<SaveFileVCS>(path, p, out _);
         }
@@ -76,12 +76,12 @@ namespace GTASaveData.VCS
             {
                 if (!TryGetFileLayout<SaveFileVCS>(path, out t))
                 {
-                    throw new InvalidDataException("Unable to detect file type!");
+                    throw new InvalidDataException("Unable to detect file layout!");
                 }
             }
 
             VCSSaveParams p = VCSSaveParams.GetDefaults(t)
-                ?? throw new InvalidDataException($"Invalid file type! ({t})");
+                ?? throw new InvalidDataException($"Invalid file layout! ({t})");
 
             return TryLoadFromFile(path, p, out saveData);
         }

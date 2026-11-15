@@ -256,12 +256,12 @@ namespace GTASaveData.SA
             {
                 if (!TryGetFileLayout<SaveFileSA>(path, out t))
                 {
-                    throw new InvalidDataException("Unable to detect file type!");
+                    throw new InvalidDataException("Unable to detect file layout!");
                 }
             }
 
             SASaveParams p = SASaveParams.GetDefaults(t)
-                ?? throw new InvalidDataException($"Invalid file type! ({t})");
+                ?? throw new InvalidDataException($"Invalid file layout! ({t})");
 
             return LoadFromFile<SaveFileSA>(path, p, out _);
         }
@@ -272,12 +272,12 @@ namespace GTASaveData.SA
             {
                 if (!TryGetFileLayout<SaveFileSA>(path, out t))
                 {
-                    throw new InvalidDataException("Unable to detect file type!");
+                    throw new InvalidDataException("Unable to detect file layout!");
                 }
             }
 
             SASaveParams p = SASaveParams.GetDefaults(t)
-                ?? throw new InvalidDataException($"Invalid file type! ({t})");
+                ?? throw new InvalidDataException($"Invalid file layout! ({t})");
 
             return TryLoadFromFile<SaveFileSA>(path, p, out saveData);
         }

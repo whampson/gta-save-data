@@ -306,12 +306,12 @@ namespace GTASaveData.GTA3
             {
                 if (!TryGetFileLayout(path, out t))
                 {
-                    throw new InvalidDataException("Unable to detect file type!");      // TODO: strings.resx
+                    throw new InvalidDataException("Unable to detect file layout!");      // TODO: strings.resx
                 }
             }
 
             GTA3SaveParams param = GTA3SaveParams.GetDefaults(t)
-                ?? throw new InvalidDataException($"Invalid file type! ({t})");
+                ?? throw new InvalidDataException($"Invalid file layout! ({t})");
 
             return LoadFromFile<GTA3Save>(path, param, out _);
         }

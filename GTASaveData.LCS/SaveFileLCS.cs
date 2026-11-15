@@ -85,12 +85,12 @@ namespace GTASaveData.LCS
             {
                 if (!TryGetFileLayout<LCSSave>(path, out t))
                 {
-                    throw new InvalidDataException("Unable to detect file type!");
+                    throw new InvalidDataException("Unable to detect file layout!");
                 }
             }
 
             LCSSaveParams p = LCSSaveParams.GetDefaults(t)
-                ?? throw new InvalidDataException($"Invalid file type! ({t})");
+                ?? throw new InvalidDataException($"Invalid file layout! ({t})");
 
             return LoadFromFile<LCSSave>(path, p, out _);
         }
@@ -101,12 +101,12 @@ namespace GTASaveData.LCS
             {
                 if (!TryGetFileLayout<LCSSave>(path, out t))
                 {
-                    throw new InvalidDataException("Unable to detect file type!");
+                    throw new InvalidDataException("Unable to detect file layout!");
                 }
             }
 
             LCSSaveParams p = LCSSaveParams.GetDefaults(t)
-                ?? throw new InvalidDataException($"Invalid file type! ({t})");
+                ?? throw new InvalidDataException($"Invalid file layout! ({t})");
 
             return TryLoadFromFile(path, p, out saveData);
         }

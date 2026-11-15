@@ -185,7 +185,7 @@ namespace TestApp
             }
             else
             {
-                RequestMessageBoxError("Unable to detect file type!");
+                RequestMessageBoxError("Unable to detect file layout!");
             }
         }
 
