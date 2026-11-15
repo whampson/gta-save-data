@@ -88,6 +88,7 @@ namespace TestApp
         private void MainViewModel_TabRefresh(object sender, TabRefreshEventArgs e)
         {
             ComponentsEnabled = (MainViewModel.SelectedGame == Game.VCS) && (MainViewModel.CurrentSaveFile != null);
+            IsVisible = ComponentsEnabled;
             Empires.Clear();
             m_save = null;
 
