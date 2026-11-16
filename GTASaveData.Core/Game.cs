@@ -27,6 +27,6 @@ namespace GTASaveData
         VCS,
 
         [Description("Grand Theft Auto IV")]
-        IV
+        GTA4
     }
 }

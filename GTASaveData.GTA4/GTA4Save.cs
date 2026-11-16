@@ -1,13 +1,13 @@
-﻿using GTASaveData.Extensions;
+using GTASaveData.Extensions;
 using GTASaveData.Interfaces;
 using System;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
 
-namespace GTASaveData.IV
+namespace GTASaveData.GTA4
 {
-    public class GTA4SaveParams : SerializationParams
+    public class GTA4SaveParams : SerializationParams, ISaveFileParams<GTA4SaveParams>
     {
         // TODO: add custom params here!
 
@@ -78,54 +78,55 @@ namespace GTASaveData.IV
             set { m_blockData[(int) BlockId.Pickups] = value; OnPropertyChanged(); }
         }
 
-        public static GTA4Save LoadFromFile(string path, FileLayout t)
+        public static bool TryDetectFileLayout(string path, out FileLayout t)
         {
-            if (path == null) throw new ArgumentNullException(nameof(path));
-
-            if (t == FileLayout.Default)
-            {
-                if (!TryGetFileLayout<GTA4Save>(path, out t))
-                {
-                    throw new InvalidDataException("Unable to detect file layout!");
-                }
-            }
-
-            GTA4SaveParams p = GTA4SaveParams.GetDefaults(t)
-                ?? throw new InvalidDataException($"Invalid file layout! ({t})");
-
-            return LoadFromFile<GTA4Save>(path, p, out _);
+            return TryDetectFileLayout<GTA4Save>(path, out t);
         }
 
-        public static bool TryLoadFromFile(string path, FileLayout t, out GTA4Save saveData)
+        public static bool TryDetectFileLayout(byte[] buf, out FileLayout t)
         {
-            if (t == FileLayout.Default)
-            {
-                if (!TryGetFileLayout<GTA4Save>(path, out t))
-                {
-                    throw new InvalidDataException("Unable to detect file layout!");
-                }
-            }
-
-            GTA4SaveParams p = GTA4SaveParams.GetDefaults(t)
-                ?? throw new InvalidDataException($"Invalid file layout! ({t})");
-
-            return TryLoadFromFile(path, p, out saveData);
+            return TryDetectFileLayout<GTA4Save>(buf, out t);
         }
 
-        public static bool TryGetFileLayout(string path, out FileLayout t)
+        public static bool TryLoad(string path, out GTA4Save saveData)
         {
-            return TryGetFileLayout<GTA4Save>(path, out t);
+            return TryLoad(path, FileLayout.Default, out saveData);
+        }
+
+        public static bool TryLoad(string path, FileLayout t, out GTA4Save saveData)
+        {
+            return TryLoad<GTA4Save>(path, t, out saveData);
+        }
+
+        public static bool TryDeserialize(byte[] buf, GTA4SaveParams param, out GTA4Save saveData)
+        {
+            return TryDeserialize<GTA4Save>(buf, param, out saveData);
+        }
+
+        public static GTA4Save Load(string path)
+        {
+            return Load(path, FileLayout.Default);
+        }
+
+        public static GTA4Save Load(string path, FileLayout t)
+        {
+            return Load<GTA4Save>(path, t);
+        }
+
+        public static GTA4Save Deserialize(byte[] buf, GTA4SaveParams param)
+        {
+            return Deserialize<GTA4Save>(buf, param);
         }
 
         public GTA4Save()
-            : base(Game.IV)
+            : base(Game.GTA4)
         {
             Title = "";
             m_blockData = new ObservableArray<Block>();
         }
 
         public GTA4Save(GTA4Save other)
-            : base(Game.IV)
+            : base(Game.GTA4)
         {
             m_header = other.m_header;
             m_timestamp = other.Timestamp;
@@ -141,12 +142,12 @@ namespace GTASaveData.IV
                 ScriptSpaceSize = file.ReadInt32()
             };
 
-            string tag = file.ReadString(4);
+            string tag = file.ReadChars(4);
             Debug.Assert(tag == "SAVE");
 
             if (FileLayout == GTA4Save.FileLayouts.PC)
             {
-                head.LastMissionPassedName = file.ReadString(128, unicode: true);
+                head.LastMissionPassedName = file.ReadChars(128, unicode: true);
             }
 
             return head;

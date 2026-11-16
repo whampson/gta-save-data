@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using System.Numerics;
 using GTASaveData.Interfaces;
 
-namespace GTASaveData.IV
+namespace GTASaveData.GTA4
 {
     public enum ObjectType : short
     {

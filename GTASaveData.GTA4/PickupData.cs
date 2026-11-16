@@ -1,11 +1,11 @@
-﻿using GTASaveData.Interfaces;
+using GTASaveData.Interfaces;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 
-namespace GTASaveData.IV
+namespace GTASaveData.GTA4
 {
     public class PickupData : Block,
         IEquatable<PickupData>, IDeepClonable<PickupData>,
@@ -101,12 +101,7 @@ namespace GTASaveData.IV
                 && Unknown.Equals(other.Unknown);
         }
 
-        public new PickupData DeepClone()
-        {
-            return (PickupData) DeepCloneImpl();
-        }
-
-        protected override Block DeepCloneImpl()
+        public override PickupData DeepClone()
         {
             return new PickupData(this);
         }

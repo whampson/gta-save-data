@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using System.Numerics;
 using GTASaveData.Interfaces;
 
-namespace GTASaveData.IV
+namespace GTASaveData.GTA4
 {
 
     // TODO: Copied from VC; verify/update for GTA IV
@@ -534,12 +534,7 @@ namespace GTASaveData.IV
                 && UnknownACh.Equals(other.UnknownACh);
         }
 
-        public new SimpleVariables DeepClone()
-        {
-            return (SimpleVariables) DeepCloneImpl();
-        }
-
-        protected override Block DeepCloneImpl()
+        public override SimpleVariables DeepClone()
         {
             return new SimpleVariables(this);
         }

@@ -1,8 +1,8 @@
-﻿using GTASaveData.Interfaces;
+using GTASaveData.Interfaces;
 using System;
 using System.Diagnostics;
 
-namespace GTASaveData.IV
+namespace GTASaveData.GTA4
 {
     public class Block : BufferedObject,
          IEquatable<Block>, IDeepClonable<Block>
@@ -23,7 +23,7 @@ namespace GTASaveData.IV
 
         protected BlockHeader ReadBlockHeader(DataBuffer buf)
         {
-            string tag = buf.ReadString(5);
+            string tag = buf.ReadChars(5);
             Debug.Assert(tag == "BLOCK");
 
             BlockHeader head = new BlockHeader
@@ -56,18 +56,7 @@ namespace GTASaveData.IV
             throw new NotImplementedException();
         }
 
-        // Non-virtual-interface (NVI) polymorphic clone. The library targets
-        // netstandard2.0/2.1, which does not support covariant return types in
-        // overrides (CS8830), so child classes cannot simply override DeepClone()
-        // with their own return type. Instead DeepClone() stays non-virtual and
-        // dispatches through the virtual DeepCloneImpl(), whose return type is
-        // Block, preserving the concrete subtype at runtime.
-        public Block DeepClone()
-        {
-            return DeepCloneImpl();
-        }
-
-        protected virtual Block DeepCloneImpl()
+        public virtual Block DeepClone()
         {
             return new Block(this);
         }
