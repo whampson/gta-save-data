@@ -1,13 +1,10 @@
-﻿using GTASaveData.Interfaces;
-using System;
-
 namespace GTASaveData.Types
 {
     /// <summary>
     /// Represents an object that should be invisible in the game.
     /// </summary>
-    public class InvisibleObject : SaveDataObject,
-        IEquatable<InvisibleObject>, IDeepClonable<InvisibleObject>
+    [SaveData]
+    public partial class InvisibleObject : SaveDataObject
     {
         private EntityClassType m_type;
         private int m_handle;
@@ -33,12 +30,6 @@ namespace GTASaveData.Types
 
         public InvisibleObject()
         { }
-
-        public InvisibleObject(InvisibleObject other)
-        {
-            Type = other.Type;
-            Handle = other.Handle;
-        }
 
         /// <summary>
         /// Gets a value indicating whether this invisible object is valid.
@@ -73,27 +64,6 @@ namespace GTASaveData.Types
         {
             return sizeof(int)
                 + sizeof(int);
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as InvisibleObject);
-        }
-
-        public bool Equals(InvisibleObject other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return Type.Equals(other.Type)
-                && Handle.Equals(other.Handle);
-        }
-
-        public InvisibleObject DeepClone()
-        {
-            return new InvisibleObject(this);
         }
     }
 }

@@ -1,16 +1,12 @@
-﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
-using GTASaveData.Interfaces;
 using GTASaveData.Helpers;
 
 namespace GTASaveData.GTA3
 {
-    public class GangData : SaveDataObject,
-        IEquatable<GangData>, IDeepClonable<GangData>,
-        IEnumerable<Gang>
+    [SaveData]
+    public partial class GangData : SaveDataObject, IEnumerable<Gang>
     {
         public const int MaxNumGangs = 9;
 
@@ -47,11 +43,6 @@ namespace GTASaveData.GTA3
             Gangs = ArrayHelper.CreateArray<Gang>(MaxNumGangs);
         }
 
-        public GangData(GangData other)
-        {
-            Gangs = ArrayHelper.DeepClone(other.Gangs);
-        }
-
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             int size = SaveHelper.ReadBlockHeader(buf, out string tag);
@@ -74,26 +65,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 0x98;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as GangData);
-        }
-
-        public bool Equals(GangData other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return Gangs.SequenceEqual(other.Gangs);
-        }
-
-        public GangData DeepClone()
-        {
-            return new GangData(this);
         }
 
         public IEnumerator<Gang> GetEnumerator()

@@ -1,10 +1,7 @@
-﻿using System;
-using GTASaveData.Interfaces;
-
 namespace GTASaveData.GTA3
 {
-    public class Contact : SaveDataObject,
-        IEquatable<Contact>, IDeepClonable<Contact>
+    [SaveData]
+    public partial class Contact : SaveDataObject
     {
         private int m_onAMissionFlag;
         private int m_baseBriefId;
@@ -24,12 +21,6 @@ namespace GTASaveData.GTA3
         public Contact()
         { }
 
-        public Contact(Contact other)
-        {
-            OnAMissionFlag = other.OnAMissionFlag;
-            BaseBriefId = other.BaseBriefId;
-        }
-
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             OnAMissionFlag = buf.ReadInt32();
@@ -45,27 +36,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 8;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as Contact);
-        }
-
-        public bool Equals(Contact other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return OnAMissionFlag.Equals(other.OnAMissionFlag)
-                && BaseBriefId.Equals(other.BaseBriefId);
-        }
-
-        public Contact DeepClone()
-        {
-            return new Contact(this);
         }
     }
 }

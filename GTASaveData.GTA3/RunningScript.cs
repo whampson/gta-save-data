@@ -1,15 +1,13 @@
-﻿using GTASaveData.Interfaces;
 using System;
 using System.Diagnostics;
-using System.Linq;
 
 namespace GTASaveData.GTA3
 {
     /// <summary>
     /// The saved state of a running mission thread.
     /// </summary>
-    public class RunningScript : SaveDataObject,
-        IEquatable<RunningScript>, IDeepClonable<RunningScript>
+    [SaveData]
+    public partial class RunningScript : SaveDataObject
     {
         /// <summary>
         /// The maximum length of a script name including the NULL terminator.
@@ -238,28 +236,6 @@ namespace GTASaveData.GTA3
             IP = ip;
         }
 
-        public RunningScript(RunningScript other)
-        {
-            NextScriptPointer = other.NextScriptPointer;
-            PrevScriptPointer = other.PrevScriptPointer;
-            Name = other.Name;
-            IP = other.IP;
-            Stack = ArrayHelper.DeepClone(other.Stack);
-            StackIndex = other.StackIndex;
-            Locals = ArrayHelper.DeepClone(other.Locals);
-            TimerA = other.TimerA;
-            TimerB = other.TimerB;
-            CompareFlag = other.CompareFlag;
-            IsMissionScript = other.IsMissionScript;
-            SkipWakeTime = other.SkipWakeTime;
-            WakeTime = other.WakeTime;
-            AndOrState = other.AndOrState;
-            NotFlag = other.NotFlag;
-            DeathArrestEnabled = other.DeathArrestEnabled;
-            DeathArrestExecuted = other.DeathArrestExecuted;
-            MissionFlag = other.MissionFlag;
-        }
-
         /// <summary>
         /// Checks whether the stack is empty.
         /// </summary>
@@ -422,43 +398,6 @@ namespace GTASaveData.GTA3
                 + sizeof(short)
                 + 2 * sizeof(byte)
                 + 4 * sizeof(byte);
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as RunningScript);
-        }
-
-        public bool Equals(RunningScript other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return NextScriptPointer.Equals(other.NextScriptPointer)
-                && PrevScriptPointer.Equals(other.PrevScriptPointer)
-                && Name.Equals(other.Name)
-                && IP.Equals(other.IP)
-                && Stack.SequenceEqual(other.Stack)
-                && StackIndex.Equals(other.StackIndex)
-                && Locals.SequenceEqual(other.Locals)
-                && TimerA.Equals(other.TimerA)
-                && TimerB.Equals(other.TimerB)
-                && CompareFlag.Equals(other.CompareFlag)
-                && IsMissionScript.Equals(other.IsMissionScript)
-                && SkipWakeTime.Equals(other.SkipWakeTime)
-                && WakeTime.Equals(other.WakeTime)
-                && AndOrState.Equals(other.AndOrState)
-                && NotFlag.Equals(other.NotFlag)
-                && DeathArrestEnabled.Equals(other.DeathArrestEnabled)
-                && DeathArrestExecuted.Equals(other.DeathArrestExecuted)
-                && MissionFlag.Equals(other.MissionFlag);
-        }
-
-        public RunningScript DeepClone()
-        {
-            return new RunningScript(this);
         }
 
         public override string ToString()

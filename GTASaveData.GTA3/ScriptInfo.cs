@@ -1,8 +1,5 @@
-﻿using GTASaveData.Interfaces;
 using ICSharpCode.SharpZipLib.Zip.Compression;
-using System;
 using System.Diagnostics;
-using System.Linq;
 using System.Text;
 
 namespace GTASaveData.GTA3
@@ -10,8 +7,8 @@ namespace GTASaveData.GTA3
     /// <summary>
     /// MAIN.SCM variable names, labels, and offsets.
     /// </summary>
-    public class ScriptInfo : SaveDataObject,
-        IEquatable<ScriptInfo>, IDeepClonable<ScriptInfo>
+    [SaveData]
+    public partial class ScriptInfo : SaveDataObject
     {
         private byte[] m_data;
         private string m_infoText;
@@ -32,13 +29,6 @@ namespace GTASaveData.GTA3
         {
             m_data = new byte[0];
             m_infoText = "";
-        }
-
-        public ScriptInfo(ScriptInfo other)
-        {
-            m_data = new byte[other.m_data.Length];
-            Array.Copy(other.m_data, m_data, m_data.Length);
-            m_infoText = other.InfoText;
         }
 
         private void Decompress()
@@ -97,16 +87,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 4 + m_data.Length;
-        }
-
-        public bool Equals(ScriptInfo other)
-        {
-            return m_data.SequenceEqual(other.m_data);
-        }
-
-        public ScriptInfo DeepClone()
-        {
-            return new ScriptInfo(this);
         }
     }
 }

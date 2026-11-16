@@ -1,5 +1,3 @@
-﻿using GTASaveData.Interfaces;
-using System;
 using System.Diagnostics;
 
 namespace GTASaveData.Types
@@ -7,8 +5,8 @@ namespace GTASaveData.Types
     /// <summary>
     /// Data structure containing building model swap info.
     /// </summary>
-    public class BuildingSwap : SaveDataObject,
-        IEquatable<BuildingSwap>, IDeepClonable<BuildingSwap>
+    [SaveData]
+    public partial class BuildingSwap : SaveDataObject
     {
         private EntityClassType m_type;      // can be Treadable or Building
         private int m_handle;
@@ -61,14 +59,6 @@ namespace GTASaveData.Types
             OldModel = -1;
         }
 
-        public BuildingSwap(BuildingSwap other)
-        {
-            Type = other.Type;
-            Handle = other.Handle;
-            NewModel = other.NewModel;
-            OldModel = other.OldModel;
-        }
-
         /// <summary>
         /// Gets a value indicating whether this building swap is valid.
         /// </summary>
@@ -114,29 +104,6 @@ namespace GTASaveData.Types
                 + sizeof(int)
                 + sizeof(int)
                 + sizeof(int);
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as BuildingSwap);
-        }
-
-        public bool Equals(BuildingSwap other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return Type.Equals(other.Type)
-                && Handle.Equals(other.Handle)
-                && NewModel.Equals(other.NewModel)
-                && OldModel.Equals(other.OldModel);
-        }
-
-        public BuildingSwap DeepClone()
-        {
-            return new BuildingSwap(this);
         }
     }
 

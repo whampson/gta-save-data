@@ -9,8 +9,8 @@
     <Product>GTASaveData</Product>
     <Description>GTASaveData core framework library.</Description>
     <Copyright>(C) 2019-2026 Wes Hampson</Copyright>
-    <AssemblyVersion>2.2.0.1490</AssemblyVersion>
-    <FileVersion>2.2.0.1490</FileVersion>
+    <AssemblyVersion>2.2.0.1504</AssemblyVersion>
+    <FileVersion>2.2.0.1504</FileVersion>
     <Version>2.2.0</Version>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
@@ -52,6 +52,10 @@
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="System.Numerics.Vectors" Version="4.6.1" />
     <PackageReference Include="WpfEssentials" Version="1.2.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GTASaveData.Generators\GTASaveData.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
   </ItemGroup>
 
   <ItemGroup>

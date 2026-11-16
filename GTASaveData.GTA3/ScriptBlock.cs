@@ -1,5 +1,4 @@
 ﻿using GTASaveData.Types;
-using GTASaveData.Interfaces;
 using GTASaveData.Helpers;
 using GTASaveData.JsonConverters;
 using Newtonsoft.Json;
@@ -15,8 +14,8 @@ namespace GTASaveData.GTA3
     /// <summary>
     /// The data block in GTA3 save files that stores mission script state.
     /// </summary>
-    public class ScriptBlock : SaveDataObject,
-        IEquatable<ScriptBlock>, IDeepClonable<ScriptBlock>
+    [SaveData]
+    public partial class ScriptBlock : SaveDataObject
     {
         /// <summary>
         /// The number of bytes a GXT key occupies in mission script code.
@@ -243,23 +242,6 @@ namespace GTASaveData.GTA3
             BuildingSwaps = new ObservableArray<BuildingSwap>();
             InvisibilitySettings = new ObservableArray<InvisibleObject>();
             RunningScripts = new ObservableArray<RunningScript>();
-        }
-
-        public ScriptBlock(ScriptBlock other)
-        {
-            ScriptInfo = new ScriptInfo(other.ScriptInfo);
-            ScriptSpace = ArrayHelper.DeepClone(other.ScriptSpace);
-            OnAMissionFlag = other.OnAMissionFlag;
-            Contacts = ArrayHelper.DeepClone(other.Contacts);
-            Collectives = ArrayHelper.DeepClone(other.Collectives);
-            NextFreeCollectiveIndex = other.NextFreeCollectiveIndex;
-            BuildingSwaps = ArrayHelper.DeepClone(other.BuildingSwaps);
-            InvisibilitySettings = ArrayHelper.DeepClone(other.InvisibilitySettings);
-            UsingAMultiScriptFile = other.UsingAMultiScriptFile;
-            MainScriptSize = other.MainScriptSize;
-            LargestMissionScriptSize = other.LargestMissionScriptSize;
-            NumberOfMissionScripts = other.NumberOfMissionScripts;
-            RunningScripts = ArrayHelper.DeepClone(other.RunningScripts);
         }
 
         /// <summary>
@@ -904,37 +886,6 @@ namespace GTASaveData.GTA3
                 + SizeOf<InvisibleObject>(prm) * p.NumInvisibilitySettings
                 + 5 * sizeof(int)
                 + SizeOf<RunningScript>(prm) * RunningScripts.Count;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as ScriptBlock);
-        }
-
-        public bool Equals(ScriptBlock other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return ScriptSpace.SequenceEqual(other.ScriptSpace)
-                && OnAMissionFlag.Equals(other.OnAMissionFlag)
-                && Contacts.SequenceEqual(other.Contacts)
-                && Collectives.SequenceEqual(other.Collectives)
-                && NextFreeCollectiveIndex.Equals(other.NextFreeCollectiveIndex)
-                && BuildingSwaps.SequenceEqual(other.BuildingSwaps)
-                && InvisibilitySettings.SequenceEqual(other.InvisibilitySettings)
-                && UsingAMultiScriptFile.Equals(other.UsingAMultiScriptFile)
-                && MainScriptSize.Equals(other.MainScriptSize)
-                && LargestMissionScriptSize.Equals(other.LargestMissionScriptSize)
-                && NumberOfMissionScripts.Equals(other.NumberOfMissionScripts)
-                && RunningScripts.SequenceEqual(other.RunningScripts);
-        }
-
-        public ScriptBlock DeepClone()
-        {
-            return new ScriptBlock(this);
         }
     }
 }

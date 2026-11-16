@@ -1,11 +1,9 @@
-﻿using System;
 using System.Diagnostics;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.GTA3
 {
-    public class Gang : SaveDataObject,
-        IEquatable<Gang>, IDeepClonable<Gang>
+    [SaveData]
+    public partial class Gang : SaveDataObject
     {
         private int m_vehicleModel;
         private sbyte m_pedModelOverride;
@@ -42,14 +40,6 @@ namespace GTASaveData.GTA3
             PedModelOverride = -1;
         }
 
-        public Gang(Gang other)
-        {
-            VehicleModel = other.VehicleModel;
-            PedModelOverride = other.PedModelOverride;
-            Weapon1 = other.Weapon1;
-            Weapon2 = other.Weapon2;
-        }
-
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             VehicleModel = buf.ReadInt32();
@@ -75,29 +65,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 16;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as Gang);
-        }
-
-        public bool Equals(Gang other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return VehicleModel.Equals(other.VehicleModel)
-                && PedModelOverride.Equals(other.PedModelOverride)
-                && Weapon1.Equals(other.Weapon1)
-                && Weapon2.Equals(other.Weapon2);
-        }
-
-        public Gang DeepClone()
-        {
-            return new Gang(this);
         }
     }
 }
