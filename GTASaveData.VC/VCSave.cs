@@ -1,4 +1,4 @@
-﻿using GTASaveData.Extensions;
+using GTASaveData.Extensions;
 using GTASaveData.Interfaces;
 using GTASaveData.Types;
 using System;
@@ -10,8 +10,8 @@ namespace GTASaveData.VC
     /// <summary>
     /// Represents a saved <i>Grand Theft Auto: Vice City</i> game.
     /// </summary>
-    public class SaveFileVC : SaveFileGTA3VC<VCSaveParams>, ISaveFile,
-        IEquatable<SaveFileVC>, IDeepClonable<SaveFileVC>
+    public class VCSave : SaveFileGTA3VC<VCSave, VCSaveParams>, ISaveFile,
+        IEquatable<VCSave>, IDeepClonable<VCSave>
     {
         public const int MaxNumPaddingBlocks = 4;
         private const int NumOuterBlocks = 23;
@@ -198,143 +198,7 @@ namespace GTASaveData.VC
             set { SimpleVars.TimeStamp = new SystemTime(value); OnPropertyChanged(); }
         }
 
-        public static bool TryGetFileLayout(string path, out FileLayout t)
-        {
-            if (File.Exists(path))
-            {
-                FileInfo info = new FileInfo(path);
-                if (info.Length > MaxFileSize)
-                {
-                    goto Fail;
-                }
-
-                byte[] data = File.ReadAllBytes(path);
-                return TryGetFileLayout(data, out t);
-            }
-
-        Fail:
-            t = FileLayout.Default;
-            return false;
-        }
-
-        public static bool TryGetFileLayout(byte[] buf, out FileLayout t)
-        {
-            return new SaveFileVC().DetectFileLayout(buf, out t);
-        }
-
-        public static bool TryLoad(string path, out SaveFileVC saveFile)
-        {
-            return TryLoad(path, FileLayout.Default, out saveFile);
-        }
-
-        public static bool TryLoad(string path, FileLayout t, out SaveFileVC saveFile)
-        {
-            if (path == null) throw new ArgumentNullException(nameof(path));
-
-            try
-            {
-                saveFile = Load(path, t);
-                return true;
-            }
-            catch (Exception e)
-            {
-                if (!(e is InvalidDataException && e is SerializationException))
-                {
-                    throw;
-                }
-            }
-
-            saveFile = null;
-            return false;
-        }
-
-        public static bool TryLoad(string path, VCSaveParams param, out SaveFileVC saveFile)
-        {
-            if (path == null) throw new ArgumentNullException(nameof(path));
-            if (param == null) throw new ArgumentNullException(nameof(param));
-
-            try
-            {
-                saveFile = Load(path, param);
-                return true;
-            }
-            catch (Exception e)
-            {
-                if (!(e is InvalidDataException && e is SerializationException))
-                {
-                    throw;
-                }
-            }
-
-            saveFile = null;
-            return false;
-        }
-
-        public static bool TryLoad(byte[] buf, VCSaveParams param, out SaveFileVC saveFile)
-        {
-            if (buf == null) throw new ArgumentNullException(nameof(buf));
-            if (param == null) throw new ArgumentNullException(nameof(param));
-
-            try
-            {
-                saveFile = Load(buf, param);
-                return true;
-            }
-            catch (Exception e)
-            {
-                if (!(e is InvalidDataException && e is SerializationException))
-                {
-                    throw;
-                }
-            }
-
-            saveFile = null;
-            return false;
-        }
-
-        public static SaveFileVC Load(string path)
-        {
-            return Load(path, FileLayout.Default);
-        }
-
-        public static SaveFileVC Load(string path, FileLayout t)
-        {
-            if (path == null) throw new ArgumentNullException(nameof(path));
-
-            if (t == FileLayout.Default)
-            {
-                if (!TryGetFileLayout(path, out t))
-                {
-                    throw new InvalidDataException("Unable to detect file layout!");      // TODO: strings.resx
-                }
-            }
-
-            VCSaveParams param = VCSaveParams.GetDefaults(t)
-                ?? throw new InvalidDataException($"Invalid file layout! ({t})");
-
-            return LoadFromFile<SaveFileVC>(path, param, out _);
-        }
-
-        public static SaveFileVC Load(string path, VCSaveParams param)
-        {
-            if (path == null) throw new ArgumentNullException(nameof(path));
-            if (param == null) throw new ArgumentNullException(nameof(param));
-
-            return LoadFromFile<SaveFileVC>(path, param, out _);
-        }
-
-        public static SaveFileVC Load(byte[] buf, VCSaveParams param)
-        {
-            if (buf == null) throw new ArgumentNullException(nameof(buf));
-            if (param == null) throw new ArgumentNullException(nameof(param));
-
-            SaveFileVC s = new SaveFileVC { Params = param };
-            Serializer.Read(s, buf, param);
-
-            return s;
-        }
-
-        public SaveFileVC()
+        public VCSave()
             : base(Game.VC)
         {
             SimpleVars = new SimpleVariables();
@@ -363,7 +227,7 @@ namespace GTASaveData.VC
             PedTypeInfo = new Dummy();
         }
 
-        public SaveFileVC(SaveFileVC other)
+        public VCSave(VCSave other)
             : base(Game.VC)
         {
             SimpleVars = new SimpleVariables(other.SimpleVars);
@@ -618,10 +482,10 @@ namespace GTASaveData.VC
 
         public override bool Equals(object obj)
         {
-            return Equals(obj as SaveFileVC);
+            return Equals(obj as VCSave);
         }
 
-        public bool Equals(SaveFileVC other)
+        public bool Equals(VCSave other)
         {
             if (other == null)
             {
@@ -654,9 +518,9 @@ namespace GTASaveData.VC
                 && PedTypeInfo.Equals(other.PedTypeInfo);
         }
 
-        public SaveFileVC DeepClone()
+        public VCSave DeepClone()
         {
-            return new SaveFileVC(this);
+            return new VCSave(this);
         }
 
         /// <summary>

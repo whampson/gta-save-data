@@ -1,11 +1,12 @@
-﻿using Newtonsoft.Json;
+using GTASaveData.Interfaces;
+using Newtonsoft.Json;
 
 namespace GTASaveData.GTA3
 {
     /// <summary>
     /// Serialization parameters for GTA3 save files.
     /// </summary>
-    public class GTA3SaveParams : SerializationParamsGTA3VC
+    public class GTA3SaveParams : SerializationParamsGTA3VC, ISaveFileParams<GTA3SaveParams>
     {
         public const int DefaultWorkBufferSize = 55000;
         public const int DefaultWorkBufferSizePS2 = 50000;

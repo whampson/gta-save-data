@@ -22,7 +22,7 @@ namespace GTASaveData.VC.Tests
         public void RandomDataSerialization()
         {
             CarGeneratorData x0 = GenerateTestObject();
-            CarGeneratorData x1 = CreateSerializedCopy(x0, out byte[] data);
+            CarGeneratorData x1 = CreateSerializedCopy(x0, new VCSaveParams(), out byte[] data);
 
             Assert.Equal(x0.NumberOfCarGenerators, x1.NumberOfCarGenerators);
             Assert.Equal(x0.NumberOfEnabledCarGenerators, x1.NumberOfEnabledCarGenerators);
@@ -31,7 +31,7 @@ namespace GTASaveData.VC.Tests
             Assert.Equal(x0.CarGenerators, x1.CarGenerators);
 
             Assert.Equal(x0, x1);
-            Assert.Equal(GetSizeOfTestObject(x0), data.Length);
+            Assert.Equal(GetSizeOfTestObject(x0, new VCSaveParams()), data.Length);
         }
 
         [Fact]

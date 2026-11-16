@@ -1,4 +1,4 @@
-﻿using Bogus;
+using Bogus;
 using GTASaveData.Core.Tests;
 using GTASaveData.Types;
 using System.Linq;

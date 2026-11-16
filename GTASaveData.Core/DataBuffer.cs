@@ -518,12 +518,6 @@ namespace GTASaveData
         /// <summary>
         /// Reads a structure.
         /// </summary>
-        /// <remarks>
-        /// The endianness of serialized structs is determined by the host CPU. If you need to control
-        /// the endianness of a structure, consider implementing <see cref="ISaveDataObject"/> and using
-        /// <see cref="ReadObject{T}()"/> and <see cref="Write(ISaveDataObject)"/>
-        /// to serialize your struct.
-        /// </remarks>
         /// <typeparam name="T">The type of struct to read.</typeparam>
         /// <exception cref="EndOfStreamException"/>
         public T ReadStruct<T>() where T : struct
@@ -1023,12 +1017,6 @@ namespace GTASaveData
         /// <summary>
         /// Writes a structure.
         /// </summary>
-        /// <remarks>
-        /// The endianness of serialized structs is determined by the host CPU. If you need to control
-        /// the endianness of a structure, consider implementing <see cref="ISaveDataObject"/> and using
-        /// <see cref="ReadObject{T}()"/> and <see cref="Write(ISaveDataObject)"/>
-        /// to serialize your struct.
-        /// </remarks>
         /// <typeparam name="T">The type of struct to write.</typeparam>
         /// <param name="value">The struct value to write.</param>
         /// <returns>The number of bytes written.</returns>
@@ -1159,7 +1147,7 @@ namespace GTASaveData
         {
             if (((size - 1) & size) != 0)
             {
-                throw new ArgumentException("must be a power of 2", nameof(size));
+                throw new ArgumentException(Strings.Error_Argument_PowerOfTwo, nameof(size));
             }
 
             return (addr + size - 1) & ~(size - 1);

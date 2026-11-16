@@ -32,7 +32,7 @@ namespace GTASaveData.GTA4
     /// <summary>
     /// Represents a <i>Grand Theft Auto IV</i> save file.
     /// </summary>
-    public class GTA4Save : SaveFile<GTA4SaveParams>, ISaveFile,
+    public class GTA4Save : SaveFile<GTA4Save, GTA4SaveParams>, ISaveFile,
         IEquatable<GTA4Save>, IDeepClonable<GTA4Save>
     {
         public const int MaxNameLength = 128;
@@ -76,46 +76,6 @@ namespace GTASaveData.GTA4
         {
             get { return m_blockData[(int) BlockId.Pickups] as PickupData; }
             set { m_blockData[(int) BlockId.Pickups] = value; OnPropertyChanged(); }
-        }
-
-        public static bool TryDetectFileLayout(string path, out FileLayout t)
-        {
-            return TryDetectFileLayout<GTA4Save>(path, out t);
-        }
-
-        public static bool TryDetectFileLayout(byte[] buf, out FileLayout t)
-        {
-            return TryDetectFileLayout<GTA4Save>(buf, out t);
-        }
-
-        public static bool TryLoad(string path, out GTA4Save saveData)
-        {
-            return TryLoad(path, FileLayout.Default, out saveData);
-        }
-
-        public static bool TryLoad(string path, FileLayout t, out GTA4Save saveData)
-        {
-            return TryLoad<GTA4Save>(path, t, out saveData);
-        }
-
-        public static bool TryDeserialize(byte[] buf, GTA4SaveParams param, out GTA4Save saveData)
-        {
-            return TryDeserialize<GTA4Save>(buf, param, out saveData);
-        }
-
-        public static GTA4Save Load(string path)
-        {
-            return Load(path, FileLayout.Default);
-        }
-
-        public static GTA4Save Load(string path, FileLayout t)
-        {
-            return Load<GTA4Save>(path, t);
-        }
-
-        public static GTA4Save Deserialize(byte[] buf, GTA4SaveParams param)
-        {
-            return Deserialize<GTA4Save>(buf, param);
         }
 
         public GTA4Save()

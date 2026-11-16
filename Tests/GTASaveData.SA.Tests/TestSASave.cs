@@ -1,4 +1,4 @@
-﻿using Bogus;
+using Bogus;
 using TestFramework;
 using Xunit;
 using System.Linq;
@@ -6,11 +6,11 @@ using System;
 
 namespace GTASaveData.SA.Tests
 {
-    public class TestSaveFileSA : Base<SaveFileSA>
+    public class TestSASave : Base<SASave>
     {
-        public override SaveFileSA GenerateTestObject(SASaveParams p)
+        public override SASave GenerateTestObject(SASaveParams p)
         {
-            Faker<SaveFileSA> model = new Faker<SaveFileSA>()
+            Faker<SASave> model = new Faker<SASave>()
                 .RuleFor(x => x.FileLayout, p.FileLayout)
                 .RuleFor(x => x.SimpleVars, Generator.Generate<SimpleVariables, TestSimpleVariables, SASaveParams>(p));
             // TODO: the rest of the blocks
@@ -23,7 +23,7 @@ namespace GTASaveData.SA.Tests
         public void FileFormatDetection(FileLayout expectedFormat, string filename)
         {
             string path = TestData.GetTestDataPath(Game.SA, expectedFormat, filename);
-            SaveFileSA.TryGetFileLayout(path, out FileLayout detectedFormat);
+            SASave.TryDetectFileLayout(path, out FileLayout detectedFormat);
 
             Assert.Equal(expectedFormat, detectedFormat);
         }
@@ -33,7 +33,7 @@ namespace GTASaveData.SA.Tests
         public void FileFormatDetection_PS2(FileLayout expectedFormat, string filename)
         {
             string path = TestData.GetTestDataPath(Game.SA, expectedFormat, filename);
-            SaveFileSA.TryGetFileLayout(path, out FileLayout detectedFormat);
+            SASave.TryDetectFileLayout(path, out FileLayout detectedFormat);
 
             Assert.Equal(expectedFormat, detectedFormat);
         }
@@ -43,7 +43,7 @@ namespace GTASaveData.SA.Tests
         public void FileFormatDetection_Xbox(FileLayout expectedFormat, string filename)
         {
             string path = TestData.GetTestDataPath(Game.SA, expectedFormat, filename);
-            SaveFileSA.TryGetFileLayout(path, out FileLayout detectedFormat);
+            SASave.TryDetectFileLayout(path, out FileLayout detectedFormat);
 
             Assert.Equal(expectedFormat, detectedFormat);
         }
@@ -54,7 +54,7 @@ namespace GTASaveData.SA.Tests
         {
             string path = TestData.GetTestDataPath(game, subDirectory, filename);
 
-            bool detected = SaveFileSA.TryGetFileLayout(path, out FileLayout detectedFormat);
+            bool detected = SASave.TryDetectFileLayout(path, out FileLayout detectedFormat);
 
             Assert.False(detected);
             Assert.Equal(FileLayout.Default, detectedFormat);
@@ -64,8 +64,8 @@ namespace GTASaveData.SA.Tests
         [MemberData(nameof(FileLayouts))]
         public void RandomDataSerialization(SASaveParams p)
         {
-            using SaveFileSA x0 = GenerateTestObject(p);
-            using SaveFileSA x1 = CreateSerializedCopy(x0, p, out byte[] data);
+            using SASave x0 = GenerateTestObject(p);
+            using SASave x1 = CreateSerializedCopy(x0, p, out byte[] data);
 
             AssertSavesAreEqual(x0, x1);
 
@@ -80,8 +80,8 @@ namespace GTASaveData.SA.Tests
         {
             string path = TestData.GetTestDataPath(Game.SA, format, filename);
 
-            using SaveFileSA x0 = SaveFileSA.LoadFromFile(path, format);
-            using SaveFileSA x1 = CreateSerializedCopy(x0, SASaveParams.GetDefaults(format), out byte[] data);
+            using SASave x0 = SASave.Load(path, format);
+            using SASave x1 = CreateSerializedCopy(x0, SASaveParams.GetDefaults(format), out byte[] data);
 
             AssertSavesAreEqual(x0, x1);
 
@@ -90,7 +90,7 @@ namespace GTASaveData.SA.Tests
             Assert.Equal(calculatedSum, storedSum);
         }
 
-        private void AssertSavesAreEqual(SaveFileSA x0, SaveFileSA x1)
+        private void AssertSavesAreEqual(SASave x0, SASave x1)
         {
             Assert.Equal(x0.SimpleVars, x1.SimpleVars);
             Assert.Equal(x0.Scripts, x1.Scripts);

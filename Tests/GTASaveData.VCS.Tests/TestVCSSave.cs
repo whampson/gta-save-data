@@ -1,4 +1,4 @@
-﻿using Bogus;
+using Bogus;
 using System;
 using System.Linq;
 using TestFramework;
@@ -6,11 +6,11 @@ using Xunit;
 
 namespace GTASaveData.VCS.Tests
 {
-    public class TestSaveFileVCS : Base<SaveFileVCS>
+    public class TestVCSSave : Base<VCSSave>
     {
-        public override SaveFileVCS GenerateTestObject(VCSSaveParams p)
+        public override VCSSave GenerateTestObject(VCSSaveParams p)
         {
-            Faker<SaveFileVCS> model = new Faker<SaveFileVCS>()
+            Faker<VCSSave> model = new Faker<VCSSave>()
                 .RuleFor(x => x.FileLayout, p.FileLayout)
                 .RuleFor(x => x.SimpleVars, Generator.Generate<SimpleVariables, TestSimpleVariables, VCSSaveParams>(p))
                 .RuleFor(x => x.Scripts, Generator.Generate<ScriptData, TestScriptData, VCSSaveParams>(p))
@@ -27,7 +27,7 @@ namespace GTASaveData.VCS.Tests
         public void FileFormatDetection(FileLayout expectedFormat, string filename)
         {
             string path = TestData.GetTestDataPath(Game.VCS, expectedFormat, filename);
-            SaveFileVCS.TryGetFileLayout(path, out FileLayout detectedFormat);
+            VCSSave.TryDetectFileLayout(path, out FileLayout detectedFormat);
 
             Assert.Equal(expectedFormat, detectedFormat);
         }
@@ -36,8 +36,8 @@ namespace GTASaveData.VCS.Tests
         [MemberData(nameof(FileLayouts))]
         public void RandomDataSerialization(VCSSaveParams p)
         {
-            SaveFileVCS x0 = GenerateTestObject(p);
-            SaveFileVCS x1 = CreateSerializedCopy(x0, p, out byte[] data);
+            VCSSave x0 = GenerateTestObject(p);
+            VCSSave x1 = CreateSerializedCopy(x0, p, out byte[] data);
 
             AssertSavesAreEqual(x0, x1);
             AssertCheckSumValid(data, p.FileLayout);
@@ -50,9 +50,9 @@ namespace GTASaveData.VCS.Tests
         {
             string path = TestData.GetTestDataPath(Game.VCS, format, filename);
 
-            SaveFileVCS x0 = SaveFileVCS.LoadFromFile(path, format);
+            VCSSave x0 = VCSSave.Load(path, format);
             VCSSaveParams p = VCSSaveParams.GetDefaults(format);
-            SaveFileVCS x1 = CreateSerializedCopy(x0, p, out byte[] data);
+            VCSSave x1 = CreateSerializedCopy(x0, p, out byte[] data);
 
             AssertSavesAreEqual(x0, x1);
             AssertCheckSumValid(data, format);
@@ -62,13 +62,13 @@ namespace GTASaveData.VCS.Tests
         [Fact]
         public void CopyConstructor()
         {
-            SaveFileVCS x0 = GenerateTestObject();
-            SaveFileVCS x1 = new SaveFileVCS(x0);
+            VCSSave x0 = GenerateTestObject();
+            VCSSave x1 = new VCSSave(x0);
 
             Assert.Equal(x0, x1);
         }
 
-        private void AssertSavesAreEqual(SaveFileVCS x0, SaveFileVCS x1)
+        private void AssertSavesAreEqual(VCSSave x0, VCSSave x1)
         {
             Assert.Equal(x0.SimpleVars, x1.SimpleVars);
             Assert.Equal(x0.Scripts, x1.Scripts);
@@ -80,7 +80,7 @@ namespace GTASaveData.VCS.Tests
 
         private void AssertCheckSumValid(byte[] data, FileLayout format)
         {
-            if (format == SaveFileVCS.FileLayouts.PS2)
+            if (format == VCSSave.FileLayouts.PS2)
             {
                 int sumOffset = data.Length - 4;
                 int calculatedSum = data.Take(sumOffset).Sum(x => x);

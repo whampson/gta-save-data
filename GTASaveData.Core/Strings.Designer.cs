@@ -97,6 +97,24 @@ namespace GTASaveData {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Invalid file layout! ({0}).
+        /// </summary>
+        internal static string Error_InvalidData_InvalidFileLayout {
+            get {
+                return ResourceManager.GetString("Error_InvalidData_InvalidFileLayout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unable to detect file layout!.
+        /// </summary>
+        internal static string Error_InvalidData_UnableToDetectFileLayout {
+            get {
+                return ResourceManager.GetString("Error_InvalidData_UnableToDetectFileLayout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to You weren&apos;t supposed to be able to get here, you know..
         /// </summary>
         internal static string Error_InvalidOperation_Generic {
@@ -183,6 +201,87 @@ namespace GTASaveData {
         internal static string Error_Serialization_NotAllowed {
             get {
                 return ResourceManager.GetString("Error_Serialization_NotAllowed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to must be a power of 2.
+        /// </summary>
+        internal static string Error_Argument_PowerOfTwo {
+            get {
+                return ResourceManager.GetString("Error_Argument_PowerOfTwo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid block tag: expected &apos;{0}&apos;, got &apos;{1}&apos;..
+        /// </summary>
+        internal static string Error_InvalidData_InvalidBlockTag {
+            get {
+                return ResourceManager.GetString("Error_InvalidData_InvalidBlockTag", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unexpected end of file..
+        /// </summary>
+        internal static string Error_InvalidData_UnexpectedEndOfFile {
+            get {
+                return ResourceManager.GetString("Error_InvalidData_UnexpectedEndOfFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid VehicleType: {0}.
+        /// </summary>
+        internal static string Error_InvalidOperation_InvalidVehicleType {
+            get {
+                return ResourceManager.GetString("Error_InvalidOperation_InvalidVehicleType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The ped pool must contain at least one PlayerPed..
+        /// </summary>
+        internal static string Error_InvalidOperation_PedPoolNoPlayerPed {
+            get {
+                return ResourceManager.GetString("Error_InvalidOperation_PedPoolNoPlayerPed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The stack is empty..
+        /// </summary>
+        internal static string Error_InvalidOperation_StackEmpty {
+            get {
+                return ResourceManager.GetString("Error_InvalidOperation_StackEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unknown ped type {0}.
+        /// </summary>
+        internal static string Error_InvalidOperation_UnknownPedType {
+            get {
+                return ResourceManager.GetString("Error_InvalidOperation_UnknownPedType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Definitive Edition not supported yet!.
+        /// </summary>
+        internal static string Error_NotSupported_DefinitiveEdition {
+            get {
+                return ResourceManager.GetString("Error_NotSupported_DefinitiveEdition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The type of SerializationParameters ({0}) is invalid for this type ({1})..
+        /// </summary>
+        internal static string Error_Serialization_InvalidSerializationParams {
+            get {
+                return ResourceManager.GetString("Error_Serialization_InvalidSerializationParams", resourceCulture);
             }
         }
     }

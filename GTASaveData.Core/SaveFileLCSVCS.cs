@@ -1,3 +1,4 @@
+using GTASaveData.Interfaces;
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -6,20 +7,20 @@ using System.Linq;
 namespace GTASaveData
 {
     /// <summary>
-    /// Base class for <i>Grand Theft Auto</i> saves that are stored as a sequence of
-    /// blocks, each consisting of a 4-byte tag, a 4-byte size prefix, the block data,
-    /// and 4-byte alignment. Used by the Stories-era games (Liberty City Stories and
-    /// Vice City Stories).
+    /// A <see cref="SaveFile{T,P}"/> generalizing the structure shared by
+    /// <i>Grand Theft Auto: Liberty City Stories</i> and
+    /// <i>Grand Theft Auto: Vice City Stories</i>.
     /// </summary>
-    public abstract class SaveFileStories<P> : SaveFile<P>
-        where P : SerializationParams, new()
+    public abstract class SaveFileLCSVCS<TSelf, P> : SaveFile<TSelf, P>
+        where TSelf : SaveFileLCSVCS<TSelf, P>, new()
+        where P : SerializationParams, ISaveFileParams<P>, new()
     {
         /// <summary>
         /// The running checksum accumulated while reading and writing blocks.
         /// </summary>
         protected int CheckSum { get; set; }
 
-        protected SaveFileStories(Game game) : base(game) { }
+        protected SaveFileLCSVCS(Game game) : base(game) { }
 
         /// <summary>
         /// Reads a block from <paramref name="file"/>, validating its tag and size.
@@ -34,13 +35,13 @@ namespace GTASaveData
         {
             int oldMark = file.Mark();
 
-            string savedTag = file.ReadString(4);
+            string savedTag = file.ReadChars(4);
             if (savedTag != tag)
-                throw new InvalidDataException($"Invalid block tag: expected '{tag}', got '{savedTag}'.");
+                throw new InvalidDataException(string.Format(Strings.Error_InvalidData_InvalidBlockTag, tag, savedTag));
 
             int size = file.ReadInt32();
             if (file.Position + size > file.Length)
-                throw new EndOfStreamException("Unexpected end of file.");
+                throw new EndOfStreamException(Strings.Error_InvalidData_UnexpectedEndOfFile);
 
             if (typeof(BufferedObject).IsAssignableFrom(typeof(T)))
             {

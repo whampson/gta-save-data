@@ -212,7 +212,7 @@ namespace GTASaveData.GTA3
                 case VehicleType.Boat:
                     return new Boat((short) model);
                 default:
-                    throw new InvalidOperationException("Invalid VehicleType: " + (int) type);
+                    throw new InvalidOperationException(string.Format(Strings.Error_InvalidOperation_InvalidVehicleType, (int) type));
             }
         }
 

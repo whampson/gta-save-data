@@ -46,7 +46,7 @@
     <ProjectReference Include="..\..\GTASaveData.SA\GTASaveData.SA.csproj" />
     <ProjectReference Include="..\..\GTASaveData.VC\GTASaveData.VC.csproj" />
     <ProjectReference Include="..\..\GTASaveData.VCS\GTASaveData.VCS.csproj" />
-    <ProjectReference Include="..\..\GTASaveData.IV\GTASaveData.IV.csproj" />
+    <ProjectReference Include="..\..\GTASaveData.GTA4\GTASaveData.GTA4.csproj" />
   </ItemGroup>
 
 </Project>

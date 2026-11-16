@@ -1,4 +1,4 @@
-﻿using Bogus;
+using Bogus;
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -8,7 +8,7 @@ using Xunit;
 
 namespace GTASaveData.GTA3.Tests
 {
-    public class TestSaveFileGTA3 : Base<GTA3Save>
+    public class TestGTA3Save : Base<GTA3Save>
     {
         public override GTA3Save GenerateTestObject(GTA3SaveParams p)
         {
@@ -58,7 +58,7 @@ namespace GTASaveData.GTA3.Tests
         public void FileFormatDetection(FileLayout expectedFormat, string filename)
         {
             string path = TestData.GetTestDataPath(Game.GTA3, expectedFormat, filename);
-            GTA3Save.TryGetFileLayout(path, out FileLayout detectedFormat);
+            GTA3Save.TryDetectFileLayout(path, out FileLayout detectedFormat);
 
             Assert.Equal(expectedFormat, detectedFormat);
         }
@@ -68,7 +68,7 @@ namespace GTASaveData.GTA3.Tests
         public void FileFormatDetection_RejectsNonGTA3Files(Game game, string subDirectory, string filename)
         {
             string path = TestData.GetTestDataPath(game, subDirectory, filename);
-            bool detected = GTA3Save.TryGetFileLayout(path, out FileLayout detectedFormat);
+            bool detected = GTA3Save.TryDetectFileLayout(path, out FileLayout detectedFormat);
 
             Assert.False(detected);
             Assert.Equal(FileLayout.Default, detectedFormat);
@@ -134,12 +134,12 @@ namespace GTASaveData.GTA3.Tests
             data[1] = 0xBA;
             data[2] = 0xFE;
             data[3] = 0xCA;
-            Assert.Throws<SerializationException>(() => GTA3Save.Load(data, GTA3SaveParams.GetDefaults(t)));
+            Assert.Throws<SerializationException>(() => GTA3Save.Deserialize(data, GTA3SaveParams.GetDefaults(t)));
 
             // Make the script space huge
             GTA3Save x = GTA3Save.Load(path, t);
             x.Script.ScriptSpace = ArrayHelper.CreateArray<byte>(100000);
-            Assert.Throws<EndOfStreamException>(() => x.Save(out byte[] _));
+            Assert.Throws<EndOfStreamException>(() => x.Serialize(out byte[] _));
         }
 
         private void AssertSavesAreEqual(GTA3Save x0, GTA3Save x1)

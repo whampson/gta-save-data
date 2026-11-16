@@ -214,7 +214,7 @@ namespace GTASaveData.LCS
         {
             if (StackPointer == 0)
             {
-                throw new InvalidOperationException("The stack is empty.");
+                throw new InvalidOperationException(Strings.Error_InvalidOperation_StackEmpty);
             }
             return Stack[--StackPointer];
         }
@@ -223,7 +223,7 @@ namespace GTASaveData.LCS
         {
             if (StackPointer == 0)
             {
-                throw new InvalidOperationException("The stack is full.");
+                throw new InvalidOperationException(Strings.Error_InvalidOperation_StackEmpty);
             }
             return Stack[StackPointer - 1];
         }
@@ -242,7 +242,7 @@ namespace GTASaveData.LCS
             PrevScriptPointer = is64 ? buf.ReadUInt64() : buf.ReadUInt32();
             Id = buf.ReadInt32();
             buf.ReadInt32();
-            Name = buf.ReadString(MaxNameLength);
+            Name = buf.ReadChars(MaxNameLength);
             InstructionPointer = buf.ReadInt32();
             Stack = buf.ReadArray<int>(MaxStackDepth);
             StackPointer = buf.ReadInt16();

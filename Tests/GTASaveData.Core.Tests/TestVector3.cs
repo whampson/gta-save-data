@@ -13,7 +13,7 @@ namespace GTASaveData.Core.Tests
             Faker f = new Faker();
 
             Vector3 x0 = Generator.Vector3(f);
-            Vector3 x1 = CreateSerializedCopy(x0, out byte[] data);
+            Vector3 x1 = CreateSerializedCopy(x0, new SerializationParams(), out byte[] data);
 
             Assert.Equal(x0.X, x1.X);
             Assert.Equal(x0.Y, x1.Y);

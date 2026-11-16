@@ -1,4 +1,5 @@
-﻿using GTASaveData.Helpers;
+using GTASaveData.Helpers;
+using GTASaveData.Interfaces;
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -7,14 +8,15 @@ using System.Linq;
 namespace GTASaveData
 {
     /// <summary>
-    /// A <see cref="SaveFile{P}"/> generalizing the structure shared by
+    /// A <see cref="SaveFile{T,P}"/> generalizing the structure shared by
     /// <i>Grand Theft Auto III</i> and <i>Grand Theft Auto: Vice City</i>.
     /// </summary>
     /// <remarks>
     /// The Load/Save functionality mimics that of the games themselves for the best data accuracy.
     /// </remarks>
-    public abstract class SaveFileGTA3VC<P> : SaveFile<P>, IDisposable
-        where P : SerializationParamsGTA3VC, new()
+    public abstract class SaveFileGTA3VC<TSelf, P> : SaveFile<TSelf, P>, IDisposable
+        where TSelf : SaveFileGTA3VC<TSelf, P>, new()
+        where P : SerializationParamsGTA3VC, ISaveFileParams<P>, new()
     {
         private bool m_disposed;
 
@@ -30,7 +32,8 @@ namespace GTASaveData
         /// A data integrity checksum stored at the end of the file.
         /// </summary>
         /// <remarks>
-        /// The checksum is calculated by summing all preceding bytes in the file.</remarks>
+        /// The checksum is calculated by summing all preceding bytes in the file.
+        /// </remarks>
         protected int CheckSum { get; set; }
 
         protected SaveFileGTA3VC(Game game) : base(game) { }

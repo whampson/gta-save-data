@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using TestFramework;
 
 namespace GTASaveData.GTA3.Tests
@@ -15,7 +15,7 @@ namespace GTASaveData.GTA3.Tests
             new object[] { GTA3Save.FileLayouts.PS2AU },
             new object[] { GTA3Save.FileLayouts.PS2JP },
             new object[] { GTA3Save.FileLayouts.Xbox },
-            //new object[] { SaveFileGTA3.FileLayouts.DefinitiveEdition },
+            //new object[] { GTA3Save.FileLayouts.DefinitiveEdition },
         };
 
         public static IEnumerable<object[]> TestFiles => new[]

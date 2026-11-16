@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>netstandard2.0;netstandard2.1</TargetFrameworks>
+    <TargetFramework>net8.0</TargetFramework>
     <AssemblyName>GTASaveData.VCS</AssemblyName>
     <RootNamespace>GTASaveData.VCS</RootNamespace>
     <Authors>Wes Hampson</Authors>

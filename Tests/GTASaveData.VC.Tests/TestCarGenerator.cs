@@ -31,7 +31,7 @@ namespace GTASaveData.VC.Tests
         public void RandomDataSerialization()
         {
             CarGenerator x0 = GenerateTestObject();
-            CarGenerator x1 = CreateSerializedCopy(x0, out byte[] data);
+            CarGenerator x1 = CreateSerializedCopy(x0, new VCSaveParams(), out byte[] data);
 
             Assert.Equal(x0.Model, x1.Model);
             Assert.Equal(x0.Position, x1.Position);
@@ -49,7 +49,7 @@ namespace GTASaveData.VC.Tests
             Assert.Equal(x0.IsBlocking, x1.IsBlocking);
 
             Assert.Equal(x0, x1);
-            Assert.Equal(GetSizeOfTestObject(x0), data.Length);
+            Assert.Equal(GetSizeOfTestObject(x0, new VCSaveParams()), data.Length);
         }
 
         [Fact]

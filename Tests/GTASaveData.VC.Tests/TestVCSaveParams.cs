@@ -9,7 +9,7 @@ namespace GTASaveData.VC.Tests
         {
             VCSaveParams p = new VCSaveParams
             {
-                FileLayout = SaveFileVC.FileLayouts.PC,
+                FileLayout = VCSave.FileLayouts.PC,
                 BigEndian = true,
                 PaddingType = PaddingScheme.Zero,
                 PaddingBytes = new byte[] { 3, 4 },

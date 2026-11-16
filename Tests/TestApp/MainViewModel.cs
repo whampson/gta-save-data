@@ -1,6 +1,6 @@
-﻿using GTASaveData;
+using GTASaveData;
 using GTASaveData.GTA3;
-using GTASaveData.IV;
+using GTASaveData.GTA4;
 using GTASaveData.LCS;
 using GTASaveData.SA;
 using GTASaveData.VC;
@@ -77,11 +77,11 @@ namespace TestApp
         {
             { Game.None, new List<FileLayout>() },
             { Game.GTA3, GTA3Save.FileLayouts.GetAll() },
-            { Game.VC, SaveFileVC.FileLayouts.GetAll() },
-            { Game.SA, SaveFileSA.FileLayouts.GetAll() },
+            { Game.VC, VCSave.FileLayouts.GetAll() },
+            { Game.SA, SASave.FileLayouts.GetAll() },
             { Game.LCS, LCSSave.FileLayouts.GetAll() },
-            { Game.VCS, SaveFileVCS.FileLayouts.GetAll() },
-            { Game.IV, GTA4Save.FileLayouts.GetAll() },
+            { Game.VCS, VCSSave.FileLayouts.GetAll() },
+            { Game.GTA4, GTA4Save.FileLayouts.GetAll() },
         };
 
         public IEnumerable<FileLayout> FileLayoutsForCurrentGame
@@ -168,12 +168,12 @@ namespace TestApp
             CurrentSaveFile = null;
             FileLayout t = FileLayout.Default;
 
-            if (SaveFile.TryGetFileLayout<GTA3Save>(path, out t)) { CurrentSaveFile = GTA3Save.Load(path, t); SelectedGame = Game.GTA3; }
-            else if (SaveFile.TryGetFileLayout<SaveFileVC>(path, out t)) { CurrentSaveFile = SaveFileVC.Load(path, t); SelectedGame = Game.VC; }
-            else if (SaveFile.TryGetFileLayout<SaveFileSA>(path, out t)) { CurrentSaveFile = SaveFileSA.LoadFromFile(path, t); SelectedGame = Game.SA; }
-            else if (SaveFile.TryGetFileLayout<LCSSave>(path, out t)) { CurrentSaveFile = LCSSave.LoadFromFile(path, t); SelectedGame = Game.LCS; }
-            else if (SaveFile.TryGetFileLayout<SaveFileVCS>(path, out t)) { CurrentSaveFile = SaveFileVCS.LoadFromFile(path, t); SelectedGame = Game.VCS; }
-            else if (SaveFile.TryGetFileLayout<GTA4Save>(path, out t)) { CurrentSaveFile = GTA4Save.LoadFromFile(path, t); SelectedGame = Game.IV; }
+            if (SaveFile.TryDetectFileLayout<GTA3Save>(path, out t)) { CurrentSaveFile = GTA3Save.Load(path, t); SelectedGame = Game.GTA3; }
+            else if (SaveFile.TryDetectFileLayout<VCSave>(path, out t)) { CurrentSaveFile = VCSave.Load(path, t); SelectedGame = Game.VC; }
+            else if (SaveFile.TryDetectFileLayout<SASave>(path, out t)) { CurrentSaveFile = SASave.Load(path, t); SelectedGame = Game.SA; }
+            else if (SaveFile.TryDetectFileLayout<LCSSave>(path, out t)) { CurrentSaveFile = LCSSave.Load(path, t); SelectedGame = Game.LCS; }
+            else if (SaveFile.TryDetectFileLayout<VCSSave>(path, out t)) { CurrentSaveFile = VCSSave.Load(path, t); SelectedGame = Game.VCS; }
+            else if (SaveFile.TryDetectFileLayout<GTA4Save>(path, out t)) { CurrentSaveFile = GTA4Save.Load(path, t); SelectedGame = Game.GTA4; }
 
             if (CurrentSaveFile != null)
             {
@@ -195,13 +195,13 @@ namespace TestApp
             {
                 (CurrentSaveFile as GTA3Save).Dispose();
             }
-            else if (CurrentSaveFile is SaveFileVC)
+            else if (CurrentSaveFile is VCSave)
             {
-                (CurrentSaveFile as SaveFileVC).Dispose();
+                (CurrentSaveFile as VCSave).Dispose();
             }
-            else if (CurrentSaveFile is SaveFileSA)
+            else if (CurrentSaveFile is SASave)
             {
-                (CurrentSaveFile as SaveFileSA).Dispose();
+                (CurrentSaveFile as SASave).Dispose();
             }
         }
 
@@ -321,6 +321,6 @@ namespace TestApp
         VCS,
 
         [Description("GTA IV")]
-        IV
+        GTA4
     }
 }

@@ -129,6 +129,13 @@
   <data name="Error_InvalidData_FileTooLarge" xml:space="preserve">
     <value>The file is too large to be a valid Grand Theft Auto save file.</value>
   </data>
+  <data name="Error_InvalidData_InvalidFileLayout" xml:space="preserve">
+    <value>Invalid file layout! ({0})</value>
+    <comment>{0} = file layout</comment>
+  </data>
+  <data name="Error_InvalidData_UnableToDetectFileLayout" xml:space="preserve">
+    <value>Unable to detect file layout!</value>
+  </data>
   <data name="Error_InvalidOperation_Generic" xml:space="preserve">
     <value>You weren't supposed to be able to get here, you know.</value>
   </data>
@@ -165,5 +172,36 @@
   <data name="Error_Serialization_NotAllowed" xml:space="preserve">
     <value>The type '{0}' does not support serialization.</value>
     <comment>{0} = object type</comment>
+  </data>
+  <data name="Error_Argument_PowerOfTwo" xml:space="preserve">
+    <value>must be a power of 2</value>
+  </data>
+  <data name="Error_InvalidData_InvalidBlockTag" xml:space="preserve">
+    <value>Invalid block tag: expected '{0}', got '{1}'.</value>
+    <comment>{0} = expected tag; {1} = actual tag</comment>
+  </data>
+  <data name="Error_InvalidData_UnexpectedEndOfFile" xml:space="preserve">
+    <value>Unexpected end of file.</value>
+  </data>
+  <data name="Error_InvalidOperation_InvalidVehicleType" xml:space="preserve">
+    <value>Invalid VehicleType: {0}</value>
+    <comment>{0} = vehicle type</comment>
+  </data>
+  <data name="Error_InvalidOperation_PedPoolNoPlayerPed" xml:space="preserve">
+    <value>The ped pool must contain at least one PlayerPed.</value>
+  </data>
+  <data name="Error_InvalidOperation_StackEmpty" xml:space="preserve">
+    <value>The stack is empty.</value>
+  </data>
+  <data name="Error_InvalidOperation_UnknownPedType" xml:space="preserve">
+    <value>Unknown ped type {0}</value>
+    <comment>{0} = ped type</comment>
+  </data>
+  <data name="Error_NotSupported_DefinitiveEdition" xml:space="preserve">
+    <value>Definitive Edition not supported yet!</value>
+  </data>
+  <data name="Error_Serialization_InvalidSerializationParams" xml:space="preserve">
+    <value>The type of SerializationParameters ({0}) is invalid for this type ({1}).</value>
+    <comment>{0} = params type name; {1} = save type name</comment>
   </data>
 </root>

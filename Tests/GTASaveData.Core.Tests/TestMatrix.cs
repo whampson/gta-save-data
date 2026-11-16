@@ -13,7 +13,7 @@ namespace GTASaveData.Core.Tests
             Faker f = new Faker();
 
             Matrix x0 = Generator.Matrix(f);
-            Matrix x1 = CreateSerializedCopy(x0, out byte[] data);
+            Matrix x1 = CreateSerializedCopy(x0, new SerializationParams(), out byte[] data);
 
             Assert.Equal(x0.Right, x1.Right);
             Assert.Equal(x0.Forward, x1.Forward);

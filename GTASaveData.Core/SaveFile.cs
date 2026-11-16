@@ -30,11 +30,11 @@ namespace GTASaveData
         public abstract int Save(string path);
 
         /// <summary>
-        /// Saves all data to a buffer.
+        /// Serializes all data to a buffer.
         /// </summary>
         /// <param name="buf">The output buffer.</param>
         /// <returns>The number of bytes written.</returns>
-        public abstract int Save(out byte[] buf);
+        public abstract int Serialize(out byte[] buf);
 
         /// <summary>
         /// Attempts to determine the file layout of the file at the given path.
@@ -43,7 +43,7 @@ namespace GTASaveData
         /// <param name="path">The path to the file.</param>
         /// <param name="t">The detected file layout.</param>
         /// <returns><c>true</c> if a layout was detected; otherwise, <c>false</c>.</returns>
-        public static bool TryGetFileLayout<T>(string path, out FileLayout t) where T : SaveFile, new()
+        public static bool TryDetectFileLayout<T>(string path, out FileLayout t) where T : SaveFile, new()
         {
             if (path == null) throw new ArgumentNullException(nameof(path));
 
@@ -57,6 +57,33 @@ namespace GTASaveData
                 if (!(ex is InvalidDataException ||
                       ex is SerializationException ||
                       ex is DirectoryNotFoundException))
+                {
+                    throw;
+                }
+            }
+
+            t = FileLayout.Default;
+            return false;
+        }
+
+        /// <summary>
+        /// Attempts to determine the file layout from the provided data.
+        /// </summary>
+        /// <typeparam name="T">The concrete save file type.</typeparam>
+        /// <param name="buf">The file data.</param>
+        /// <param name="t">The detected file layout.</param>
+        /// <returns><c>true</c> if a layout was detected; otherwise, <c>false</c>.</returns>
+        public static bool TryDetectFileLayout<T>(byte[] buf, out FileLayout t) where T : SaveFile, new()
+        {
+            if (buf == null) throw new ArgumentNullException(nameof(buf));
+
+            try
+            {
+                return new T().DetectFileLayout(buf, out t);
+            }
+            catch (Exception ex)
+            {
+                if (!(ex is InvalidDataException || ex is SerializationException))
                 {
                     throw;
                 }
@@ -100,8 +127,9 @@ namespace GTASaveData
     /// Represents the saved state of a <i>Grand Theft Auto</i> game that uses a
     /// specific set of serialization parameters.
     /// </summary>
-    public abstract class SaveFile<P> : SaveFile
-        where P : SerializationParams, new()
+    public abstract class SaveFile<TSelf, P> : SaveFile
+        where TSelf : SaveFile<TSelf, P>, new()
+        where P : SerializationParams, ISaveFileParams<P>, new()
     {
         private Game m_game;
         private P m_params;
@@ -148,9 +176,9 @@ namespace GTASaveData
             return bytesRead;
         }
 
-        protected static T LoadFromFile<T>(string path, P param, out int bytesRead) where T : SaveFile<P>, new()
+        protected static TSelf Load(string path, P param, out int bytesRead)
         {
-            T save = new T()
+            TSelf save = new TSelf()
             {
                 Params = param ?? throw new ArgumentNullException(nameof(param))
             };
@@ -159,13 +187,13 @@ namespace GTASaveData
             return save;
         }
 
-        protected static bool TryLoadFromFile<T>(string path, P param, out T saveData) where T : SaveFile<P>, new()
+        protected static bool TryLoad(string path, P param, out TSelf saveData)
         {
             if (path == null) throw new ArgumentNullException(nameof(path));
 
             try
             {
-                saveData = LoadFromFile<T>(path, param, out _);
+                saveData = Load(path, param, out _);
                 return true;
             }
             catch (Exception ex)
@@ -182,16 +210,198 @@ namespace GTASaveData
             return false;
         }
 
+        /// <summary>
+        /// Deserializes a save file from the provided data using the specified
+        /// serialization parameters.
+        /// </summary>
+        /// <param name="buf">The buffer containing the serialized data.</param>
+        /// <param name="param">The serialization parameters to use.</param>
+        /// <returns>The deserialized save file.</returns>
+        /// <remarks>
+        /// Fires the <see cref="OnReading"/> callback during deserialization, and
+        /// raises <c>PropertyChanged</c> as the save's properties are populated.
+        /// </remarks>
+        public static TSelf Deserialize(byte[] buf, P param)
+        {
+            if (buf == null) throw new ArgumentNullException(nameof(buf));
+            if (param == null) throw new ArgumentNullException(nameof(param));
+
+            TSelf save = new TSelf { Params = param };
+            Serializer.Read(save, buf, param);
+
+            return save;
+        }
+
+        /// <summary>
+        /// Attempts to deserialize a save file from the provided data, returning
+        /// <c>false</c> if the data is invalid.
+        /// </summary>
+        /// <param name="buf">The buffer containing the serialized data.</param>
+        /// <param name="param">The serialization parameters to use.</param>
+        /// <param name="saveData">The deserialized save file.</param>
+        /// <returns><c>true</c> if the data was deserialized successfully; otherwise, <c>false</c>.</returns>
+        /// <remarks>
+        /// Fires the <see cref="OnReading"/> callback during deserialization, and
+        /// raises <c>PropertyChanged</c> as the save's properties are populated.
+        /// </remarks>
+        public static bool TryDeserialize(byte[] buf, P param, out TSelf saveData)
+        {
+            if (buf == null) throw new ArgumentNullException(nameof(buf));
+
+            try
+            {
+                saveData = Deserialize(buf, param);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                if (!(ex is InvalidDataException || ex is SerializationException))
+                {
+                    throw;
+                }
+            }
+
+            saveData = null;
+            return false;
+        }
+
+        /// <summary>
+        /// Loads a save file from disk, detecting the file layout from the file
+        /// contents when <paramref name="t"/> is <see cref="FileLayout.Default"/>.
+        /// </summary>
+        /// <param name="path">The path to the file.</param>
+        /// <param name="t">The file layout to use, or <see cref="FileLayout.Default"/>
+        /// to detect the layout from the file contents.</param>
+        /// <returns>The loaded save file.</returns>
+        /// <remarks>
+        /// Fires the <see cref="OnFileLoading"/> and <see cref="OnFileLoad"/>
+        /// callbacks before and after the data is read from disk, the
+        /// <see cref="OnReading"/> callback during deserialization, and raises
+        /// <c>PropertyChanged</c> as the save's properties are populated.
+        /// </remarks>
+        public static TSelf Load(string path, FileLayout t)
+        {
+            if (path == null) throw new ArgumentNullException(nameof(path));
+
+            if (t == FileLayout.Default)
+            {
+                if (!TryDetectFileLayout<TSelf>(path, out t))
+                {
+                    throw new InvalidDataException(Strings.Error_InvalidData_UnableToDetectFileLayout);
+                }
+            }
+
+            P param = P.GetDefaults(t)
+                ?? throw new InvalidDataException(string.Format(Strings.Error_InvalidData_InvalidFileLayout, t));
+
+            return Load(path, param, out _);
+        }
+
+        /// <summary>
+        /// Attempts to load a save file from disk, returning <c>false</c> if the
+        /// data is invalid. The file layout is detected from the file contents
+        /// when <paramref name="t"/> is <see cref="FileLayout.Default"/>.
+        /// </summary>
+        /// <param name="path">The path to the file.</param>
+        /// <param name="t">The file layout to use, or <see cref="FileLayout.Default"/>
+        /// to detect the layout from the file contents.</param>
+        /// <param name="saveData">The loaded save file.</param>
+        /// <returns><c>true</c> if the file was loaded successfully; otherwise, <c>false</c>.</returns>
+        /// <remarks>
+        /// Fires the <see cref="OnFileLoading"/> and <see cref="OnFileLoad"/>
+        /// callbacks before and after the data is read from disk, the
+        /// <see cref="OnReading"/> callback during deserialization, and raises
+        /// <c>PropertyChanged</c> as the save's properties are populated.
+        /// </remarks>
+        public static bool TryLoad(string path, FileLayout t, out TSelf saveData)
+        {
+            if (path == null) throw new ArgumentNullException(nameof(path));
+
+            if (t == FileLayout.Default)
+            {
+                if (!TryDetectFileLayout<TSelf>(path, out t))
+                {
+                    throw new InvalidDataException(Strings.Error_InvalidData_UnableToDetectFileLayout);
+                }
+            }
+
+            P param = P.GetDefaults(t)
+                ?? throw new InvalidDataException(string.Format(Strings.Error_InvalidData_InvalidFileLayout, t));
+
+            return TryLoad(path, param, out saveData);
+        }
+
+        /// <summary>
+        /// Loads a save file from disk, detecting the file layout from the file
+        /// contents.
+        /// </summary>
+        /// <param name="path">The path to the file.</param>
+        /// <returns>The loaded save file.</returns>
+        /// <remarks>
+        /// Fires the <see cref="OnFileLoading"/> and <see cref="OnFileLoad"/>
+        /// callbacks before and after the data is read from disk, the
+        /// <see cref="OnReading"/> callback during deserialization, and raises
+        /// <c>PropertyChanged</c> as the save's properties are populated.
+        /// </remarks>
+        public static TSelf Load(string path)
+        {
+            return Load(path, FileLayout.Default);
+        }
+
+        /// <summary>
+        /// Attempts to load a save file from disk, detecting the file layout from
+        /// the file contents, and returning <c>false</c> if the data is invalid.
+        /// </summary>
+        /// <param name="path">The path to the file.</param>
+        /// <param name="saveData">The loaded save file.</param>
+        /// <returns><c>true</c> if the file was loaded successfully; otherwise, <c>false</c>.</returns>
+        /// <remarks>
+        /// Fires the <see cref="OnFileLoading"/> and <see cref="OnFileLoad"/>
+        /// callbacks before and after the data is read from disk, the
+        /// <see cref="OnReading"/> callback during deserialization, and raises
+        /// <c>PropertyChanged</c> as the save's properties are populated.
+        /// </remarks>
+        public static bool TryLoad(string path, out TSelf saveData)
+        {
+            return TryLoad(path, FileLayout.Default, out saveData);
+        }
+
+        /// <summary>
+        /// Attempts to determine the file layout of the file at the given path.
+        /// </summary>
+        /// <param name="path">The path to the file.</param>
+        /// <param name="t">The detected file layout.</param>
+        public static bool TryDetectFileLayout(string path, out FileLayout t)
+        {
+            return TryDetectFileLayout<TSelf>(path, out t);
+        }
+
+        /// <summary>
+        /// Attempts to determine the file layout from the provided data.
+        /// </summary>
+        /// <param name="buf">The file data.</param>
+        /// <param name="t">The detected file layout.</param>
+        public static bool TryDetectFileLayout(byte[] buf, out FileLayout t)
+        {
+            return TryDetectFileLayout<TSelf>(buf, out t);
+        }
+
 
         /// <summary>
         /// Saves all data to a file.
         /// </summary>
         /// <param name="path">The path to the file to write.</param>
         /// <returns>The number of bytes written.</returns>
+        /// <remarks>
+        /// Fires the <see cref="OnFileSaving"/> and <see cref="OnFileSave"/>
+        /// callbacks before and after the data is written to disk, the
+        /// <see cref="OnWriting"/> callback during serialization, and raises
+        /// <c>PropertyChanged</c> as the save's parameters are set.
+        /// </remarks>
         public override int Save(string path)
         {
             OnFileSaving(path);
-            int bytesWritten = Save(out byte[] data);
+            int bytesWritten = Serialize(out byte[] data);
             File.WriteAllBytes(path, data);
             OnFileSave(path);
 
@@ -199,11 +409,15 @@ namespace GTASaveData
         }
 
         /// <summary>
-        /// Saves all data to a buffer.
+        /// Serializes all data to a buffer.
         /// </summary>
         /// <param name="buf">The output buffer.</param>
         /// <returns>The number of bytes written.</returns>
-        public override int Save(out byte[] buf)
+        /// <remarks>
+        /// Fires the <see cref="OnWriting"/> callback during serialization, and
+        /// raises <c>PropertyChanged</c> as the save's parameters are set.
+        /// </remarks>
+        public override int Serialize(out byte[] buf)
         {
             return Serializer.Write(this, Params, out buf);
         }

@@ -26,7 +26,7 @@ namespace GTASaveData.Core.Tests
         public void RandomDataSerialization()
         {
             DummySaveDataObject x0 = GenerateTestObject();
-            DummySaveDataObject x1 = CreateSerializedCopy(x0, out byte[] data);
+            DummySaveDataObject x1 = CreateSerializedCopy(x0, new SerializationParams(), out byte[] data);
 
             Assert.Equal(x0.Value, x1.Value);
             Assert.Equal(x0.Object, x1.Object);

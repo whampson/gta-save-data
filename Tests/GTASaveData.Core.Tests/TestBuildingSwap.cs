@@ -22,7 +22,7 @@ namespace GTASaveData.Core.Tests
         public void RandomDataSerialization()
         {
             BuildingSwap x0 = GenerateTestObject();
-            BuildingSwap x1 = CreateSerializedCopy(x0, out byte[] data);
+            BuildingSwap x1 = CreateSerializedCopy(x0, new SerializationParams(), out byte[] data);
 
             Assert.Equal(x0.Type, x1.Type);
             Assert.Equal(x0.Handle, x1.Handle);

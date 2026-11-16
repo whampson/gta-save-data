@@ -197,7 +197,7 @@ namespace GTASaveData.VCS
         {
             if (StackPointer == 0)
             {
-                throw new InvalidOperationException("The stack is empty.");
+                throw new InvalidOperationException(Strings.Error_InvalidOperation_StackEmpty);
             }
             return Stack[--StackPointer];
         }
@@ -206,7 +206,7 @@ namespace GTASaveData.VCS
         {
             if (StackPointer == 0)
             {
-                throw new InvalidOperationException("The stack is full.");
+                throw new InvalidOperationException(Strings.Error_InvalidOperation_StackEmpty);
             }
             return Stack[StackPointer - 1];
         }
@@ -236,7 +236,7 @@ namespace GTASaveData.VCS
             Field20Ch = buf.ReadByte();
             Field20Dh = buf.ReadByte();
             Field20Eh = buf.ReadByte();
-            Name = buf.ReadString(MaxNameLength);
+            Name = buf.ReadChars(MaxNameLength);
             Field217h = buf.ReadByte();
 
             Debug.Assert(buf.Offset == GetSize(p));

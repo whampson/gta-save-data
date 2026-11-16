@@ -13,7 +13,7 @@ namespace GTASaveData.Core.Tests
             Faker f = new Faker();
 
             Quaternion x0 = Generator.Quaternion(f);
-            Quaternion x1 = CreateSerializedCopy(x0, out byte[] data);
+            Quaternion x1 = CreateSerializedCopy(x0, new SerializationParams(), out byte[] data);
 
             Assert.Equal(x0.X, x1.X);
             Assert.Equal(x0.Y, x1.Y);

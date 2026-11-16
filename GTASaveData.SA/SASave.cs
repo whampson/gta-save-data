@@ -1,4 +1,4 @@
-﻿using GTASaveData.Extensions;
+using GTASaveData.Extensions;
 using GTASaveData.Interfaces;
 using GTASaveData.Types;
 using System;
@@ -13,8 +13,8 @@ namespace GTASaveData.SA
     /// <summary>
     /// Represents a <i>Grand Theft Auto: San Andreas</i> save file.
     /// </summary>
-    public class SaveFileSA : SaveFile<SASaveParams>, ISaveFile,
-        IEquatable<SaveFileSA>, IDeepClonable<SaveFileSA>,
+    public class SASave : SaveFile<SASave, SASaveParams>, ISaveFile,
+        IEquatable<SASave>, IDeepClonable<SASave>,
         IDisposable
     {
         public const int SizeOfOneGameInBytes = 202752;
@@ -248,46 +248,7 @@ namespace GTASaveData.SA
             set { SimpleVars.TimeLastSaved = new SystemTime(value); OnPropertyChanged(); }
         }
 
-        public static SaveFileSA LoadFromFile(string path, FileLayout t)
-        {
-            if (path == null) throw new ArgumentNullException(nameof(path));
-
-            if (t == FileLayout.Default)
-            {
-                if (!TryGetFileLayout<SaveFileSA>(path, out t))
-                {
-                    throw new InvalidDataException("Unable to detect file layout!");
-                }
-            }
-
-            SASaveParams p = SASaveParams.GetDefaults(t)
-                ?? throw new InvalidDataException($"Invalid file layout! ({t})");
-
-            return LoadFromFile<SaveFileSA>(path, p, out _);
-        }
-
-        public static bool TryLoadFromFile(string path, FileLayout t, out SaveFileSA saveData)
-        {
-            if (t == FileLayout.Default)
-            {
-                if (!TryGetFileLayout<SaveFileSA>(path, out t))
-                {
-                    throw new InvalidDataException("Unable to detect file layout!");
-                }
-            }
-
-            SASaveParams p = SASaveParams.GetDefaults(t)
-                ?? throw new InvalidDataException($"Invalid file layout! ({t})");
-
-            return TryLoadFromFile<SaveFileSA>(path, p, out saveData);
-        }
-
-        public static bool TryGetFileLayout(string path, out FileLayout t)
-        {
-            return TryGetFileLayout<SaveFileSA>(path, out t);
-        }
-
-        public SaveFileSA()
+        public SASave()
             : base(Game.SA)
         {
             m_disposed = false;
@@ -324,7 +285,7 @@ namespace GTASaveData.SA
             PostEffects = new Dummy(0x160);
         }
 
-        public SaveFileSA(SaveFileSA other)
+        public SASave(SASave other)
             : base(Game.SA)
         {
             SimpleVars = new SimpleVariables(other.SimpleVars);
@@ -797,10 +758,10 @@ namespace GTASaveData.SA
 
         public override bool Equals(object obj)
         {
-            return Equals(obj as SaveFileSA);
+            return Equals(obj as SASave);
         }
 
-        public bool Equals(SaveFileSA other)
+        public bool Equals(SASave other)
         {
             if (other == null)
             {
@@ -847,9 +808,9 @@ namespace GTASaveData.SA
             }
         }
 
-        public SaveFileSA DeepClone()
+        public SASave DeepClone()
         {
-            return new SaveFileSA(this);
+            return new SASave(this);
         }
 
         public static class FileLayouts

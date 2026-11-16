@@ -16,7 +16,7 @@ namespace GTASaveData.GTA3
     /// <summary>
     /// A saved <i>Grand Theft Auto III</i> game.
     /// </summary>
-    public class GTA3Save : SaveFileGTA3VC<GTA3SaveParams>, ISaveFile,
+    public class GTA3Save : SaveFileGTA3VC<GTA3Save, GTA3SaveParams>, ISaveFile,
         IEquatable<GTA3Save>, IDeepClonable<GTA3Save>
     {
         private const int NumOuterBlocks = 20;
@@ -197,142 +197,6 @@ namespace GTASaveData.GTA3
         {
             get { return (DateTime) SimpleVars.TimeStamp; }
             set { SimpleVars.TimeStamp = new SystemTime(value); OnPropertyChanged(); }
-        }
-
-        public static bool TryGetFileLayout(string path, out FileLayout t)
-        {
-            if (File.Exists(path))
-            {
-                FileInfo info = new FileInfo(path);
-                if (info.Length > MaxFileSize)
-                {
-                    goto Fail;
-                }
-
-                byte[] data = File.ReadAllBytes(path);
-                return TryGetFileLayout(data, out t);
-            }
-
-        Fail:
-            t = FileLayout.Default;
-            return false;
-        }
-
-        public static bool TryGetFileLayout(byte[] buf, out FileLayout t)
-        {
-            return new GTA3Save().DetectFileLayout(buf, out t);
-        }
-
-        public static bool TryLoad(string path, out GTA3Save saveFile)
-        {
-            return TryLoad(path, FileLayout.Default, out saveFile);
-        }
-
-        public static bool TryLoad(string path, FileLayout t, out GTA3Save saveFile)
-        {
-            if (path == null) throw new ArgumentNullException(nameof(path));
-
-            try
-            {
-                saveFile = Load(path, t);
-                return true;
-            }
-            catch (Exception e)
-            {
-                if (!(e is InvalidDataException && e is SerializationException))
-                {
-                    throw;
-                }
-            }
-
-            saveFile = null;
-            return false;
-        }
-
-        public static bool TryLoad(string path, GTA3SaveParams param, out GTA3Save saveFile)
-        {
-            if (path == null) throw new ArgumentNullException(nameof(path));
-            if (param == null) throw new ArgumentNullException(nameof(param));
-
-            try
-            {
-                saveFile = Load(path, param);
-                return true;
-            }
-            catch (Exception e)
-            {
-                if (!(e is InvalidDataException && e is SerializationException))
-                {
-                    throw;
-                }
-            }
-
-            saveFile = null;
-            return false;
-        }
-
-        public static bool TryLoad(byte[] buf, GTA3SaveParams param, out GTA3Save saveFile)
-        {
-            if (buf == null) throw new ArgumentNullException(nameof(buf));
-            if (param == null) throw new ArgumentNullException(nameof(param));
-
-            try
-            {
-                saveFile = Load(buf, param);
-                return true;
-            }
-            catch (Exception e)
-            {
-                if (!(e is InvalidDataException && e is SerializationException))
-                {
-                    throw;
-                }
-            }
-
-            saveFile = null;
-            return false;
-        }
-
-        public static GTA3Save Load(string path)
-        {
-            return Load(path, FileLayout.Default);
-        }
-
-        public static GTA3Save Load(string path, FileLayout t)
-        {
-            if (path == null) throw new ArgumentNullException(nameof(path));
-
-            if (t == FileLayout.Default)
-            {
-                if (!TryGetFileLayout(path, out t))
-                {
-                    throw new InvalidDataException("Unable to detect file layout!");      // TODO: strings.resx
-                }
-            }
-
-            GTA3SaveParams param = GTA3SaveParams.GetDefaults(t)
-                ?? throw new InvalidDataException($"Invalid file layout! ({t})");
-
-            return LoadFromFile<GTA3Save>(path, param, out _);
-        }
-
-        public static GTA3Save Load(string path, GTA3SaveParams param)
-        {
-            if (path == null) throw new ArgumentNullException(nameof(path));
-            if (param == null) throw new ArgumentNullException(nameof(param));
-
-            return LoadFromFile<GTA3Save>(path, param, out _);
-        }
-
-        public static GTA3Save Load(byte[] buf, GTA3SaveParams param)
-        {
-            if (buf == null) throw new ArgumentNullException(nameof(buf));
-            if (param == null) throw new ArgumentNullException(nameof(param));
-
-            GTA3Save s = new GTA3Save { Params = param };
-            Serializer.Read(s, buf, param);
-
-            return s;
         }
 
         public GTA3Save()
@@ -872,7 +736,7 @@ namespace GTASaveData.GTA3
 
             if (p.IsDE)
             {
-                throw new NotSupportedException("Definitive Edition not supported yet!");
+                throw new NotSupportedException(Strings.Error_NotSupported_DefinitiveEdition);
             }
 
             int size = 0;

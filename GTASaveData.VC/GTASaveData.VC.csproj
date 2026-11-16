@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>netstandard2.0;netstandard2.1</TargetFrameworks>
+    <TargetFramework>net8.0</TargetFramework>
     <AssemblyName>GTASaveData.VC</AssemblyName>
     <RootNamespace>GTASaveData.VC</RootNamespace>
     <Authors>Wes Hampson</Authors>
@@ -9,8 +9,8 @@
     <Product>GTASaveData</Product>
     <Copyright>(C) 2019-2026 Wes Hampson</Copyright>
     <Description>A .NET library for manipulating Grand Theft Auto: Vice City save files.</Description>
-    <AssemblyVersion>0.1.0.421</AssemblyVersion>
-    <FileVersion>0.1.0.421</FileVersion>
+    <AssemblyVersion>0.1.0.422</AssemblyVersion>
+    <FileVersion>0.1.0.422</FileVersion>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     <Version>0.1.0</Version>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>

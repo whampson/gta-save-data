@@ -20,7 +20,7 @@ namespace GTASaveData.Core.Tests
         public void RandomDataSerialization()
         {
             Collective x0 = GenerateTestObject();
-            Collective x1 = CreateSerializedCopy(x0, out byte[] data);
+            Collective x1 = CreateSerializedCopy(x0, new SerializationParams(), out byte[] data);
 
             Assert.Equal(x0.Index, x1.Index);
             Assert.Equal(x0.PedIndex, x1.PedIndex);

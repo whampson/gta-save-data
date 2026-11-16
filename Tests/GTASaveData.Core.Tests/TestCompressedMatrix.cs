@@ -22,7 +22,7 @@ namespace GTASaveData.Core.Tests
                 ForwardY = f.Random.Byte(),
                 ForwardZ = f.Random.Byte()
             };
-            CompressedMatrix x1 = CreateSerializedCopy(x0, out byte[] data);
+            CompressedMatrix x1 = CreateSerializedCopy(x0, new SerializationParams(), out byte[] data);
 
             Assert.Equal(x0.Position, x1.Position);
             Assert.Equal(x0.RightX, x1.RightX);

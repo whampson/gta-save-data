@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -19,7 +19,7 @@ namespace GTASaveData.LCS.Tests
         {
             string path = TestData.GetTestDataPath(Game.LCS, platform.ToString(), name);
             LCSSaveParams p = LCSSaveParams.GetDefaults(ft);
-            LCSSave x0 = LCSSave.LoadFromFile(path, ft);
+            LCSSave x0 = LCSSave.Load(path, ft);
 
             Serializer.Write(x0, p, out byte[] data0, out bool[] volatileMask0);
             string signature0 = Signature(volatileMask0);
@@ -33,7 +33,7 @@ namespace GTASaveData.LCS.Tests
             string temp = WriteTempFile(data0);
             try
             {
-                LCSSave x1 = LCSSave.LoadFromFile(temp, ft);
+                LCSSave x1 = LCSSave.Load(temp, ft);
                 Serializer.Write(x1, p, out byte[] _, out bool[] volatileMask2);
                 Assert.Equal(signature0, Signature(volatileMask2));
             }
@@ -49,7 +49,7 @@ namespace GTASaveData.LCS.Tests
         {
             string path = TestData.GetTestDataPath(Game.LCS, platform.ToString(), name);
             LCSSaveParams p = LCSSaveParams.GetDefaults(ft);
-            LCSSave x0 = LCSSave.LoadFromFile(path, ft);
+            LCSSave x0 = LCSSave.Load(path, ft);
 
             Serializer.Write(x0, p, out byte[] _, out bool[] volatileMask);
             string hash = Sha256(Signature(volatileMask));

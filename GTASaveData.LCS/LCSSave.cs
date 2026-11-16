@@ -1,4 +1,4 @@
-﻿using GTASaveData.Interfaces;
+using GTASaveData.Interfaces;
 using Newtonsoft.Json;
 using System;
 using System.Diagnostics;
@@ -7,7 +7,7 @@ using System.Linq;
 
 namespace GTASaveData.LCS
 {
-    public class LCSSaveParams : SerializationParams
+    public class LCSSaveParams : SerializationParams, ISaveFileParams<LCSSaveParams>
     {
         [JsonIgnore] public bool IsMobile => IsMobile32 || IsMobile64;
         [JsonIgnore] public bool IsMobile32 => FileLayout == LCSSave.FileLayouts.Mobile32;
@@ -21,16 +21,7 @@ namespace GTASaveData.LCS
         }
     }
 
-    public enum DataBlock
-    {
-        SimpleVars,
-        Scripts,
-        Garages,
-        PlayerInfo,
-        Stats
-    }
-
-    public class LCSSave : SaveFileStories<LCSSaveParams>,
+    public class LCSSave : SaveFileLCSVCS<LCSSave, LCSSaveParams>,
         IEquatable<LCSSave>, IDeepClonable<LCSSave>
     {
         private const int SizeOfGameInBytes = 0x19000;
@@ -75,45 +66,6 @@ namespace GTASaveData.LCS
         {
             get { return m_stats; }
             set { m_stats = value; OnPropertyChanged(); }
-        }
-
-        public static LCSSave LoadFromFile(string path, FileLayout t)
-        {
-            if (path == null) throw new ArgumentNullException(nameof(path));
-
-            if (t == FileLayout.Default)
-            {
-                if (!TryGetFileLayout<LCSSave>(path, out t))
-                {
-                    throw new InvalidDataException("Unable to detect file layout!");
-                }
-            }
-
-            LCSSaveParams p = LCSSaveParams.GetDefaults(t)
-                ?? throw new InvalidDataException($"Invalid file layout! ({t})");
-
-            return LoadFromFile<LCSSave>(path, p, out _);
-        }
-
-        public static bool TryLoadFromFile(string path, FileLayout t, out LCSSave saveData)
-        {
-            if (t == FileLayout.Default)
-            {
-                if (!TryGetFileLayout<LCSSave>(path, out t))
-                {
-                    throw new InvalidDataException("Unable to detect file layout!");
-                }
-            }
-
-            LCSSaveParams p = LCSSaveParams.GetDefaults(t)
-                ?? throw new InvalidDataException($"Invalid file layout! ({t})");
-
-            return TryLoadFromFile(path, p, out saveData);
-        }
-
-        public static bool TryGetFileLayout(string path, out FileLayout t)
-        {
-            return TryGetFileLayout<LCSSave>(path, out t);
         }
 
         public LCSSave()
@@ -255,7 +207,7 @@ namespace GTASaveData.LCS
 
                 return size;
             }
-            throw new InvalidDataException($"The type of SerializationParameters ({p.GetType().Name}) is invalid for this type ({GetType().Name}).");
+            throw new InvalidDataException(string.Format(Strings.Error_Serialization_InvalidSerializationParams, p.GetType().Name, GetType().Name));
         }
 
         public override bool Equals(object obj)

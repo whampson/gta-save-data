@@ -1,4 +1,4 @@
-﻿﻿using GTASaveData.Interfaces;
+using GTASaveData.Interfaces;
 using Newtonsoft.Json;
 using System;
 using System.Diagnostics;
@@ -7,8 +7,8 @@ using System.Linq;
 
 namespace GTASaveData.VCS
 {
-    public class SaveFileVCS : SaveFileStories<VCSSaveParams>, ISaveFile,
-        IEquatable<SaveFileVCS>, IDeepClonable<SaveFileVCS>
+    public class VCSSave : SaveFileLCSVCS<VCSSave, VCSSaveParams>, ISaveFile,
+        IEquatable<VCSSave>, IDeepClonable<VCSSave>
     {
         private const int SizeOfGameInBytes = 0x18000;
 
@@ -52,46 +52,7 @@ namespace GTASaveData.VCS
             set { m_stats = value; OnPropertyChanged(); }
         }
 
-        public static SaveFileVCS LoadFromFile(string path, FileLayout t)
-        {
-            if (path == null) throw new ArgumentNullException(nameof(path));
-
-            if (t == FileLayout.Default)
-            {
-                if (!TryGetFileLayout<SaveFileVCS>(path, out t))
-                {
-                    throw new InvalidDataException("Unable to detect file layout!");
-                }
-            }
-
-            VCSSaveParams p = VCSSaveParams.GetDefaults(t)
-                ?? throw new InvalidDataException($"Invalid file layout! ({t})");
-
-            return LoadFromFile<SaveFileVCS>(path, p, out _);
-        }
-
-        public static bool TryLoadFromFile(string path, FileLayout t, out SaveFileVCS saveData)
-        {
-            if (t == FileLayout.Default)
-            {
-                if (!TryGetFileLayout<SaveFileVCS>(path, out t))
-                {
-                    throw new InvalidDataException("Unable to detect file layout!");
-                }
-            }
-
-            VCSSaveParams p = VCSSaveParams.GetDefaults(t)
-                ?? throw new InvalidDataException($"Invalid file layout! ({t})");
-
-            return TryLoadFromFile(path, p, out saveData);
-        }
-
-        public static bool TryGetFileLayout(string path, out FileLayout t)
-        {
-            return TryGetFileLayout<SaveFileVCS>(path, out t);
-        }
-
-        public SaveFileVCS()
+        public VCSSave()
             : base(Game.VCS)
         {
             SimpleVars = new SimpleVariables();
@@ -102,7 +63,7 @@ namespace GTASaveData.VCS
             m_over = new Dummy();
         }
 
-        public SaveFileVCS(SaveFileVCS other)
+        public VCSSave(VCSSave other)
             : base(Game.VCS)
         {
             SimpleVars = new SimpleVariables(other.SimpleVars);
@@ -173,14 +134,14 @@ namespace GTASaveData.VCS
             {
                 if (buf.Length < 0x1000) goto DetectionFailed;
 
-                string simp = buf.ReadString(4);
+                string simp = buf.ReadChars(4);
                 if (simp != "SIMP") goto DetectionFailed;
                 int simpSize = buf.ReadInt32();
                 int skip = simpSize;
                 if (buf.Position + skip > buf.Length) goto DetectionFailed;
 
                 buf.Skip(skip);
-                string srpt = buf.ReadString(4);
+                string srpt = buf.ReadChars(4);
                 if (srpt != "SRPT") goto DetectionFailed;
                 int srptSize = buf.ReadInt32();
                 skip = srptSize;
@@ -219,15 +180,15 @@ namespace GTASaveData.VCS
 
                 return size;
             }
-            throw new InvalidDataException($"The type of SerializationParameters ({p.GetType().Name}) is invalid for this type ({GetType().Name}).");
+            throw new InvalidDataException(string.Format(Strings.Error_Serialization_InvalidSerializationParams, p.GetType().Name, GetType().Name));
         }
 
         public override bool Equals(object obj)
         {
-            return Equals(obj as SaveFileVCS);
+            return Equals(obj as VCSSave);
         }
 
-        public bool Equals(SaveFileVCS other)
+        public bool Equals(VCSSave other)
         {
             if (other == null)
             {
@@ -241,9 +202,9 @@ namespace GTASaveData.VCS
                 && Stats.Equals(other.Stats);
         }
 
-        public SaveFileVCS DeepClone()
+        public VCSSave DeepClone()
         {
-            return new SaveFileVCS(this);
+            return new VCSSave(this);
         }
 
         public static class FileLayouts

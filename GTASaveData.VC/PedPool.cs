@@ -50,7 +50,7 @@ namespace GTASaveData.VC
         {
             if (PlayerPeds.Count == 0)
             {
-                throw new InvalidOperationException("The ped pool must contain at least one PlayerPed.");
+                throw new InvalidOperationException(Strings.Error_InvalidOperation_PedPoolNoPlayerPed);
             }
 
             return PlayerPeds[0];
@@ -72,7 +72,7 @@ namespace GTASaveData.VC
                 Serializer.Read(p, buf, prm);
                 p.MaxWantedLevel = buf.ReadInt32();
                 p.MaxChaosLevel = buf.ReadInt32();
-                p.ModelName = buf.ReadString(PlayerPed.MaxModelNameLength);
+                p.ModelName = buf.ReadChars(PlayerPed.MaxModelNameLength);
                 if (param.IsMobile) buf.Skip(4);
                 PlayerPeds.Add(p);
             }

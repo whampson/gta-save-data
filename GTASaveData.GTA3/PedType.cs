@@ -173,7 +173,7 @@ namespace GTASaveData.GTA3
                 case PedTypeId.Unused2: return 0;
             }
 
-            throw new InvalidOperationException("Unknown ped type " + pedType);
+            throw new InvalidOperationException(string.Format(Strings.Error_InvalidOperation_UnknownPedType, pedType));
         }
     }
 

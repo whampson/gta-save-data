@@ -13,7 +13,7 @@ namespace GTASaveData.Core.Tests
             Faker f = new Faker();
 
             SystemTime x0 = new SystemTime(Generator.DateTime(f));
-            SystemTime x1 = CreateSerializedCopy(x0, out byte[] data);
+            SystemTime x1 = CreateSerializedCopy(x0, new SerializationParams(), out byte[] data);
 
             Assert.Equal(x0.Year, x1.Year);
             Assert.Equal(x0.Month, x1.Month);

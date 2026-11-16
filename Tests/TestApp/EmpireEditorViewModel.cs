@@ -1,4 +1,4 @@
-﻿using GTASaveData;
+using GTASaveData;
 using GTASaveData.VCS;
 using System;
 using WpfEssentials;
@@ -23,7 +23,7 @@ namespace TestApp
         private bool m_componentsEditable;
         private EmpireSite m_selectedEmpire;
         private ObservableArray<EmpireSite> m_empires;
-        private SaveFileVCS m_save;
+        private VCSSave m_save;
 
         public bool ComponentsEnabled
         {
@@ -94,7 +94,7 @@ namespace TestApp
 
             if (ComponentsEnabled)
             {
-                m_save = (MainViewModel.CurrentSaveFile) as SaveFileVCS;
+                m_save = (MainViewModel.CurrentSaveFile) as VCSSave;
                 for (int i = 0; i < NumEmpireSites; i++)
                 {
                     Empires.Add(LoadEmpire(i));

@@ -1,4 +1,4 @@
-﻿using Bogus;
+using Bogus;
 using GTASaveData.Core.Tests;
 using GTASaveData.Types;
 using System.Linq;
@@ -78,7 +78,7 @@ namespace GTASaveData.LCS.Tests
         {
             Faker f = new Faker();
             string path = TestData.GetTestDataPath(Game.LCS, LCSSave.FileLayouts.PS2, "NEDS4");
-            LCSSave x = LCSSave.LoadFromFile(path, LCSSave.FileLayouts.PS2);
+            LCSSave x = LCSSave.Load(path, LCSSave.FileLayouts.PS2);
 
             Assert.Equal(272.1489f, x.Scripts.GetGlobalAsFloat(7));
 

@@ -51,7 +51,7 @@ namespace GTASaveData.Core.Tests
             Assert.Equal(NotifyCollectionChangedAction.Add, raisedCollectionEvents[0].Action);
             Assert.Equal(1234, raisedCollectionEvents[0].NewItems[0]);
             Assert.Single(raisedPropertyEvents);
-            Assert.Single(raisedPropertyEvents.Where(x => x.PropertyName == CountPropertyName));
+            Assert.Single(raisedPropertyEvents, x => x.PropertyName == CountPropertyName);
         }
 
 
@@ -77,7 +77,7 @@ namespace GTASaveData.Core.Tests
             Assert.Single(raisedCollectionEvents);
             Assert.Equal(NotifyCollectionChangedAction.Reset, raisedCollectionEvents[0].Action);
             Assert.Single(raisedPropertyEvents);
-            Assert.Single(raisedPropertyEvents.Where(x => x.PropertyName == CountPropertyName));
+            Assert.Single(raisedPropertyEvents, x => x.PropertyName == CountPropertyName);
         }
 
         [Fact]
@@ -105,7 +105,7 @@ namespace GTASaveData.Core.Tests
             Assert.Equal(1234, raisedCollectionEvents[0].NewItems[0]);
             Assert.Equal(5, raisedCollectionEvents[0].NewStartingIndex);
             Assert.Single(raisedPropertyEvents);
-            Assert.Single(raisedPropertyEvents.Where(x => x.PropertyName == CountPropertyName));
+            Assert.Single(raisedPropertyEvents, x => x.PropertyName == CountPropertyName);
         }
 
         [Fact]
@@ -188,7 +188,7 @@ namespace GTASaveData.Core.Tests
             Assert.Equal(NotifyCollectionChangedAction.Remove, raisedCollectionEvents[0].Action);
             Assert.Equal(1234, raisedCollectionEvents[0].OldItems[0]);
             Assert.Single(raisedPropertyEvents);
-            Assert.Single(raisedPropertyEvents.Where(x => x.PropertyName == CountPropertyName));
+            Assert.Single(raisedPropertyEvents, x => x.PropertyName == CountPropertyName);
         }
 
         [Fact]
@@ -217,7 +217,7 @@ namespace GTASaveData.Core.Tests
             Assert.Equal(1234, raisedCollectionEvents[0].OldItems[0]);
             Assert.Equal(5, raisedCollectionEvents[0].OldStartingIndex);
             Assert.Single(raisedPropertyEvents);
-            Assert.Single(raisedPropertyEvents.Where(x => x.PropertyName == CountPropertyName));
+            Assert.Single(raisedPropertyEvents, x => x.PropertyName == CountPropertyName);
         }
 
         [Fact]

@@ -17,19 +17,14 @@ namespace TestFramework
         where T : new()
         where P : SerializationParams, new()
     {
-        public virtual int GetSizeOfTestObject(T obj)       // TODO: remove, prefer version with P
+        public virtual int GetSizeOfTestObject(T obj)
         {
-            return Serializer.SizeOf(obj, new P());
+            return GetSizeOfTestObject(obj, new P());
         }
 
         public virtual int GetSizeOfTestObject(T obj, P p)
         {
             return Serializer.SizeOf(obj, p);
-        }
-
-        public T CreateSerializedCopy(T obj, out byte[] bytes)  // TODO: remove, prefer version with P
-        {
-            return CreateSerializedCopy(obj, new P(), out bytes);
         }
 
         public T CreateSerializedCopy(T obj, P p, out byte[] bytes)

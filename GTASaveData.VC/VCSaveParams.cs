@@ -1,22 +1,23 @@
-﻿using Newtonsoft.Json;
+using GTASaveData.Interfaces;
+using Newtonsoft.Json;
 
 namespace GTASaveData.VC
 {
     /// <summary>
     /// Serialization parameters for <i>Grand Theft Auto: Vice City</i> save files.
     /// </summary>
-    public class VCSaveParams : SerializationParamsGTA3VC
+    public class VCSaveParams : SerializationParamsGTA3VC, ISaveFileParams<VCSaveParams>
     {
         public const int DefaultWorkBufferSize = 55000;
         public const int DefaultWorkBufferSizeMobile = 0x10000;
 
-        [JsonIgnore] public bool IsAndroid => FileLayout == SaveFileVC.FileLayouts.Android;
-        [JsonIgnore] public bool IsiOS => FileLayout == SaveFileVC.FileLayouts.iOS;
+        [JsonIgnore] public bool IsAndroid => FileLayout == VCSave.FileLayouts.Android;
+        [JsonIgnore] public bool IsiOS => FileLayout == VCSave.FileLayouts.iOS;
         [JsonIgnore] public bool IsMobile => IsAndroid || IsiOS;
-        [JsonIgnore] public bool IsSteam => FileLayout == SaveFileVC.FileLayouts.PC_Steam;
-        [JsonIgnore] public bool IsPC => FileLayout == SaveFileVC.FileLayouts.PC || IsSteam;
-        [JsonIgnore] public bool IsPS2 => FileLayout == SaveFileVC.FileLayouts.PS2;
-        [JsonIgnore] public bool IsXbox => FileLayout == SaveFileVC.FileLayouts.Xbox;
+        [JsonIgnore] public bool IsSteam => FileLayout == VCSave.FileLayouts.PC_Steam;
+        [JsonIgnore] public bool IsPC => FileLayout == VCSave.FileLayouts.PC || IsSteam;
+        [JsonIgnore] public bool IsPS2 => FileLayout == VCSave.FileLayouts.PS2;
+        [JsonIgnore] public bool IsXbox => FileLayout == VCSave.FileLayouts.Xbox;
         [JsonIgnore] public bool IsJapanese => false;   // no Japanese layout exists for VC
 
         public VCSaveParams() : base()
@@ -32,7 +33,7 @@ namespace GTASaveData.VC
         /// Gets the default serialization params for a given <see cref="FileLayout"/>.
         /// </summary>
         /// <remarks>
-        /// Supported file layouts for Vice City saves are located in <see cref="SaveFileVC.FileLayouts"/>.
+        /// Supported file layouts for Vice City saves are located in <see cref="VCSave.FileLayouts"/>.
         /// </remarks>
         /// <returns>
         /// The default serialization params for the given file layout,
@@ -40,7 +41,7 @@ namespace GTASaveData.VC
         /// </returns>
         public static VCSaveParams GetDefaults(FileLayout t)
         {
-            return GetDefaults<VCSaveParams>(t, SaveFileVC.FileLayouts.GetAll(), p =>
+            return GetDefaults<VCSaveParams>(t, VCSave.FileLayouts.GetAll(), p =>
             {
                 if (p.IsMobile)
                 {
