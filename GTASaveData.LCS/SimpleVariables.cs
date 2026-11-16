@@ -418,7 +418,7 @@ namespace GTASaveData.LCS
             if (param.IsMobile)
             {
                 buf.Skip(4); // unused
-                LastMissionPassedName = buf.ReadString(MaxMissionPassedNameLength, unicode: true);
+                LastMissionPassedName = buf.ReadChars(MaxMissionPassedNameLength, unicode: true);
             }
             CurrentLevel = buf.ReadInt32();
             CurrentArea = buf.ReadInt32();

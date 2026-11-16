@@ -153,7 +153,7 @@ namespace GTASaveData.GTA3
             FastReload = buf.ReadBool();
             GetOutOfJailFree = buf.ReadBool();
             GetOutOfHospitalFree = buf.ReadBool();
-            PlayerName = buf.ReadString(MaxPlayerNameLength);
+            PlayerName = buf.ReadChars(MaxPlayerNameLength);
 
             if (p.IsPS2) buf.Skip(175);
             else buf.Skip(215);

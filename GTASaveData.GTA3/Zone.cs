@@ -104,7 +104,7 @@ namespace GTASaveData.GTA3
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            Name = buf.ReadString(MaxNameLength);
+            Name = buf.ReadChars(MaxNameLength);
             Min = buf.ReadStruct<Vector3>();
             Max = buf.ReadStruct<Vector3>();
             Type = (ZoneType) buf.ReadInt32();

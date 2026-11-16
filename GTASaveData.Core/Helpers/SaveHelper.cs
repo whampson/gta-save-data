@@ -15,7 +15,7 @@
         /// <returns>The size in bytes of the block data to follow, as written in the header.</returns>
         public static int ReadBlockHeader(DataBuffer buf, out string tag)
         {
-            tag = buf.ReadString(4);
+            tag = buf.ReadChars(4);
             return buf.ReadInt32();
         }
 

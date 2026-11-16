@@ -198,7 +198,7 @@ namespace GTASaveData
             else if (t == typeof(ulong)) o = ReadUInt64();
             else if (t == typeof(short)) o = ReadInt16();
             else if (t == typeof(ushort)) o = ReadUInt16();
-            else if (t == typeof(string)) o = (length == 0) ? ReadString(unicode) : ReadString(length, unicode);
+            else if (t == typeof(string)) o = (length == 0) ? ReadString(unicode) : ReadChars(length, unicode);
             else if (t.Implements(typeof(ISaveDataObject)))
             {
                 var tp = new Type[] { typeof(SerializationParams) };
@@ -420,7 +420,7 @@ namespace GTASaveData
         /// </summary>
         /// <param name="unicode">A value indicating whether to read 16-bit characters.</param>
         /// <exception cref="EndOfStreamException"/>
-        public string ReadString(bool unicode = false)                          // TODO: [2025-12-02] rename to ReadChars(), make ReadString() read zero-terminated string
+        public string ReadString(bool unicode = false)
         {
             string s = "";
             char c;
@@ -444,7 +444,7 @@ namespace GTASaveData
         /// <param name="length">The number of characters to read.</param>
         /// <exception cref="ArgumentOutOfRangeException"/>
         /// <exception cref="EndOfStreamException"/>
-        public string ReadString(int length, bool unicode = false)              // TODO: [2025-12-02] rename to ReadChars(), make ReadString() read zero-terminated string
+        public string ReadChars(int length, bool unicode = false)
         {
             if (length < 0) throw new ArgumentOutOfRangeException(nameof(length));
             if (length == 0) return ReadString(unicode);

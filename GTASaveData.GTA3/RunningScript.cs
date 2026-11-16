@@ -350,7 +350,7 @@ namespace GTASaveData.GTA3
 
             NextScriptPointer = buf.ReadUInt32();
             PrevScriptPointer = buf.ReadUInt32();
-            Name = buf.ReadString(MaxNameLength);
+            Name = buf.ReadChars(MaxNameLength);
             IP = buf.ReadInt32();
             Stack = buf.ReadArray<int>(p.StackDepth);
             StackIndex = buf.ReadInt16();

@@ -306,11 +306,11 @@ namespace GTASaveData.VC
             if (p.IsMobile)
             {
                 SaveVersionNumber = buf.ReadInt32();
-                LastMissionPassedName = buf.ReadString(MaxMissionPassedNameLengthMobile, unicode: true);
+                LastMissionPassedName = buf.ReadChars(MaxMissionPassedNameLengthMobile, unicode: true);
             }
             else
             {
-                LastMissionPassedName = buf.ReadString(MaxMissionPassedNameLength, unicode: true);
+                LastMissionPassedName = buf.ReadChars(MaxMissionPassedNameLength, unicode: true);
                 TimeStamp = buf.ReadStruct<SystemTime>();
             }
             SizeOfGameInBytes = buf.ReadInt32();

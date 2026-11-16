@@ -495,7 +495,7 @@ namespace GTASaveData.GTA3
             HighestScores = buf.ReadArray<int>(NumHighestScores);
             KillsSinceLastCheckpoint = buf.ReadInt32();
             TotalLegitimateKills = buf.ReadInt32();
-            LastMissionPassedName = buf.ReadString(MaxMissionPassedNameLength);
+            LastMissionPassedName = buf.ReadChars(MaxMissionPassedNameLength);
 
             Debug.Assert(buf.Offset == SizeOf<Stats>());
         }

@@ -144,7 +144,7 @@ namespace GTASaveData.GTA3
                 Serializer.Read(ped, buf, prm);
                 ped.MaxWantedLevel = buf.ReadInt32();
                 ped.MaxChaos = buf.ReadInt32();
-                ped.ModelName = buf.ReadString(PlayerPed.ModelNameLength);
+                ped.ModelName = buf.ReadChars(PlayerPed.ModelNameLength);
                 PlayerPeds.Add(ped);
             }
 

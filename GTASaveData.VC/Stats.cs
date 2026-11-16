@@ -837,7 +837,7 @@ namespace GTASaveData.VC
             BestPositions = buf.ReadArray<int>(NumBestPositions);
             KillsSinceLastCheckpoint = buf.ReadInt32();
             TotalLegitimateKills = buf.ReadInt32();
-            LastMissionPassedName = buf.ReadString(LastMissionPassedNameLength);
+            LastMissionPassedName = buf.ReadChars(LastMissionPassedNameLength);
             CheatedCount = buf.ReadInt32();
             FavoriteRadioStationList = buf.ReadArray<float>(NumRadioStations);
 

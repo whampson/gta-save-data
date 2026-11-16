@@ -449,7 +449,7 @@ namespace GTASaveData.SA
             SASaveParams p = (SASaveParams) prm;
 
             VersionId = buf.ReadUInt32();
-            LastMissionPassedName = buf.ReadString(MaxNameLength);
+            LastMissionPassedName = buf.ReadChars(MaxNameLength);
             MissionPackGame = buf.ReadByte();
             buf.Align4();
             CurrLevel = (LevelType) buf.ReadInt32();

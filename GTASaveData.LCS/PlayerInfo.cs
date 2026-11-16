@@ -197,7 +197,7 @@ namespace GTASaveData.LCS
 
             if (param.IsMobile)
             {
-                PlayerName = buf.ReadString(MaxPlayerNameLength, unicode: true);
+                PlayerName = buf.ReadChars(MaxPlayerNameLength, unicode: true);
                 buf.Skip(58);
             }
             Money = buf.ReadInt32();

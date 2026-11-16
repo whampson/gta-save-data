@@ -552,13 +552,13 @@ namespace GTASaveData.GTA3
             {
                 int titleSize = buf.ReadInt32();
                 Debug.Assert(titleSize < 8, "Title is longer than a GXT key!");
-                LastMissionPassedName = buf.ReadString(titleSize);
+                LastMissionPassedName = buf.ReadChars(titleSize);
             }
             else
             {
                 if (!p.IsPS2)
                 {
-                    LastMissionPassedName = buf.ReadString(p.LastMissionPassedNameLength, unicode: true);
+                    LastMissionPassedName = buf.ReadChars(p.LastMissionPassedNameLength, unicode: true);
                 }
                 if (p.IsPC || p.IsXbox)
                 {
@@ -745,7 +745,7 @@ namespace GTASaveData.GTA3
                 buf.Write(CheatedFlag);
             }
 
-            Debug.Assert(buf.Offset == GetSize(p)); // TODO: [2025-12-02] I think SizeOf<SimpleVariables>(p) is much clearer than GetSize(p)
+            Debug.Assert(buf.Offset == SizeOf<SimpleVariables>(p));
         }
 
         protected override int GetSize(SerializationParams prm)

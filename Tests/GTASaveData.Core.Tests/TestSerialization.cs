@@ -753,7 +753,7 @@ namespace GTASaveData.Core.Tests
         {
             using (DataBuffer wb = new DataBuffer(data) { BigEndian = bigEndian })
             {
-                return wb.ReadString(length, unicode);
+                return wb.ReadChars(length, unicode);
             }
         }
 

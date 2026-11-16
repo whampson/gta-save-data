@@ -1151,7 +1151,7 @@ namespace GTASaveData.LCS
             BestPositions = buf.ReadInt32();
             KillsSinceLastCheckpoint = buf.ReadInt32();
             TotalLegitimateKills = buf.ReadInt32();
-            LastMissionPassedName = buf.ReadString(LastMissionPassedNameLength);
+            LastMissionPassedName = buf.ReadChars(LastMissionPassedNameLength);
             CheatedCount = buf.ReadInt32();
             CarsSold = buf.ReadInt32();
             MoneyMadeWithCarSales = buf.ReadInt32();
