@@ -2,13 +2,11 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.GTA3
 {
-    public class CraneData : SaveDataObject,
-        IEquatable<CraneData>, IDeepClonable<CraneData>,
+    [SaveData]
+    public partial class CraneData : SaveDataObject,
         IEnumerable<Crane>
     {
         public const int MaxNumCranes = 8;
@@ -20,7 +18,7 @@ namespace GTASaveData.GTA3
         public int NumCranes
         {
             get { return m_numCranes; }
-            set { m_numCranes = value; }
+            set { m_numCranes = value; OnPropertyChanged(); }
         }
 
         public CollectCarsMilitaryCrane CarsCollectedMilitaryCrane
@@ -38,13 +36,6 @@ namespace GTASaveData.GTA3
         public CraneData()
         {
             Cranes = ArrayHelper.CreateArray<Crane>(MaxNumCranes);
-        }
-
-        public CraneData(CraneData other)
-        {
-            NumCranes = other.NumCranes;
-            CarsCollectedMilitaryCrane = other.CarsCollectedMilitaryCrane;
-            Cranes = ArrayHelper.DeepClone(other.Cranes);
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
@@ -68,28 +59,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 0x408;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as CraneData);
-        }
-
-        public bool Equals(CraneData other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return NumCranes.Equals(other.NumCranes)
-                && CarsCollectedMilitaryCrane.Equals(other.CarsCollectedMilitaryCrane)
-                && Cranes.SequenceEqual(other.Cranes);
-        }
-
-        public CraneData DeepClone()
-        {
-            return new CraneData(this);
         }
 
         public IEnumerator<Crane> GetEnumerator()

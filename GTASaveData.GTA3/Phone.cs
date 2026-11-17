@@ -1,13 +1,11 @@
 ﻿using System;
 using System.Diagnostics;
-using System.Linq;
 using System.Numerics;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.GTA3
 {
-    public class Phone : SaveDataObject,
-        IEquatable<Phone>, IDeepClonable<Phone>
+    [SaveData]
+    public partial class Phone : SaveDataObject
     {
         public const int MaxNumMessages = 6;
 
@@ -60,16 +58,6 @@ namespace GTASaveData.GTA3
             Messages = ArrayHelper.CreateArray<uint>(MaxNumMessages);
         }
 
-        public Phone(Phone other)
-        {
-            Position = other.Position;
-            Messages = ArrayHelper.DeepClone(other.Messages);
-            RepeatedMessageStartTime = other.RepeatedMessageStartTime;
-            Handle = other.Handle;
-            State = other.State;
-            VisibleToCam = other.VisibleToCam;
-        }
-
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             Position = buf.ReadStruct<Vector3>();
@@ -99,31 +87,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 0x34;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as Phone);
-        }
-
-        public bool Equals(Phone other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return Position.Equals(other.Position)
-                && Messages.SequenceEqual(other.Messages)
-                && RepeatedMessageStartTime.Equals(other.RepeatedMessageStartTime)
-                && Handle.Equals(other.Handle)
-                && State.Equals(other.State)
-                && VisibleToCam.Equals(other.VisibleToCam);
-        }
-
-        public Phone DeepClone()
-        {
-            return new Phone(this);
         }
     }
 

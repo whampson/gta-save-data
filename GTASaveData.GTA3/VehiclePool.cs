@@ -2,12 +2,11 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.GTA3
 {
-    public class VehiclePool : SaveDataObject,
-        IEquatable<VehiclePool>, IDeepClonable<VehiclePool>
+    [SaveData]
+    public partial class VehiclePool : SaveDataObject
     {
         private ObservableArray<Automobile> m_cars;
         private ObservableArray<Boat> m_boats;
@@ -28,12 +27,6 @@ namespace GTASaveData.GTA3
         {
             Cars = new ObservableArray<Automobile>();
             Boats = new ObservableArray<Boat>();
-        }
-
-        public VehiclePool(VehiclePool other)
-        {
-            Cars = ArrayHelper.DeepClone(other.Cars);
-            Boats = ArrayHelper.DeepClone(other.Boats);
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
@@ -91,27 +84,6 @@ namespace GTASaveData.GTA3
             int sizeOfBoats = (SizeOf<Boat>(prm) + headerSize) * Boats.Count;
 
             return 2 * sizeof(int) + sizeOfCars + sizeOfBoats;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as VehiclePool);
-        }
-
-        public bool Equals(VehiclePool other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return Cars.SequenceEqual(other.Cars)
-                && Boats.SequenceEqual(other.Boats);
-        }
-
-        public VehiclePool DeepClone()
-        {
-            return new VehiclePool(this);
         }
     }
 }

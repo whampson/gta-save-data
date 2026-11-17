@@ -15,8 +15,8 @@ namespace GTASaveData.GTA3.Tests
                 .RuleFor(x => x.NumberOfBustedRestartPoints, f => f.Random.Short())
                 .RuleFor(x => x.OverrideNextRestart, f => f.Random.Bool())
                 .RuleFor(x => x.OverrideRestartPoint, f => Generator.Generate<RestartPoint, TestRestartPoint, GTA3SaveParams>(p))
-                .RuleFor(x => x.FadeInAfteNextDeath, f => f.Random.Bool())
-                .RuleFor(x => x.FadeInAfteNextArrest, f => f.Random.Bool())
+                .RuleFor(x => x.FadeInAfterNextDeath, f => f.Random.Bool())
+                .RuleFor(x => x.FadeInAfterNextArrest, f => f.Random.Bool())
                 .RuleFor(x => x.OverrideHospitalLevel, f => f.PickRandom<Level>())
                 .RuleFor(x => x.OverridePoliceStationLevel, f => f.PickRandom<Level>());
 
@@ -37,8 +37,8 @@ namespace GTASaveData.GTA3.Tests
             Assert.Equal(x0.NumberOfBustedRestartPoints, x1.NumberOfBustedRestartPoints);
             Assert.Equal(x0.OverrideNextRestart, x1.OverrideNextRestart);
             Assert.Equal(x0.OverrideRestartPoint, x1.OverrideRestartPoint);
-            Assert.Equal(x0.FadeInAfteNextDeath, x1.FadeInAfteNextDeath);
-            Assert.Equal(x0.FadeInAfteNextArrest, x1.FadeInAfteNextArrest);
+            Assert.Equal(x0.FadeInAfterNextDeath, x1.FadeInAfterNextDeath);
+            Assert.Equal(x0.FadeInAfterNextArrest, x1.FadeInAfterNextArrest);
             Assert.Equal(x0.OverrideHospitalLevel, x1.OverrideHospitalLevel);
             Assert.Equal(x0.OverridePoliceStationLevel, x1.OverridePoliceStationLevel);
 

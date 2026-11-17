@@ -2,13 +2,11 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.GTA3
 {
-    public class PathData : BufferedObject,
-        IEquatable<PathData>, IDeepClonable<PathData>,
+    [SaveData]
+    public partial class PathData : BufferedObject,
         IEnumerable<PathNode>
     {
         private ObservableArray<PathNode> m_pathNodes;
@@ -28,11 +26,6 @@ namespace GTASaveData.GTA3
             PathNodes = ArrayHelper.CreateArray<PathNode>((size / 2) * 8);
         }
 
-        public PathData(PathData other)
-        {
-            PathNodes = ArrayHelper.DeepClone(other.PathNodes);
-        }
-
         public static PathData Load(byte[] data)
         {
             PathData p = new PathData(data.Length);
@@ -43,22 +36,22 @@ namespace GTASaveData.GTA3
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            WorkBuffer = buf.ReadBytes(GetSize(prm));
-            int n = WorkBuffer.Count / 2;
+            byte[] data = buf.ReadBytes(GetSize(prm));
+            int n = data.Length / 2;
 
             Debug.Assert(n != 0);
 
             for (int i = 0; i < PathNodes.Count; i++)
             {
-                PathNodes[i].Disabled = ((WorkBuffer[i / 8] & (1 << i % 8)) != 0);
+                PathNodes[i].Disabled = ((data[i / 8] & (1 << i % 8)) != 0);
             }
 
             for (int i = 0; i < PathNodes.Count; i++)
             {
-                PathNodes[i].BetweenLevels = ((WorkBuffer[i / 8 + n] & (1 << i % 8)) != 0);
+                PathNodes[i].BetweenLevels = ((data[i / 8 + n] & (1 << i % 8)) != 0);
             }
 
-            Debug.Assert(buf.Offset == WorkBuffer.Count);
+            Debug.Assert(buf.Offset == data.Length);
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -90,26 +83,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return ((PathNodes.Count + 7) / 8) * 2;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as PathData);
-        }
-
-        public bool Equals(PathData other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return PathNodes.SequenceEqual(other.PathNodes);
-        }
-
-        public PathData DeepClone()
-        {
-            return new PathData(this);
         }
 
         public IEnumerator<PathNode> GetEnumerator()

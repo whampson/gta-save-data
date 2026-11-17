@@ -7,8 +7,8 @@ using System.Linq;
 
 namespace GTASaveData.LCS
 {
-    public class RunningScript : SaveDataObject,
-        IEquatable<RunningScript>, IDeepClonable<RunningScript>
+    [SaveData]
+    public partial class RunningScript : SaveDataObject
     {
         public const int MaxNameLength = 8;
         public const int MaxStackDepth = 16;
@@ -172,31 +172,6 @@ namespace GTASaveData.LCS
             m_localVariables = ArrayHelper.CreateArray<int>(NumLocalVariables);
         }
 
-        public RunningScript(RunningScript other)
-        {
-            NextScriptPointer = other.NextScriptPointer;
-            PrevScriptPointer = other.PrevScriptPointer;
-            Id = other.Id;
-            Name = other.Name;
-            InstructionPointer = other.InstructionPointer;
-            Stack = ArrayHelper.DeepClone(other.Stack);
-            StackPointer = other.StackPointer;
-            Locals = ArrayHelper.DeepClone(other.Locals);
-            TimerA = other.TimerA;
-            TimerB = other.TimerB;
-            Field210h = other.Field210h;
-            Field214h = other.Field214h;
-            ConditionResult = other.ConditionResult;
-            IsMissionScript = other.IsMissionScript;
-            ClearMessages = other.ClearMessages;
-            WakeTime = other.WakeTime;
-            AndOrState = other.AndOrState;
-            NotFlag = other.NotFlag;
-            WastedBustedCheckEnabled = other.WastedBustedCheckEnabled;
-            WastedBustedCheckResult = other.WastedBustedCheckResult;
-            MissionFlag = other.MissionFlag;
-        }
-
         public void PushStack(int value)
         {
             if (StackPointer + 1 >= Stack.Count)
@@ -315,44 +290,6 @@ namespace GTASaveData.LCS
 
             return (p as LCSSaveParams).IsMobile64
                 ? Size64 : Size32;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as RunningScript);
-        }
-
-        public bool Equals(RunningScript other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return NextScriptPointer.Equals(other.NextScriptPointer)
-                && PrevScriptPointer.Equals(other.PrevScriptPointer)
-                && Id.Equals(other.Id)
-                && Name.Equals(other.Name)
-                && InstructionPointer.Equals(other.InstructionPointer)
-                && Stack.SequenceEqual(other.Stack)
-                && StackPointer.Equals(other.StackPointer)
-                && Locals.SequenceEqual(other.Locals)
-                && TimerA.Equals(other.TimerA)
-                && TimerB.Equals(other.TimerB)
-                && ConditionResult.Equals(other.ConditionResult)
-                && IsMissionScript.Equals(other.IsMissionScript)
-                && ClearMessages.Equals(other.ClearMessages)
-                && WakeTime.Equals(other.WakeTime)
-                && AndOrState.Equals(other.AndOrState)
-                && NotFlag.Equals(other.NotFlag)
-                && WastedBustedCheckEnabled.Equals(other.WastedBustedCheckEnabled)
-                && WastedBustedCheckResult.Equals(other.WastedBustedCheckResult)
-                && MissionFlag.Equals(other.MissionFlag);
-        }
-
-        public RunningScript DeepClone()
-        {
-            return new RunningScript(this);
         }
     }
 }

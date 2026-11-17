@@ -2,13 +2,11 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.GTA3
 {
-    public class ObjectPool : SaveDataObject,
-        IEquatable<ObjectPool>, IDeepClonable<ObjectPool>,
+    [SaveData]
+    public partial class ObjectPool : SaveDataObject,
         IEnumerable<PhysicalObject>
     {
         private ObservableArray<PhysicalObject> m_objects;
@@ -22,11 +20,6 @@ namespace GTASaveData.GTA3
         public ObjectPool()
         {
             Objects = new ObservableArray<PhysicalObject>();
-        }
-
-        public ObjectPool(ObjectPool other)
-        {
-            Objects = ArrayHelper.DeepClone(other.Objects);
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
@@ -48,26 +41,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return (SizeOf<PhysicalObject>(prm) * Objects.Count) + sizeof(int);
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as ObjectPool);
-        }
-
-        public bool Equals(ObjectPool other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return Objects.SequenceEqual(other.Objects);
-        }
-
-        public ObjectPool DeepClone()
-        {
-            return new ObjectPool(this);
         }
 
         public IEnumerator<PhysicalObject> GetEnumerator()

@@ -1,12 +1,11 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Numerics;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.GTA3
 {
-    public class AudioScriptObject : SaveDataObject,
-        IEquatable<AudioScriptObject>, IDeepClonable<AudioScriptObject>
+    [SaveData]
+    public partial class AudioScriptObject : SaveDataObject
     {
         private int m_index;
         private short m_audioId;
@@ -42,14 +41,6 @@ namespace GTASaveData.GTA3
             Position = new Vector3();
         }
 
-        public AudioScriptObject(AudioScriptObject other)
-        {
-            Index = other.Index;
-            AudioId = other.AudioId;
-            Position = other.Position;
-            AudioEntity = other.AudioEntity;
-        }
-
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             Index = buf.ReadInt32();
@@ -75,29 +66,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 24;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as AudioScriptObject);
-        }
-
-        public bool Equals(AudioScriptObject other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return Index.Equals(other.Index)
-                && AudioId.Equals(other.AudioId)
-                && Position.Equals(other.Position)
-                && AudioEntity.Equals(other.AudioEntity);
-        }
-
-        public AudioScriptObject DeepClone()
-        {
-            return new AudioScriptObject(this);
         }
     }
 }

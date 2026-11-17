@@ -10,8 +10,8 @@ using System.Linq;
 
 namespace GTASaveData.LCS
 {
-    public class ScriptData : SaveDataObject,
-        IEquatable<ScriptData>, IDeepClonable<ScriptData>
+    [SaveData]
+    public partial class ScriptData : SaveDataObject
     {
         public const int NumCollectives = 32;
         public const int NumBuildingSwaps = 80;
@@ -123,23 +123,6 @@ namespace GTASaveData.LCS
             Threads = new ObservableArray<RunningScript>();
         }
 
-        public ScriptData(ScriptData other)
-        {
-            Globals = ArrayHelper.DeepClone(other.Globals);
-            OnAMissionFlag = other.OnAMissionFlag;
-            LastMissionPassedTime = other.LastMissionPassedTime;
-            Collectives = ArrayHelper.DeepClone(other.Collectives);
-            NextFreeCollectiveIndex = other.NextFreeCollectiveIndex;
-            BuildingSwaps = ArrayHelper.DeepClone(other.BuildingSwaps);
-            InvisibilitySettings = ArrayHelper.DeepClone(other.InvisibilitySettings);
-            UsingAMultiScriptFile = other.UsingAMultiScriptFile;
-            PlayerHasMetDebbieHarry = other.PlayerHasMetDebbieHarry;
-            MainScriptSize = other.MainScriptSize;
-            LargestMissionScriptSize = other.LargestMissionScriptSize;
-            NumberOfMissionScripts = other.NumberOfMissionScripts;
-            Threads = ArrayHelper.DeepClone(other.Threads);
-        }
-
         public RunningScript GetThread(string name)
         {
             return Threads.Where(x => x.Name == name).FirstOrDefault();
@@ -236,38 +219,6 @@ namespace GTASaveData.LCS
                 + ScriptDataSize + 0x104
                 + SaveHelper.BlockHeaderSize
                 + 3 * sizeof(int);
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as ScriptData);
-        }
-
-        public bool Equals(ScriptData other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return Globals.SequenceEqual(other.Globals)
-                && OnAMissionFlag.Equals(other.OnAMissionFlag)
-                && LastMissionPassedTime.Equals(other.LastMissionPassedTime)
-                && Collectives.SequenceEqual(other.Collectives)
-                && NextFreeCollectiveIndex.Equals(other.NextFreeCollectiveIndex)
-                && BuildingSwaps.SequenceEqual(other.BuildingSwaps)
-                && InvisibilitySettings.SequenceEqual(other.InvisibilitySettings)
-                && UsingAMultiScriptFile.Equals(other.UsingAMultiScriptFile)
-                && PlayerHasMetDebbieHarry.Equals(other.PlayerHasMetDebbieHarry)
-                && MainScriptSize.Equals(other.MainScriptSize)
-                && LargestMissionScriptSize.Equals(other.LargestMissionScriptSize)
-                && NumberOfMissionScripts.Equals(other.NumberOfMissionScripts)
-                && Threads.SequenceEqual(other.Threads);
-        }
-
-        public ScriptData DeepClone()
-        {
-            return new ScriptData(this);
         }
     }
 }

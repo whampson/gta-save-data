@@ -1,11 +1,10 @@
 ﻿using System;
 using System.Diagnostics;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.GTA3
 {
-    public class Boat : Vehicle,
-        IEquatable<Boat>, IDeepClonable<Boat>
+    [SaveData]
+    public partial class Boat : Vehicle
     {
         // This class sucks, nothing is editable :-(
         // But I will keep it for completeness.
@@ -20,10 +19,6 @@ namespace GTASaveData.GTA3
 
         public Boat(short model, int handle)
             : base(VehicleType.Boat, model, handle)
-        { }
-
-        public Boat(Boat other)
-            : base(other)
         { }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
@@ -51,26 +46,6 @@ namespace GTASaveData.GTA3
             if (p.IsPS2JP) return 0x50C;
             if (p.IsPS2) return 0x52C;
             throw SizeNotDefined(p);
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as Boat);
-        }
-
-        public bool Equals(Boat other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return base.Equals(other);
-        }
-
-        public Boat DeepClone()
-        {
-            return new Boat(this);
         }
     }
 }

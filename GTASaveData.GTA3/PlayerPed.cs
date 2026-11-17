@@ -2,7 +2,6 @@
 using System.Diagnostics;
 using System.Linq;
 using System.Numerics;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.GTA3
 {
@@ -15,8 +14,8 @@ namespace GTASaveData.GTA3
     /// but only a handful of fields are restored upon load. This class contains
     /// only those fields.
     /// </remarks>
-    public class PlayerPed : SaveDataObject,
-        IEquatable<PlayerPed>, IDeepClonable<PlayerPed>
+    [SaveData]
+    public partial class PlayerPed : SaveDataObject
     {
         /// <summary>
         /// The number of elements in the weapon array.
@@ -79,7 +78,7 @@ namespace GTASaveData.GTA3
         /// <remarks>
         /// This is effectively the index in the pool of this player ped
         /// plus some flags. This value is largely irrelevent, but it should
-        /// be unique and not too large. It's computed as follows: 
+        /// be unique and not too large. It's computed as follows:
         /// <code>handle = (index &lt;&lt; 8) | flags</code>
         /// </remarks>
         public int Handle
@@ -227,24 +226,6 @@ namespace GTASaveData.GTA3
             ModelName = "player";
             Weapons = ArrayHelper.CreateArray<Weapon>(NumWeapons);
             TargetableObjects = ArrayHelper.CreateArray<int>(NumTargetableObjects);
-        }
-
-        public PlayerPed(PlayerPed other)
-        {
-            Type = other.Type;
-            ModelIndex = other.ModelIndex;
-            Handle = other.Handle;
-            Position = other.Position;
-            CharCreatedBy = other.CharCreatedBy;
-            Health = other.Health;
-            Armor = other.Armor;
-            Weapons = ArrayHelper.DeepClone(other.Weapons);
-            MaxWeaponTypeAllowed = other.MaxWeaponTypeAllowed;
-            MaxStamina = other.MaxStamina;
-            TargetableObjects = ArrayHelper.DeepClone(other.TargetableObjects);
-            MaxWantedLevel = other.MaxWantedLevel;
-            MaxChaos = other.MaxChaos;
-            ModelName = other.ModelName;
         }
 
         /// <summary>
@@ -432,39 +413,6 @@ namespace GTASaveData.GTA3
             if (p.IsiOS) return 0x614;
             if (p.IsAndroid || p.IsDE) return 0x618;
             throw SizeNotDefined(p);
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as PlayerPed);
-        }
-
-        public bool Equals(PlayerPed other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return Type.Equals(other.Type)
-                && ModelIndex.Equals(other.ModelIndex)
-                && Handle.Equals(other.Handle)
-                && Position.Equals(other.Position)
-                && CharCreatedBy.Equals(other.CharCreatedBy)
-                && Health.Equals(other.Health)
-                && Armor.Equals(other.Armor)
-                && Weapons.SequenceEqual(other.Weapons)
-                && MaxWeaponTypeAllowed.Equals(other.MaxWeaponTypeAllowed)
-                && MaxStamina.Equals(other.MaxStamina)
-                && TargetableObjects.SequenceEqual(other.TargetableObjects)
-                && MaxWantedLevel.Equals(other.MaxWantedLevel)
-                && MaxChaos.Equals(other.MaxChaos)
-                && ModelName.Equals(other.ModelName);
-        }
-
-        public PlayerPed DeepClone()
-        {
-            return new PlayerPed(this);
         }
     }
 }

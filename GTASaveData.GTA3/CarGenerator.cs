@@ -1,12 +1,11 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Numerics;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.GTA3
 {
-    public class CarGenerator : SaveDataObject,
-        IEquatable<CarGenerator>, IDeepClonable<CarGenerator>
+    [SaveData]
+    public partial class CarGenerator : SaveDataObject
     {
         private int m_modelIndex;
         private Vector3 m_position;
@@ -135,27 +134,6 @@ namespace GTASaveData.GTA3
             CollisionBoundingMax = new Vector3();
         }
 
-        public CarGenerator(CarGenerator other)
-        {
-            Model = other.Model;
-            Position = other.Position;
-            Heading = other.Heading;
-            Color1 = other.Color1;
-            Color2 = other.Color2;
-            ForceSpawn = other.ForceSpawn;
-            AlarmChance = other.AlarmChance;
-            LockedChance = other.LockedChance;
-            MinDelay = other.MinDelay;
-            MaxDelay = other.MaxDelay;
-            Timer = other.Timer;
-            Handle = other.Handle;
-            Enabled = other.Enabled;
-            IsBlocking = other.IsBlocking;
-            CollisionBoundingMin = other.CollisionBoundingMin;
-            CollisionBoundingMax = other.CollisionBoundingMax;
-            CollisionSize = other.CollisionSize;
-        }
-
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             Model = buf.ReadInt32();
@@ -209,42 +187,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 0x48;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as CarGenerator);
-        }
-
-        public bool Equals(CarGenerator other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return Model.Equals(other.Model)
-                && Position.Equals(other.Position)
-                && Heading.Equals(other.Heading)
-                && Color1.Equals(other.Color1)
-                && Color2.Equals(other.Color2)
-                && ForceSpawn.Equals(other.ForceSpawn)
-                && AlarmChance.Equals(other.AlarmChance)
-                && LockedChance.Equals(other.LockedChance)
-                && MinDelay.Equals(other.MinDelay)
-                && MaxDelay.Equals(other.MaxDelay)
-                && Timer.Equals(other.Timer)
-                && Handle.Equals(other.Handle)
-                && Enabled.Equals(other.Enabled)
-                && IsBlocking.Equals(other.IsBlocking)
-                && CollisionBoundingMin.Equals(other.CollisionBoundingMin)
-                && CollisionBoundingMax.Equals(other.CollisionBoundingMax)
-                && CollisionSize.Equals(other.CollisionSize);
-        }
-
-        public CarGenerator DeepClone()
-        {
-            return new CarGenerator(this);
         }
     }
 }

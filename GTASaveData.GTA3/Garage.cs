@@ -1,5 +1,4 @@
-﻿using GTASaveData.Interfaces;
-using System;
+﻿using System;
 using System.Diagnostics;
 using System.Numerics;
 
@@ -12,8 +11,8 @@ namespace GTASaveData.GTA3
     /// There are a lot of useless fields in this class. Be sure to read the
     /// documentation.
     /// </remarks>
-    public class Garage : SaveDataObject,
-        IEquatable<Garage>, IDeepClonable<Garage>
+    [SaveData]
+    public partial class Garage : SaveDataObject
     {
         private GarageType m_type;
         private GarageState m_state;
@@ -92,7 +91,7 @@ namespace GTASaveData.GTA3
         }
 
         /// <summary>
-        /// Gets or sets wheter this garage is deactivated.
+        /// Gets or sets whether this garage is deactivated.
         /// </summary>
         /// <remarks>
         /// Garages must be activated in order to be used.
@@ -402,45 +401,6 @@ namespace GTASaveData.GTA3
             StoredCar = new StoredCar();
         }
 
-        public Garage(Garage other)
-        {
-            Type = other.Type;
-            State = other.State;
-            Field02h = other.Field02h;
-            ClosingWithoutTargetCar = other.ClosingWithoutTargetCar;
-            Deactivated = other.Deactivated;
-            ResprayHappened = other.ResprayHappened;
-            TargetModelIndex = other.TargetModelIndex;
-            Door1Pointer = other.Door1Pointer;
-            Door2Pointer = other.Door2Pointer;
-            Door1Handle = other.Door1Handle;
-            Door2Handle = other.Door2Handle;
-            Door1IsDummy = other.Door1IsDummy;
-            Door2IsDummy = other.Door2IsDummy;
-            RecreateDoorOnNextRefresh = other.RecreateDoorOnNextRefresh;
-            RotatingDoor = other.RotatingDoor;
-            CameraFollowsPlayer = other.CameraFollowsPlayer;
-            X1 = other.X1;
-            X2 = other.X2;
-            Y1 = other.Y1;
-            Y2 = other.Y2;
-            Z1 = other.Z1;
-            Z2 = other.Z2;
-            DoorPosition = other.DoorPosition;
-            DoorHeight = other.DoorHeight;
-            Door1X = other.Door1X;
-            Door1Y = other.Door1Y;
-            Door2X = other.Door2X;
-            Door2Y = other.Door2Y;
-            Door1Z = other.Door1Z;
-            Door2Z = other.Door2Z;
-            Timer = other.Timer;
-            CollectedCarsState = other.CollectedCarsState;
-            TargetCarPointer = other.TargetCarPointer;
-            Field96h = other.Field96h;
-            StoredCar = new StoredCar(other.StoredCar);
-        }
-
         /// <summary>
         /// Gets a value indicating whether this garage is valid.
         /// </summary>
@@ -694,60 +654,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 0x8C;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as Garage);
-        }
-
-        public bool Equals(Garage other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return Type.Equals(other.Type)
-                && State.Equals(other.State)
-                && Field02h.Equals(other.Field02h)
-                && ClosingWithoutTargetCar.Equals(other.ClosingWithoutTargetCar)
-                && Deactivated.Equals(other.Deactivated)
-                && ResprayHappened.Equals(other.ResprayHappened)
-                && TargetModelIndex.Equals(other.TargetModelIndex)
-                && Door1Pointer.Equals(other.Door1Pointer)
-                && Door2Pointer.Equals(other.Door2Pointer)
-                && Door1Handle.Equals(other.Door1Handle)
-                && Door2Handle.Equals(other.Door2Handle)
-                && Door1IsDummy.Equals(other.Door1IsDummy)
-                && Door2IsDummy.Equals(other.Door2IsDummy)
-                && RecreateDoorOnNextRefresh.Equals(other.RecreateDoorOnNextRefresh)
-                && RotatingDoor.Equals(other.RotatingDoor)
-                && CameraFollowsPlayer.Equals(other.CameraFollowsPlayer)
-                && X1.Equals(other.X1)
-                && X2.Equals(other.X2)
-                && Y1.Equals(other.Y1)
-                && Y2.Equals(other.Y2)
-                && Z1.Equals(other.Z1)
-                && Z2.Equals(other.Z2)
-                && DoorPosition.Equals(other.DoorPosition)
-                && DoorHeight.Equals(other.DoorHeight)
-                && Door1X.Equals(other.Door1X)
-                && Door1Y.Equals(other.Door1Y)
-                && Door2X.Equals(other.Door2X)
-                && Door2Y.Equals(other.Door2Y)
-                && Door1Z.Equals(other.Door1Z)
-                && Door2Z.Equals(other.Door2Z)
-                && Timer.Equals(other.Timer)
-                && CollectedCarsState.Equals(other.CollectedCarsState)
-                && TargetCarPointer.Equals(other.TargetCarPointer)
-                && Field96h.Equals(other.Field96h)
-                && StoredCar.Equals(other.StoredCar);
-        }
-
-        public Garage DeepClone()
-        {
-            return new Garage(this);
         }
     }
 }

@@ -1,14 +1,12 @@
 ﻿using System;
 using System.Diagnostics;
-using System.Linq;
-using GTASaveData.Interfaces;
 using GTASaveData.Helpers;
 
 #pragma warning disable CS0618 // Type or member is obsolete
 namespace GTASaveData.GTA3
 {
-    public class ZoneData : SaveDataObject,
-        IEquatable<ZoneData>, IDeepClonable<ZoneData>
+    [SaveData]
+    public partial class ZoneData : SaveDataObject
     {
         public const int MaxNumZones = 50;
         public const int MaxNumZoneInfos = 100;
@@ -102,21 +100,6 @@ namespace GTASaveData.GTA3
             AudioZones = ArrayHelper.CreateArray<short>(MaxNumAudioZones);
         }
 
-        public ZoneData(ZoneData other)
-        {
-            CurrentZoneIndex = other.CurrentZoneIndex;
-            CurrentLevel = other.CurrentLevel;
-            FindIndex = other.FindIndex;
-            Zones = ArrayHelper.DeepClone(other.Zones);
-            ZoneInfo = ArrayHelper.DeepClone(other.ZoneInfo);
-            NumberOfZones = other.NumberOfZones;
-            NumberOfZoneInfos = other.NumberOfZoneInfos;
-            MapZones = ArrayHelper.DeepClone(other.MapZones);
-            AudioZones = ArrayHelper.DeepClone(other.AudioZones);
-            NumberOfMapZones = other.NumberOfMapZones;
-            NumberOfAudioZones = other.NumberOfAudioZones;
-        }
-
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             int size = SaveHelper.ReadBlockHeader(buf, out string tag);
@@ -162,36 +145,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 0x2774;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as ZoneData);
-        }
-
-        public bool Equals(ZoneData other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return CurrentZoneIndex.Equals(other.CurrentZoneIndex)
-                && CurrentLevel.Equals(other.CurrentLevel)
-                && FindIndex.Equals(other.FindIndex)
-                && Zones.SequenceEqual(other.Zones)
-                && ZoneInfo.SequenceEqual(other.ZoneInfo)
-                && NumberOfZones.Equals(other.NumberOfZones)
-                && NumberOfZoneInfos.Equals(other.NumberOfZoneInfos)
-                && MapZones.SequenceEqual(other.MapZones)
-                && AudioZones.SequenceEqual(other.AudioZones)
-                && NumberOfMapZones.Equals(other.NumberOfMapZones)
-                && NumberOfAudioZones.Equals(other.NumberOfAudioZones);
-        }
-
-        public ZoneData DeepClone()
-        {
-            return new ZoneData(this);
         }
     }
 }

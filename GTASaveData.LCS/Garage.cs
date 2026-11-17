@@ -6,8 +6,8 @@ using System.Numerics;
 
 namespace GTASaveData.LCS
 {
-    public class Garage : SaveDataObject,
-        IEquatable<Garage>, IDeepClonable<Garage>
+    [SaveData]
+    public partial class Garage : SaveDataObject
     {
         private GarageType m_type;
         private GarageState m_state;
@@ -391,64 +391,6 @@ namespace GTASaveData.LCS
         public Garage()
         {
             m_storedCar = new StoredCar();
-        }
-
-        public Garage(Garage other)
-        {
-            m_type = other.m_type;
-            m_state = other.m_state;
-            m_maxStoredCars = other.m_maxStoredCars;
-            m_unusedField = other.m_unusedField;
-            m_closingWithoutTargetCar = other.m_closingWithoutTargetCar;
-            m_deactivated = other.m_deactivated;
-            m_resprayHappened = other.m_resprayHappened;
-            m_targetModelIndex = other.m_targetModelIndex;
-            m_door1Pointer = other.m_door1Pointer;
-            m_door2Pointer = other.m_door2Pointer;
-            m_door1PoolIndex = other.m_door1PoolIndex;
-            m_door2PoolIndex = other.m_door2PoolIndex;
-            m_door1IsDummy = other.m_door1IsDummy;
-            m_door2IsDummy = other.m_door2IsDummy;
-            m_recreateDoorsOnNextRefresh = other.m_recreateDoorsOnNextRefresh;
-            m_rotatingDoor = other.m_rotatingDoor;
-            m_cameraFollowsPlayer = other.m_cameraFollowsPlayer;
-            m_corner1 = other.m_corner1;
-            m_infZ = other.m_infZ;
-            m_dir1 = other.m_dir1;
-            m_dir2 = other.m_dir2;
-            m_supZ = other.m_supZ;
-            m_scriptGaragePos = other.m_scriptGaragePos;
-            m_scriptGarageAngle = other.m_scriptGarageAngle;
-            m_unknown1 = other.m_unknown1;
-            m_unknown2 = other.m_unknown2;
-            m_unknown3 = other.m_unknown3;
-            m_unknown4 = other.m_unknown4;
-            m_dir1Len = other.m_dir1Len;
-            m_dir2Len = other.m_dir2Len;
-            m_infX = other.m_infX;
-            m_supX = other.m_supX;
-            m_infY = other.m_infY;
-            m_supY = other.m_supY;
-            m_timeCrusherCraneActivated = other.m_timeCrusherCraneActivated;
-            m_scriptTargetCar = other.m_scriptTargetCar;
-            m_doorPos = other.m_doorPos;
-            m_doorHeight = other.m_doorHeight;
-            m_door1X = other.m_door1X;
-            m_door1Y = other.m_door1Y;
-            m_door2X = other.m_door2X;
-            m_door2Y = other.m_door2Y;
-            m_door1Z = other.m_door1Z;
-            m_door2Z = other.m_door2Z;
-            m_timeToStartAction = other.m_timeToStartAction;
-            m_collectedCarState = other.m_collectedCarState;
-            m_targetCarPointer = other.m_targetCarPointer;
-            m_storedCar = new StoredCar(other.m_storedCar);
-            m_initialized = other.m_initialized;
-            m_multiplayerCar = other.m_multiplayerCar;
-            m_scriptGarageAcceptedCar = other.m_scriptGarageAcceptedCar;
-            m_locked = other.m_locked;
-            m_scriptGarageState = other.m_scriptGarageState;
-            m_scriptGarageStateChanging = other.m_scriptGarageStateChanging;
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams p)
@@ -839,79 +781,6 @@ namespace GTASaveData.LCS
             if (param.IsPS2) return 0x100;
             if (param.IsPSP || param.IsMobile) return 0xE0;
             throw SizeNotDefined(param);
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as Garage);
-        }
-
-        public bool Equals(Garage other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return m_type.Equals(other.m_type)
-                && m_state.Equals(other.m_state)
-                && m_maxStoredCars.Equals(other.m_maxStoredCars)
-                && m_unusedField.Equals(other.m_unusedField)
-                && m_closingWithoutTargetCar.Equals(other.m_closingWithoutTargetCar)
-                && m_deactivated.Equals(other.m_deactivated)
-                && m_resprayHappened.Equals(other.m_resprayHappened)
-                && m_targetModelIndex.Equals(other.m_targetModelIndex)
-                && m_door1Pointer.Equals(other.m_door1Pointer)
-                && m_door2Pointer.Equals(other.m_door2Pointer)
-                && m_door1PoolIndex.Equals(other.m_door1PoolIndex)
-                && m_door2PoolIndex.Equals(other.m_door2PoolIndex)
-                && m_door1IsDummy.Equals(other.m_door1IsDummy)
-                && m_door2IsDummy.Equals(other.m_door2IsDummy)
-                && m_recreateDoorsOnNextRefresh.Equals(other.m_recreateDoorsOnNextRefresh)
-                && m_rotatingDoor.Equals(other.m_rotatingDoor)
-                && m_cameraFollowsPlayer.Equals(other.m_cameraFollowsPlayer)
-                && m_corner1.Equals(other.m_corner1)
-                && m_infZ.Equals(other.m_infZ)
-                && m_dir1.Equals(other.m_dir1)
-                && m_dir2.Equals(other.m_dir2)
-                && m_supZ.Equals(other.m_supZ)
-                && m_scriptGaragePos.Equals(other.m_scriptGaragePos)
-                && m_scriptGarageAngle.Equals(other.m_scriptGarageAngle)
-                && m_unknown1.Equals(other.m_unknown1)
-                && m_unknown2.Equals(other.m_unknown2)
-                && m_unknown3.Equals(other.m_unknown3)
-                && m_unknown4.Equals(other.m_unknown4)
-                && m_dir1Len.Equals(other.m_dir1Len)
-                && m_dir2Len.Equals(other.m_dir2Len)
-                && m_infX.Equals(other.m_infX)
-                && m_supX.Equals(other.m_supX)
-                && m_infY.Equals(other.m_infY)
-                && m_supY.Equals(other.m_supY)
-                && m_timeCrusherCraneActivated.Equals(other.m_timeCrusherCraneActivated)
-                && m_scriptTargetCar.Equals(other.m_scriptTargetCar)
-                && m_doorPos.Equals(other.m_doorPos)
-                && m_doorHeight.Equals(other.m_doorHeight)
-                && m_door1X.Equals(other.m_door1X)
-                && m_door1Y.Equals(other.m_door1Y)
-                && m_door2X.Equals(other.m_door2X)
-                && m_door2Y.Equals(other.m_door2Y)
-                && m_door1Z.Equals(other.m_door1Z)
-                && m_door2Z.Equals(other.m_door2Z)
-                && m_timeToStartAction.Equals(other.m_timeToStartAction)
-                && m_collectedCarState.Equals(other.m_collectedCarState)
-                && m_targetCarPointer.Equals(other.m_targetCarPointer)
-                && m_storedCar.Equals(other.m_storedCar)
-                && m_initialized.Equals(other.m_initialized)
-                && m_multiplayerCar.Equals(other.m_multiplayerCar)
-                && m_scriptGarageAcceptedCar.Equals(other.m_scriptGarageAcceptedCar)
-                && m_locked.Equals(other.m_locked)
-                && m_scriptGarageState.Equals(other.m_scriptGarageState)
-                && m_scriptGarageStateChanging.Equals(other.m_scriptGarageStateChanging);
-        }
-
-        public Garage DeepClone()
-        {
-            return new Garage(this);
         }
     }
 

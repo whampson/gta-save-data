@@ -1,11 +1,10 @@
 ﻿using System;
 using System.Diagnostics;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.GTA3
 {
-    public class PedType : SaveDataObject,
-        IEquatable<PedType>, IDeepClonable<PedType>
+    [SaveData]
+    public partial class PedType : SaveDataObject
     {
         private PedTypeFlags m_flag;
         private float m_unknown0;
@@ -72,18 +71,6 @@ namespace GTASaveData.GTA3
         public PedType()
         { }
 
-        public PedType(PedType other)
-        {
-            Flag = other.Flag;
-            Unknown0 = other.Unknown0;
-            Unknown1 = other.Unknown1;
-            Unknown2 = other.Unknown2;
-            Unknown3 = other.Unknown3;
-            Unknown4 = other.Unknown4;
-            Threats = other.Threats;
-            Avoids = other.Avoids;
-        }
-
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             Flag = (PedTypeFlags) buf.ReadInt32();
@@ -115,33 +102,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 32;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as PedType);
-        }
-
-        public bool Equals(PedType other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return Flag.Equals(other.Flag)
-                && Unknown0.Equals(other.Unknown0)
-                && Unknown1.Equals(other.Unknown1)
-                && Unknown2.Equals(other.Unknown2)
-                && Unknown3.Equals(other.Unknown3)
-                && Unknown4.Equals(other.Unknown4)
-                && Threats.Equals(other.Threats)
-                && Avoids.Equals(other.Avoids);
-        }
-
-        public PedType DeepClone()
-        {
-            return new PedType(this);
         }
 
         public static PedTypeFlags GetFlag(PedTypeId pedType)

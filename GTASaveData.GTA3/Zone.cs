@@ -1,12 +1,11 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Numerics;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.GTA3
 {
-    public class Zone : SaveDataObject,
-        IEquatable<Zone>, IDeepClonable<Zone>
+    [SaveData]
+    public partial class Zone : SaveDataObject
     {
         public const int MaxNameLength = 8;
 
@@ -88,20 +87,6 @@ namespace GTASaveData.GTA3
             Max = new Vector3();
         }
 
-        public Zone(Zone other)
-        {
-            Name = other.Name;
-            Min = other.Min;
-            Max = other.Max;
-            Type = other.Type;
-            Level = other.Level;
-            ZoneInfoDay = other.ZoneInfoDay;
-            ZoneInfoNight = other.ZoneInfoNight;
-            ChildZoneIndex = other.ChildZoneIndex;
-            ParentZoneIndex = other.ParentZoneIndex;
-            NextZoneIndex = other.NextZoneIndex;
-        }
-
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             Name = buf.ReadChars(MaxNameLength);
@@ -137,35 +122,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 56;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as Zone);
-        }
-
-        public bool Equals(Zone other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return Name.Equals(other.Name)
-                && Min.Equals(other.Min)
-                && Max.Equals(other.Max)
-                && Type.Equals(other.Type)
-                && Level.Equals(other.Level)
-                && ZoneInfoDay.Equals(other.ZoneInfoDay)
-                && ZoneInfoNight.Equals(other.ZoneInfoNight)
-                && ChildZoneIndex.Equals(other.ChildZoneIndex)
-                && ParentZoneIndex.Equals(other.ParentZoneIndex)
-                && NextZoneIndex.Equals(other.NextZoneIndex);
-        }
-
-        public Zone DeepClone()
-        {
-            return new Zone(this);
         }
     }
 

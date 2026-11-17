@@ -1,12 +1,11 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Linq;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.GTA3
 {
-    public class DamageManager : SaveDataObject,
-        IEquatable<DamageManager>, IDeepClonable<DamageManager>
+    [SaveData]
+    public partial class DamageManager : SaveDataObject
     {
         public const int NumWheels = 4;
         public const int NumDoors = 6;
@@ -71,17 +70,6 @@ namespace GTASaveData.GTA3
             Lights = ArrayHelper.CreateArray<LightStatus>(NumLights);
             Panels = ArrayHelper.CreateArray<PanelStatus>(NumPanels);
             Field24h = 1;
-        }
-
-        public DamageManager(DamageManager other)
-        {
-            WheelDamageEffect = other.WheelDamageEffect;
-            Engine = other.Engine;
-            Wheels = ArrayHelper.DeepClone(other.Wheels);
-            Doors = ArrayHelper.DeepClone(other.Doors);
-            Lights = ArrayHelper.DeepClone(other.Lights);
-            Panels = ArrayHelper.DeepClone(other.Panels);
-            Field24h = other.Field24h;
         }
 
         public WheelStatus GetWheelStatus(Wheel wheel)
@@ -182,32 +170,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 0x1C;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as DamageManager);
-        }
-
-        public bool Equals(DamageManager other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return WheelDamageEffect.Equals(other.WheelDamageEffect)
-                && Engine.Equals(other.Engine)
-                && Wheels.SequenceEqual(other.Wheels)
-                && Doors.SequenceEqual(other.Doors)
-                && Lights.SequenceEqual(other.Lights)
-                && Panels.SequenceEqual(other.Panels)
-                && Field24h.Equals(other.Field24h);
-        }
-
-        public DamageManager DeepClone()
-        {
-            return new DamageManager(this);
         }
     }
 

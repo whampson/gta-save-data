@@ -1,12 +1,10 @@
 ﻿using System;
 using System.Diagnostics;
-using System.Linq;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.GTA3
 {
-    public class ZoneInfo : SaveDataObject,
-        IEquatable<ZoneInfo>, IDeepClonable<ZoneInfo>
+    [SaveData]
+    public partial class ZoneInfo : SaveDataObject
     {
         public const int CarThresholdCapacity = 6;
         public const int GangDensityCapacity = 9;
@@ -75,18 +73,6 @@ namespace GTASaveData.GTA3
             GangPedDensity = ArrayHelper.CreateArray<short>(GangDensityCapacity);
         }
 
-        public ZoneInfo(ZoneInfo other)
-        {
-            CarDensity = other.CarDensity;
-            CarThreshold = ArrayHelper.DeepClone(other.CarThreshold);
-            CopCarDensity = other.CopCarDensity;
-            GangCarDensity = ArrayHelper.DeepClone(other.GangCarDensity);
-            PedDensity = other.PedDensity;
-            CopPedDensity = other.CopPedDensity;
-            GangPedDensity = ArrayHelper.DeepClone(other.GangPedDensity);
-            PedGroup = other.PedGroup;
-        }
-
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             CarDensity = buf.ReadInt16();
@@ -118,33 +104,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 58;      // not aligned
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as ZoneInfo);
-        }
-
-        public bool Equals(ZoneInfo other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return CarDensity.Equals(other.CarDensity)
-                && CarThreshold.SequenceEqual(other.CarThreshold)
-                && CopCarDensity.Equals(other.CopCarDensity)
-                && GangCarDensity.SequenceEqual(other.GangCarDensity)
-                && PedDensity.Equals(other.PedDensity)
-                && CopPedDensity.Equals(other.CopPedDensity)
-                && GangPedDensity.SequenceEqual(other.GangPedDensity)
-                && PedGroup.Equals(other.PedGroup);
-        }
-
-        public ZoneInfo DeepClone()
-        {
-            return new ZoneInfo(this);
         }
     }
 }

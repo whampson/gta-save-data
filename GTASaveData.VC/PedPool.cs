@@ -1,14 +1,14 @@
-﻿using System;
+﻿using GTASaveData.Interfaces;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.VC
 {
-    public class PedPool : SaveDataObject,
-        IEquatable<PedPool>, IDeepClonable<PedPool>,
+    [SaveData]
+    public partial class PedPool : SaveDataObject,
         IEnumerable<PlayerPed>
     {
         // Yes, you can have multiple player peds
@@ -39,11 +39,6 @@ namespace GTASaveData.VC
             {
                 new PlayerPed()
             };
-        }
-
-        public PedPool(PedPool other)
-        {
-            PlayerPeds = ArrayHelper.DeepClone(other.PlayerPeds);
         }
 
         public PlayerPed GetPlayerPed()
@@ -118,26 +113,6 @@ namespace GTASaveData.VC
             }
 
             return sizeof(int) + size;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as PedPool);
-        }
-
-        public bool Equals(PedPool other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return PlayerPeds.SequenceEqual(other.PlayerPeds);
-        }
-
-        public PedPool DeepClone()
-        {
-            return new PedPool(this);
         }
 
         public IEnumerator<PlayerPed> GetEnumerator()

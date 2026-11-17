@@ -1,7 +1,7 @@
+using GTASaveData.Interfaces;
 using System;
 using System.Diagnostics;
 using System.Numerics;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.GTA4
 {
@@ -47,8 +47,8 @@ namespace GTASaveData.GTA4
         PickupMoneyNoDisappear = 19,
     }
 
-    public class Pickup : SaveDataObject,
-        IEquatable<Pickup>, IDeepClonable<Pickup>
+    [SaveData]
+    public partial class Pickup : SaveDataObject
     {
         public const int SizeOfPickup = 0x54;
 
@@ -203,31 +203,6 @@ namespace GTASaveData.GTA4
         public Pickup()
         { }
 
-        public Pickup(Pickup other)
-        {
-            Index = other.Index;
-            Unknown04h = other.Unknown04h;
-            Unknown08h = other.Unknown08h;
-            Amount = other.Amount;
-            Unknown10h = other.Unknown10h;
-            Unknown14h = other.Unknown14h;
-            Blip = other.Blip;
-            Timer = other.Timer;
-            Position = other.Position;
-            Unknown2Ch = other.Unknown2Ch;
-            Unknown30h = other.Unknown30h;
-            Unknown34h = other.Unknown34h;
-            Unknown40h = other.Unknown40h;
-            ObjectId = other.ObjectId;
-            RefNum = other.RefNum;
-            PickupType = other.PickupType;
-            Flags = other.Flags;
-            Flags2 = other.Flags2;
-            Unknown4Bh = other.Unknown4Bh;
-            Unknown4Ch = other.Unknown4Ch;
-            Unknown50h = other.Unknown50h;
-        }
-
         protected override void ReadData(DataBuffer buf, SerializationParams p)
         {
             Index = buf.ReadInt32();
@@ -284,46 +259,6 @@ namespace GTASaveData.GTA4
         protected override int GetSize(SerializationParams p)
         {
             return SizeOfPickup;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as Pickup);
-        }
-
-        public bool Equals(Pickup other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return Index.Equals(other.Index)
-                && Unknown04h.Equals(other.Unknown04h)
-                && Unknown08h.Equals(other.Unknown08h)
-                && Amount.Equals(other.Amount)
-                && Unknown10h.Equals(other.Unknown10h)
-                && Unknown14h.Equals(other.Unknown14h)
-                && Blip.Equals(other.Blip)
-                && Timer.Equals(other.Timer)
-                && Position.Equals(other.Position)
-                && Unknown2Ch.Equals(other.Unknown2Ch)
-                && Unknown30h.Equals(other.Unknown30h)
-                && Unknown34h.Equals(other.Unknown34h)
-                && Unknown40h.Equals(other.Unknown40h)
-                && ObjectId.Equals(other.ObjectId)
-                && RefNum.Equals(other.RefNum)
-                && PickupType.Equals(other.PickupType)
-                && Flags.Equals(other.Flags)
-                && Flags2.Equals(other.Flags2)
-                && Unknown4Bh.Equals(other.Unknown4Bh)
-                && Unknown4Ch.Equals(other.Unknown4Ch)
-                && Unknown50h.Equals(other.Unknown50h);
-        }
-
-        public Pickup DeepClone()
-        {
-            return new Pickup(this);
         }
 
 #if DEBUG

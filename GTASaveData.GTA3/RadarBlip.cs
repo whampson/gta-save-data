@@ -2,12 +2,11 @@
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Numerics;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.GTA3
 {
-    public class RadarBlip : SaveDataObject,
-        IEquatable<RadarBlip>, IDeepClonable<RadarBlip>
+    [SaveData]
+    public partial class RadarBlip : SaveDataObject
     {
         private int m_colorId;
         private RadarBlipType m_type;
@@ -123,9 +122,9 @@ namespace GTASaveData.GTA3
 
         public bool IsValid => Type != RadarBlipType.None;
 
-        public bool IsVisible => 
-            IsValid && 
-            IsInUse && 
+        public bool IsVisible =>
+            IsValid &&
+            IsInUse &&
             Display != RadarBlipDisplay.None &&
             ((!HasSprite && Scale > 0) || HasSprite);
 
@@ -136,22 +135,6 @@ namespace GTASaveData.GTA3
             Index = 1;
             RadarPosition = new Vector2();
             MarkerPosition = new Vector3();
-        }
-
-        public RadarBlip(RadarBlip other)
-        {
-            Color = other.Color;
-            Type = other.Type;
-            EntityHandle = other.EntityHandle;
-            RadarPosition = other.RadarPosition;
-            MarkerPosition = other.MarkerPosition;
-            Index = other.Index;
-            IsBright = other.IsBright;
-            IsInUse = other.IsInUse;
-            DebugSphereRadius = other.DebugSphereRadius;
-            Scale = other.Scale;
-            Display = other.Display;
-            Sprite = other.Sprite;
         }
 
         public void Invalidate()
@@ -204,37 +187,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 0x30;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as RadarBlip);
-        }
-
-        public bool Equals(RadarBlip other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return Color.Equals(other.Color)
-                && Type.Equals(other.Type)
-                && EntityHandle.Equals(other.EntityHandle)
-                && RadarPosition.Equals(other.RadarPosition)
-                && MarkerPosition.Equals(other.MarkerPosition)
-                && Index.Equals(other.Index)
-                && IsBright.Equals(other.IsBright)
-                && IsInUse.Equals(other.IsInUse)
-                && DebugSphereRadius.Equals(other.DebugSphereRadius)
-                && Scale.Equals(other.Scale)
-                && Display.Equals(other.Display)
-                && Sprite.Equals(other.Sprite);
-        }
-
-        public RadarBlip DeepClone()
-        {
-            return new RadarBlip(this);
         }
     }
 

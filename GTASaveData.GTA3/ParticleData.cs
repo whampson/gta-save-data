@@ -3,12 +3,11 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.GTA3
 {
-    public class ParticleData : SaveDataObject,
-        IEquatable<ParticleData>, IDeepClonable<ParticleData>,
+    [SaveData]
+    public partial class ParticleData : SaveDataObject,
         IEnumerable<ParticleObject>
     {
         private ObservableArray<ParticleObject> m_objects;
@@ -22,11 +21,6 @@ namespace GTASaveData.GTA3
         public ParticleData()
         {
             Objects = new ObservableArray<ParticleObject>();
-        }
-
-        public ParticleData(ParticleData other)
-        {
-            Objects = ArrayHelper.DeepClone(other.Objects);
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
@@ -51,26 +45,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return (SizeOf<ParticleObject>(prm) * (Objects.Count + 1)) + sizeof(int);
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as ParticleData);
-        }
-
-        public bool Equals(ParticleData other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return Objects.SequenceEqual(other.Objects);
-        }
-
-        public ParticleData DeepClone()
-        {
-            return new ParticleData(this);
         }
 
         public IEnumerator<ParticleObject> GetEnumerator()

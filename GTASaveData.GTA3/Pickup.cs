@@ -1,12 +1,11 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Numerics;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.GTA3
 {
-    public class Pickup : SaveDataObject,
-        IEquatable<Pickup>, IDeepClonable<Pickup>
+    [SaveData]
+    public partial class Pickup : SaveDataObject
     {
         private PickupType m_type;
         private bool m_hasBeenPickedUp;
@@ -71,18 +70,6 @@ namespace GTASaveData.GTA3
             Position = new Vector3();
         }
 
-        public Pickup(Pickup other)
-        {
-            Type = other.Type;
-            HasBeenPickedUp = other.HasBeenPickedUp;
-            Value = other.Value;
-            ObjectIndex = other.ObjectIndex;
-            RegenerationTime = other.RegenerationTime;
-            ModelIndex = other.ModelIndex;
-            PoolIndex = other.PoolIndex;
-            Position = other.Position;
-        }
-
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             Type = (PickupType) buf.ReadByte();
@@ -114,33 +101,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 0x1C;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as Pickup);
-        }
-
-        public bool Equals(Pickup other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return Type.Equals(other.Type)
-                && HasBeenPickedUp.Equals(other.HasBeenPickedUp)
-                && Value.Equals(other.Value)
-                && ObjectIndex.Equals(other.ObjectIndex)
-                && RegenerationTime.Equals(other.RegenerationTime)
-                && ModelIndex.Equals(other.ModelIndex)
-                && PoolIndex.Equals(other.PoolIndex)
-                && Position.Equals(other.Position);
-        }
-
-        public Pickup DeepClone()
-        {
-            return new Pickup(this);
         }
     }
 

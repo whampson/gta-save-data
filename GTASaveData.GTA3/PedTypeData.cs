@@ -1,13 +1,11 @@
 ﻿using System;
 using System.Diagnostics;
-using System.Linq;
-using GTASaveData.Interfaces;
 using GTASaveData.Helpers;
 
 namespace GTASaveData.GTA3
 {
-    public class PedTypeData : SaveDataObject,
-        IEquatable<PedTypeData>, IDeepClonable<PedTypeData>
+    [SaveData]
+    public partial class PedTypeData : SaveDataObject
     {
         public const int NumPedTypes = 23;
 
@@ -21,11 +19,6 @@ namespace GTASaveData.GTA3
         public PedTypeData()
         {
             PedTypes = ArrayHelper.CreateArray<PedType>(NumPedTypes);
-        }
-
-        public PedTypeData(PedTypeData other)
-        {
-            PedTypes = ArrayHelper.DeepClone(other.PedTypes);
         }
 
         public PedType GetPedInfo(PedTypeId type)
@@ -134,26 +127,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 0x2E8;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as PedTypeData);
-        }
-
-        public bool Equals(PedTypeData other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return PedTypes.SequenceEqual(other.PedTypes);
-        }
-
-        public PedTypeData DeepClone()
-        {
-            return new PedTypeData(this);
         }
     }
 }

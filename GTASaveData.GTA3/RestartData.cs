@@ -1,13 +1,11 @@
 ﻿using System;
 using System.Diagnostics;
-using System.Linq;
-using GTASaveData.Interfaces;
 using GTASaveData.Helpers;
 
 namespace GTASaveData.GTA3
 {
-    public class RestartData : SaveDataObject,
-        IEquatable<RestartData>, IDeepClonable<RestartData>
+    [SaveData]
+    public partial class RestartData : SaveDataObject
     {
         public const int MaxNumWastedRestarts = 8;
         public const int MaxNumBustedRestarts = 8;
@@ -18,8 +16,8 @@ namespace GTASaveData.GTA3
         private short m_numberOfBustedRestartPoints;
         private bool m_overrideNextRestart;
         private RestartPoint m_overrideRestartPoint;
-        private bool m_fadeInAfteNextDeath;
-        private bool m_fadeInAfteNextArrest;
+        private bool m_fadeInAfterNextDeath;
+        private bool m_fadeInAfterNextArrest;
         private Level m_overrideHospitalLevel;
         private Level m_overridePoliceStationLevel;
 
@@ -59,16 +57,16 @@ namespace GTASaveData.GTA3
             set { m_overrideRestartPoint = value; OnPropertyChanged(); }
         }
 
-        public bool FadeInAfteNextDeath
+        public bool FadeInAfterNextDeath
         {
-            get { return m_fadeInAfteNextDeath; }
-            set { m_fadeInAfteNextDeath = value; OnPropertyChanged(); }
+            get { return m_fadeInAfterNextDeath; }
+            set { m_fadeInAfterNextDeath = value; OnPropertyChanged(); }
         }
 
-        public bool FadeInAfteNextArrest
+        public bool FadeInAfterNextArrest
         {
-            get { return m_fadeInAfteNextArrest; }
-            set { m_fadeInAfteNextArrest = value; OnPropertyChanged(); }
+            get { return m_fadeInAfterNextArrest; }
+            set { m_fadeInAfterNextArrest = value; OnPropertyChanged(); }
         }
 
         public Level OverrideHospitalLevel
@@ -90,20 +88,6 @@ namespace GTASaveData.GTA3
             OverrideRestartPoint = new RestartPoint();
         }
 
-        public RestartData(RestartData other)
-        {
-            WastedRestartPoints = ArrayHelper.DeepClone(other.WastedRestartPoints);
-            BustedRestartPoints = ArrayHelper.DeepClone(other.BustedRestartPoints);
-            NumberOfWastedRestartPoints = other.NumberOfWastedRestartPoints;
-            NumberOfBustedRestartPoints = other.NumberOfBustedRestartPoints;
-            OverrideNextRestart = other.OverrideNextRestart;
-            OverrideRestartPoint = new RestartPoint(other.OverrideRestartPoint);
-            FadeInAfteNextDeath = other.FadeInAfteNextDeath;
-            FadeInAfteNextArrest = other.FadeInAfteNextArrest;
-            OverrideHospitalLevel = other.OverrideHospitalLevel;
-            OverridePoliceStationLevel = other.OverridePoliceStationLevel;
-        }
-
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             int size = SaveHelper.ReadBlockHeader(buf, out string tag);
@@ -116,8 +100,8 @@ namespace GTASaveData.GTA3
             OverrideNextRestart = buf.ReadBool();
             buf.ReadBytes(3);
             OverrideRestartPoint = buf.ReadObject<RestartPoint>();
-            FadeInAfteNextDeath = buf.ReadBool();
-            FadeInAfteNextArrest = buf.ReadBool();
+            FadeInAfterNextDeath = buf.ReadBool();
+            FadeInAfterNextArrest = buf.ReadBool();
             OverrideHospitalLevel = (Level) buf.ReadByte();
             OverridePoliceStationLevel = (Level) buf.ReadByte();
 
@@ -136,8 +120,8 @@ namespace GTASaveData.GTA3
             buf.Write(OverrideNextRestart);
             buf.Write(new byte[3]);
             buf.Write(OverrideRestartPoint);
-            buf.Write(FadeInAfteNextDeath);
-            buf.Write(FadeInAfteNextArrest);
+            buf.Write(FadeInAfterNextDeath);
+            buf.Write(FadeInAfterNextArrest);
             buf.Write((byte) OverrideHospitalLevel);
             buf.Write((byte) OverridePoliceStationLevel);
 
@@ -147,35 +131,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 0x124;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as RestartData);
-        }
-
-        public bool Equals(RestartData other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return WastedRestartPoints.SequenceEqual(other.WastedRestartPoints)
-                && BustedRestartPoints.SequenceEqual(other.BustedRestartPoints)
-                && NumberOfWastedRestartPoints.Equals(other.NumberOfWastedRestartPoints)
-                && NumberOfBustedRestartPoints.Equals(other.NumberOfBustedRestartPoints)
-                && OverrideNextRestart.Equals(other.OverrideNextRestart)
-                && OverrideRestartPoint.Equals(other.OverrideRestartPoint)
-                && FadeInAfteNextDeath.Equals(other.FadeInAfteNextDeath)
-                && FadeInAfteNextArrest.Equals(other.FadeInAfteNextArrest)
-                && OverrideHospitalLevel.Equals(other.OverrideHospitalLevel)
-                && OverridePoliceStationLevel.Equals(other.OverridePoliceStationLevel);
-        }
-
-        public RestartData DeepClone()
-        {
-            return new RestartData(this);
         }
     }
 }

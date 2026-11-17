@@ -2,14 +2,12 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
-using GTASaveData.Interfaces;
 using GTASaveData.Helpers;
 
 namespace GTASaveData.GTA3
 {
-    public class RadarData : SaveDataObject,
-        IEquatable<RadarData>, IDeepClonable<RadarData>,
+    [SaveData]
+    public partial class RadarData : SaveDataObject,
         IEnumerable<RadarBlip>
     {
         public const int MaxNumRadarBlips = 32;
@@ -25,11 +23,6 @@ namespace GTASaveData.GTA3
         public RadarData()
         {
             RadarBlips = ArrayHelper.CreateArray<RadarBlip>(MaxNumRadarBlips);
-        }
-
-        public RadarData(RadarData other)
-        {
-            RadarBlips = ArrayHelper.DeepClone(other.RadarBlips);
         }
 
         public void DisableBlip(int index)
@@ -66,26 +59,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 0x608;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as RadarData);
-        }
-
-        public bool Equals(RadarData other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return RadarBlips.SequenceEqual(other.RadarBlips);
-        }
-
-        public RadarData DeepClone()
-        {
-            return new RadarData(this);
         }
 
         public IEnumerator<RadarBlip> GetEnumerator()

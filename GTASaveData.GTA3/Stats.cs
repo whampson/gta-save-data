@@ -1,12 +1,10 @@
 ﻿using System;
 using System.Diagnostics;
-using System.Linq;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.GTA3
 {
-    public class Stats : SaveDataObject,
-        IEquatable<Stats>, IDeepClonable<Stats>
+    [SaveData]
+    public partial class Stats : SaveDataObject
     {
         public const int NumPedTypes = 23;
         public const int NumFastestTimes = 16;
@@ -386,62 +384,6 @@ namespace GTASaveData.GTA3
             LastMissionPassedName = "";
         }
 
-        public Stats(Stats other)
-        {
-            PeopleKilledByPlayer = other.PeopleKilledByPlayer;
-            PeopleKilledByOthers = other.PeopleKilledByOthers;
-            CarsExploded = other.CarsExploded;
-            RoundsFiredByPlayer = other.RoundsFiredByPlayer;
-            PedsKilledOfThisType = ArrayHelper.DeepClone(other.PedsKilledOfThisType);
-            HelisDestroyed = other.HelisDestroyed;
-            ProgressMade = other.ProgressMade;
-            TotalProgressInGame = other.TotalProgressInGame;
-            KgsOfExplosivesUsed = other.KgsOfExplosivesUsed;
-            InstantHitsFiredByPlayer = other.InstantHitsFiredByPlayer;
-            InstantHitsHitByPlayer = other.InstantHitsHitByPlayer;
-            CarsCrushed = other.CarsCrushed;
-            HeadsPopped = other.HeadsPopped;
-            TimesArrested = other.TimesArrested;
-            TimesDied = other.TimesDied;
-            DaysPassed = other.DaysPassed;
-            MmRain = other.MmRain;
-            MaximumJumpDistance = other.MaximumJumpDistance;
-            MaximumJumpHeight = other.MaximumJumpHeight;
-            MaximumJumpFlips = other.MaximumJumpFlips;
-            MaximumJumpSpins = other.MaximumJumpSpins;
-            BestStuntJump = other.BestStuntJump;
-            NumberOfUniqueJumpsFound = other.NumberOfUniqueJumpsFound;
-            TotalNumberOfUniqueJumps = other.TotalNumberOfUniqueJumps;
-            MissionsGiven = other.MissionsGiven;
-            MissionsPassed = other.MissionsPassed;
-            PassengersDroppedOffWithTaxi = other.PassengersDroppedOffWithTaxi;
-            MoneyMadeWithTaxi = other.MoneyMadeWithTaxi;
-            IndustrialPassed = other.IndustrialPassed;
-            CommercialPassed = other.CommercialPassed;
-            SuburbanPassed = other.SuburbanPassed;
-            ElBurroTime = other.ElBurroTime;
-            DistanceTravelledOnFoot = other.DistanceTravelledOnFoot;
-            DistanceTravelledInVehicle = other.DistanceTravelledInVehicle;
-            Record4x4One = other.Record4x4One;
-            Record4x4Two = other.Record4x4Two;
-            Record4x4Three = other.Record4x4Three;
-            Record4x4Mayhem = other.Record4x4Mayhem;
-            LivesSavedWithAmbulance = other.LivesSavedWithAmbulance;
-            CriminalsCaught = other.CriminalsCaught;
-            HighestLevelAmbulanceMission = other.HighestLevelAmbulanceMission;
-            FiresExtinguished = other.FiresExtinguished;
-            LongestFlightInDodo = other.LongestFlightInDodo;
-            TimeTakenDefuseMission = other.TimeTakenDefuseMission;
-            NumberKillFrenziesPassed = other.NumberKillFrenziesPassed;
-            TotalNumberKillFrenzies = other.TotalNumberKillFrenzies;
-            TotalNumberMissions = other.TotalNumberMissions;
-            FastestTimes = ArrayHelper.DeepClone(other.FastestTimes);
-            HighestScores = ArrayHelper.DeepClone(other.HighestScores);
-            KillsSinceLastCheckpoint = other.KillsSinceLastCheckpoint;
-            TotalLegitimateKills = other.TotalLegitimateKills;
-            LastMissionPassedName = other.LastMissionPassedName;
-        }
-
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             PeopleKilledByPlayer = buf.ReadInt32();
@@ -561,77 +503,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 420;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as Stats);
-        }
-
-        public bool Equals(Stats other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return PeopleKilledByPlayer.Equals(other.PeopleKilledByPlayer)
-                && PeopleKilledByOthers.Equals(other.PeopleKilledByOthers)
-                && CarsExploded.Equals(other.CarsExploded)
-                && RoundsFiredByPlayer.Equals(other.RoundsFiredByPlayer)
-                && PedsKilledOfThisType.SequenceEqual(other.PedsKilledOfThisType)
-                && HelisDestroyed.Equals(other.HelisDestroyed)
-                && ProgressMade.Equals(other.ProgressMade)
-                && TotalProgressInGame.Equals(other.TotalProgressInGame)
-                && KgsOfExplosivesUsed.Equals(other.KgsOfExplosivesUsed)
-                && InstantHitsFiredByPlayer.Equals(other.InstantHitsFiredByPlayer)
-                && InstantHitsHitByPlayer.Equals(other.InstantHitsHitByPlayer)
-                && CarsCrushed.Equals(other.CarsCrushed)
-                && HeadsPopped.Equals(other.HeadsPopped)
-                && TimesArrested.Equals(other.TimesArrested)
-                && TimesDied.Equals(other.TimesDied)
-                && DaysPassed.Equals(other.DaysPassed)
-                && MmRain.Equals(other.MmRain)
-                && MaximumJumpDistance.Equals(other.MaximumJumpDistance)
-                && MaximumJumpHeight.Equals(other.MaximumJumpHeight)
-                && MaximumJumpFlips.Equals(other.MaximumJumpFlips)
-                && MaximumJumpSpins.Equals(other.MaximumJumpSpins)
-                && BestStuntJump.Equals(other.BestStuntJump)
-                && NumberOfUniqueJumpsFound.Equals(other.NumberOfUniqueJumpsFound)
-                && TotalNumberOfUniqueJumps.Equals(other.TotalNumberOfUniqueJumps)
-                && MissionsGiven.Equals(other.MissionsGiven)
-                && MissionsPassed.Equals(other.MissionsPassed)
-                && PassengersDroppedOffWithTaxi.Equals(other.PassengersDroppedOffWithTaxi)
-                && MoneyMadeWithTaxi.Equals(other.MoneyMadeWithTaxi)
-                && IndustrialPassed.Equals(other.IndustrialPassed)
-                && CommercialPassed.Equals(other.CommercialPassed)
-                && SuburbanPassed.Equals(other.SuburbanPassed)
-                && ElBurroTime.Equals(other.ElBurroTime)
-                && DistanceTravelledOnFoot.Equals(other.DistanceTravelledOnFoot)
-                && DistanceTravelledInVehicle.Equals(other.DistanceTravelledInVehicle)
-                && Record4x4One.Equals(other.Record4x4One)
-                && Record4x4Two.Equals(other.Record4x4Two)
-                && Record4x4Three.Equals(other.Record4x4Three)
-                && Record4x4Mayhem.Equals(other.Record4x4Mayhem)
-                && LivesSavedWithAmbulance.Equals(other.LivesSavedWithAmbulance)
-                && CriminalsCaught.Equals(other.CriminalsCaught)
-                && HighestLevelAmbulanceMission.Equals(other.HighestLevelAmbulanceMission)
-                && FiresExtinguished.Equals(other.FiresExtinguished)
-                && LongestFlightInDodo.Equals(other.LongestFlightInDodo)
-                && TimeTakenDefuseMission.Equals(other.TimeTakenDefuseMission)
-                && NumberKillFrenziesPassed.Equals(other.NumberKillFrenziesPassed)
-                && TotalNumberKillFrenzies.Equals(other.TotalNumberKillFrenzies)
-                && TotalNumberMissions.Equals(other.TotalNumberMissions)
-                && FastestTimes.SequenceEqual(other.FastestTimes)
-                && HighestScores.SequenceEqual(other.HighestScores)
-                && KillsSinceLastCheckpoint.Equals(other.KillsSinceLastCheckpoint)
-                && TotalLegitimateKills.Equals(other.TotalLegitimateKills)
-                && LastMissionPassedName.Equals(other.LastMissionPassedName);
-        }
-
-        public Stats DeepClone()
-        {
-            return new Stats(this);
         }
     }
 }

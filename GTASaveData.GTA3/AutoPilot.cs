@@ -1,12 +1,11 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Numerics;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.GTA3
 {
-    public class AutoPilot : SaveDataObject,
-        IEquatable<AutoPilot>, IDeepClonable<AutoPilot>
+    [SaveData]
+    public partial class AutoPilot : SaveDataObject
     {
         private int m_currRouteNode;
         private int m_nextRouteNode;
@@ -205,7 +204,6 @@ namespace GTASaveData.GTA3
             set { m_pathFindNodesCount = value; OnPropertyChanged(); }
         }
 
-
         public AutoPilot()
         {
             TimeToSpendOnCurrentCurve = 1000;
@@ -213,38 +211,6 @@ namespace GTASaveData.GTA3
             CruiseSpeed = 10;
             MaxTrafficSpeed = 10;
             Destination = new Vector3();
-        }
-
-        public AutoPilot(AutoPilot other)
-        {
-            CurrRouteNode = other.CurrRouteNode;
-            NextRouteNode = other.NextRouteNode;
-            PrevRouteNode = other.PrevRouteNode;
-            TimeEnteredCurve = other.TimeEnteredCurve;
-            TimeToSpendOnCurrentCurve = other.TimeToSpendOnCurrentCurve;
-            CurrPathNodeInfo = other.CurrPathNodeInfo;
-            NextPathNodeInfo = other.NextPathNodeInfo;
-            PrevPathNodeInfo = other.PrevPathNodeInfo;
-            AntiReverseTimer = other.AntiReverseTimer;
-            TimeToStartMission = other.TimeToStartMission;
-            PrevDirection = other.PrevDirection;
-            CurrDirection = other.CurrDirection;
-            NextDirection = other.NextDirection;
-            CurrLane = other.CurrLane;
-            NextLane = other.NextLane;
-            DrivingStyle = other.DrivingStyle;
-            Mission = other.Mission;
-            TempAction = other.TempAction;
-            TimeTempAction = other.TimeTempAction;
-            MaxTrafficSpeed = other.MaxTrafficSpeed;
-            CruiseSpeed = other.CruiseSpeed;
-            SlowedDownByCars = other.SlowedDownByCars;
-            SlowedDownByPeds = other.SlowedDownByPeds;
-            StayInCurrentLevel = other.StayInCurrentLevel;
-            StayInFastLane = other.StayInFastLane;
-            IgnorePathFinding = other.IgnorePathFinding;
-            Destination = other.Destination;
-            PathFindNodesCount = other.PathFindNodesCount;
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
@@ -327,53 +293,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 0x70;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as AutoPilot);
-        }
-
-        public bool Equals(AutoPilot other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return CurrRouteNode.Equals(other.CurrRouteNode)
-                && NextRouteNode.Equals(other.NextRouteNode)
-                && PrevRouteNode.Equals(other.PrevRouteNode)
-                && TimeEnteredCurve.Equals(other.TimeEnteredCurve)
-                && TimeToSpendOnCurrentCurve.Equals(other.TimeToSpendOnCurrentCurve)
-                && CurrPathNodeInfo.Equals(other.CurrPathNodeInfo)
-                && NextPathNodeInfo.Equals(other.NextPathNodeInfo)
-                && PrevPathNodeInfo.Equals(other.PrevPathNodeInfo)
-                && AntiReverseTimer.Equals(other.AntiReverseTimer)
-                && TimeToStartMission.Equals(other.TimeToStartMission)
-                && PrevDirection.Equals(other.PrevDirection)
-                && CurrDirection.Equals(other.CurrDirection)
-                && NextDirection.Equals(other.NextDirection)
-                && CurrLane.Equals(other.CurrLane)
-                && NextLane.Equals(other.NextLane)
-                && DrivingStyle.Equals(other.DrivingStyle)
-                && Mission.Equals(other.Mission)
-                && TempAction.Equals(other.TempAction)
-                && TimeTempAction.Equals(other.TimeTempAction)
-                && MaxTrafficSpeed.Equals(other.MaxTrafficSpeed)
-                && CruiseSpeed.Equals(other.CruiseSpeed)
-                && SlowedDownByCars.Equals(other.SlowedDownByCars)
-                && SlowedDownByPeds.Equals(other.SlowedDownByPeds)
-                && StayInCurrentLevel.Equals(other.StayInCurrentLevel)
-                && StayInFastLane.Equals(other.StayInFastLane)
-                && IgnorePathFinding.Equals(other.IgnorePathFinding)
-                && Destination.Equals(other.Destination)
-                && PathFindNodesCount.Equals(other.PathFindNodesCount);
-        }
-
-        public AutoPilot DeepClone()
-        {
-            return new AutoPilot(this);
         }
     }
 

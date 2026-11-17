@@ -6,8 +6,8 @@ using System.Numerics;
 
 namespace GTASaveData.VCS
 {
-    public class SimpleVariables : SaveDataObject,
-        IEquatable<SimpleVariables>, IDeepClonable<SimpleVariables>
+    [SaveData]
+    public partial class SimpleVariables : SaveDataObject
     {
         private int m_currentLevel;
         private int m_currentArea;
@@ -382,62 +382,6 @@ namespace GTASaveData.VCS
             PlayerPosition = new Vector3();
         }
 
-        public SimpleVariables(SimpleVariables other)
-        {
-            CurrentLevel = other.CurrentLevel;
-            CurrentArea = other.CurrentArea;
-            Language = other.Language;
-            MillisecondsPerGameMinute = other.MillisecondsPerGameMinute;
-            LastClockTick = other.LastClockTick;
-            GameClockHours = other.GameClockHours;
-            GameClockMinutes = other.GameClockMinutes;
-            GameClockSeconds = other.GameClockSeconds;
-            TimeInMilliseconds = other.TimeInMilliseconds;
-            TimeScale = other.TimeScale;
-            TimeStep = other.TimeStep;
-            TimeStepNonClipped = other.TimeStepNonClipped;
-            FramesPerUpdate = other.FramesPerUpdate;
-            FrameCounter = other.FrameCounter;
-            OldWeatherType = other.OldWeatherType;
-            NewWeatherType = other.NewWeatherType;
-            ForcedWeatherType = other.ForcedWeatherType;
-            WeatherTypeInList = other.WeatherTypeInList;
-            WeatherInterpolationValue = other.WeatherInterpolationValue;
-            CameraPosition = other.CameraPosition;
-            CameraModeInCar = other.CameraModeInCar;
-            CameraModeOnFoot = other.CameraModeOnFoot;
-            ExtraColor = other.ExtraColor;
-            IsExtraColorOn = other.IsExtraColorOn;
-            ExtraColorInterpolation = other.ExtraColorInterpolation;
-            Brightness = other.Brightness;
-            DisplayHud = other.DisplayHud;
-            ShowSubtitles = other.ShowSubtitles;
-            RadarMode = other.RadarMode;
-            BlurOn = other.BlurOn;
-            UseWideScreen = other.UseWideScreen;
-            MusicVolume = other.MusicVolume;
-            SfxVolume = other.SfxVolume;
-            RadioStation = other.RadioStation;
-            StereoOutput = other.StereoOutput;
-            PadMode = other.PadMode;
-            InvertLook = other.InvertLook;
-            UseVibration = other.UseVibration;
-            SwapNippleAndDPad = other.SwapNippleAndDPad;
-            HasPlayerCheated = other.HasPlayerCheated;
-            AllTaxisHaveNitro = other.AllTaxisHaveNitro;
-            TargetIsOn = other.TargetIsOn;
-            TargetPosition = other.TargetPosition;
-            PlayerPosition = other.PlayerPosition;
-            TrailsOn = other.TrailsOn;
-            TimeStamp = other.TimeStamp;
-            Unknown78hPS2 = other.Unknown78hPS2;
-            Unknown7ChPS2 = other.Unknown7ChPS2;
-            Unknown90hPS2 = other.Unknown90hPS2;
-            UnknownB8hPSP = other.UnknownB8hPSP;
-            UnknownD8hPS2 = other.UnknownD8hPS2;
-            UnknownD9hPS2 = other.UnknownD9hPS2;
-        }
-
         protected override void ReadData(DataBuffer buf, SerializationParams p)
         {
             VCSSaveParams param = p as VCSSaveParams;
@@ -628,77 +572,6 @@ namespace GTASaveData.VCS
             if (param.IsPSP) return 0xC8;
             if (param.IsPS2) return 0x104;
             throw SizeNotDefined(param);
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as SimpleVariables);
-        }
-
-        public bool Equals(SimpleVariables other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return CurrentLevel.Equals(other.CurrentLevel)
-                && CurrentArea.Equals(other.CurrentArea)
-                && Language.Equals(other.Language)
-                && MillisecondsPerGameMinute.Equals(other.MillisecondsPerGameMinute)
-                && LastClockTick.Equals(other.LastClockTick)
-                && GameClockHours.Equals(other.GameClockHours)
-                && GameClockMinutes.Equals(other.GameClockMinutes)
-                && GameClockSeconds.Equals(other.GameClockSeconds)
-                && TimeInMilliseconds.Equals(other.TimeInMilliseconds)
-                && TimeScale.Equals(other.TimeScale)
-                && TimeStep.Equals(other.TimeStep)
-                && TimeStepNonClipped.Equals(other.TimeStepNonClipped)
-                && FramesPerUpdate.Equals(other.FramesPerUpdate)
-                && FrameCounter.Equals(other.FrameCounter)
-                && OldWeatherType.Equals(other.OldWeatherType)
-                && NewWeatherType.Equals(other.NewWeatherType)
-                && ForcedWeatherType.Equals(other.ForcedWeatherType)
-                && WeatherTypeInList.Equals(other.WeatherTypeInList)
-                && WeatherInterpolationValue.Equals(other.WeatherInterpolationValue)
-                && CameraPosition.Equals(other.CameraPosition)
-                && CameraModeInCar.Equals(other.CameraModeInCar)
-                && CameraModeOnFoot.Equals(other.CameraModeOnFoot)
-                && ExtraColor.Equals(other.ExtraColor)
-                && IsExtraColorOn.Equals(other.IsExtraColorOn)
-                && ExtraColorInterpolation.Equals(other.ExtraColorInterpolation)
-                && Brightness.Equals(other.Brightness)
-                && DisplayHud.Equals(other.DisplayHud)
-                && ShowSubtitles.Equals(other.ShowSubtitles)
-                && RadarMode.Equals(other.RadarMode)
-                && BlurOn.Equals(other.BlurOn)
-                && UseWideScreen.Equals(other.UseWideScreen)
-                && MusicVolume.Equals(other.MusicVolume)
-                && SfxVolume.Equals(other.SfxVolume)
-                && RadioStation.Equals(other.RadioStation)
-                && StereoOutput.Equals(other.StereoOutput)
-                && PadMode.Equals(other.PadMode)
-                && InvertLook.Equals(other.InvertLook)
-                && UseVibration.Equals(other.UseVibration)
-                && SwapNippleAndDPad.Equals(other.SwapNippleAndDPad)
-                && HasPlayerCheated.Equals(other.HasPlayerCheated)
-                && AllTaxisHaveNitro.Equals(other.AllTaxisHaveNitro)
-                && TargetIsOn.Equals(other.TargetIsOn)
-                && TargetPosition.Equals(other.TargetPosition)
-                && PlayerPosition.Equals(other.PlayerPosition)
-                && TrailsOn.Equals(other.TrailsOn)
-                && TimeStamp.Equals(other.TimeStamp)
-                && Unknown78hPS2.Equals(other.Unknown78hPS2)
-                && Unknown7ChPS2.Equals(other.Unknown7ChPS2)
-                && Unknown90hPS2.Equals(other.Unknown90hPS2)
-                && UnknownB8hPSP.Equals(other.UnknownB8hPSP)
-                && UnknownD8hPS2.Equals(other.UnknownD8hPS2)
-                && UnknownD9hPS2.Equals(other.UnknownD9hPS2);
-        }
-
-        public SimpleVariables DeepClone()
-        {
-            return new SimpleVariables(this);
         }
     }
 

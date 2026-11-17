@@ -2,13 +2,11 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.GTA3
 {
-    public class PhoneData : SaveDataObject,
-        IEquatable<PhoneData>, IDeepClonable<PhoneData>,
+    [SaveData]
+    public partial class PhoneData : SaveDataObject,
         IEnumerable<Phone>
     {
         public const int MaxNumPhones = 50;
@@ -40,13 +38,6 @@ namespace GTASaveData.GTA3
             Phones = ArrayHelper.CreateArray<Phone>(MaxNumPhones);
         }
 
-        public PhoneData(PhoneData other)
-        {
-            NumPhones = other.NumPhones;
-            NumActivePhones = other.NumActivePhones;
-            Phones = ArrayHelper.DeepClone(other.Phones);
-        }
-
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             NumPhones = buf.ReadInt32();
@@ -68,28 +59,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 0xA30;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as PhoneData);
-        }
-
-        public bool Equals(PhoneData other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return NumPhones.Equals(other.NumPhones)
-                && NumActivePhones.Equals(other.NumActivePhones)
-                && Phones.SequenceEqual(other.Phones);
-        }
-
-        public PhoneData DeepClone()
-        {
-            return new PhoneData(this);
         }
 
         public IEnumerator<Phone> GetEnumerator()

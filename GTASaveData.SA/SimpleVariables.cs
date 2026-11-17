@@ -1,13 +1,13 @@
-﻿using System;
+﻿using GTASaveData.Interfaces;
+using GTASaveData.Types;
+using System;
 using System.Diagnostics;
 using System.Numerics;
-using GTASaveData.Interfaces;
-using GTASaveData.Types;
 
 namespace GTASaveData.SA
 {
-    public class SimpleVariables : SaveDataObject,
-        IEquatable<SimpleVariables>, IDeepClonable<SimpleVariables>
+    [SaveData]
+    public partial class SimpleVariables : SaveDataObject
     {
         public const int MaxNameLength = 100;   // PC, not sure if different on other platforms
 
@@ -388,62 +388,6 @@ namespace GTASaveData.SA
             CameraPosition = new Vector3();
         }
 
-        public SimpleVariables(SimpleVariables other)
-        {
-            VersionId = other.VersionId;
-            LastMissionPassedName = other.LastMissionPassedName;
-            MissionPackGame = other.MissionPackGame;
-            CurrLevel = other.CurrLevel;
-            CameraPosition = other.CameraPosition;
-            MillisecondsPerGameMinute = other.MillisecondsPerGameMinute;
-            LastClockTick = other.LastClockTick;
-            GameClockMonths = other.GameClockMonths;
-            GameClockDays = other.GameClockDays;
-            GameClockHours = other.GameClockHours;
-            GameClockMinutes = other.GameClockMinutes;
-            GameClockDayOfWeek = other.GameClockDayOfWeek;
-            StoredGameClockMonths = other.StoredGameClockMonths;
-            StoredGameClockDays = other.StoredGameClockDays;
-            StoredGameClockHours = other.StoredGameClockHours;
-            StoredGameClockMinutes = other.StoredGameClockMinutes;
-            ClockHasBeenStored = other.ClockHasBeenStored;
-            CurrPadMode = other.CurrPadMode;
-            HasPlayerCheated = other.HasPlayerCheated;
-            TimeInMilliseconds = other.TimeInMilliseconds;
-            TimeScale = other.TimeScale;
-            TimeStep = other.TimeStep;
-            TimeStepNonClipped = other.TimeStepNonClipped;
-            FrameCounter = other.FrameCounter;
-            OldWeatherType = other.OldWeatherType;
-            NewWeatherType = other.NewWeatherType;
-            ForcedWeatherType = other.ForcedWeatherType;
-            WeatherInterpolation = other.WeatherInterpolation;
-            WeatherTypeInList = other.WeatherTypeInList;
-            Rain = other.Rain;
-            CameraCarZoomIndicator = other.CameraCarZoomIndicator;
-            CameraPedZoomIndicator = other.CameraPedZoomIndicator;
-            CurrArea = other.CurrArea;
-            InvertLook4Pad = other.InvertLook4Pad;
-            ExtraColour = other.ExtraColour;
-            ExtraColourOn = other.ExtraColourOn;
-            ExtraColourInterpolation = other.ExtraColourInterpolation;
-            ExtraColourWeatherType = other.ExtraColourWeatherType;
-            WaterConfiguration = other.WaterConfiguration;
-            LARiots = other.LARiots;
-            LARiotsNoPoliceCars = other.LARiotsNoPoliceCars;
-            MaximumWantedLevel = other.MaximumWantedLevel;
-            MaximumChaosLevel = other.MaximumChaosLevel;
-            GermanGame = other.GermanGame;
-            FrenchGame = other.FrenchGame;
-            NastyGame = other.NastyGame;
-            CinematicCamMessagesLeftToDisplay = other.CinematicCamMessagesLeftToDisplay;
-            TimeLastSaved = other.TimeLastSaved;
-            TargetMarkerHandle = other.TargetMarkerHandle;
-            HasDisplayedPlayerQuitEnterCarHelpText = other.HasDisplayedPlayerQuitEnterCarHelpText;
-            AllTaxisHaveNitro = other.AllTaxisHaveNitro;
-            ProstiutesPayYou = other.ProstiutesPayYou;
-        }
-
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             SASaveParams p = (SASaveParams) prm;
@@ -596,77 +540,6 @@ namespace GTASaveData.SA
             }
 
             throw new NotSupportedException();
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as SimpleVariables);
-        }
-
-        public bool Equals(SimpleVariables other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return VersionId.Equals(other.VersionId)
-                && LastMissionPassedName.Equals(other.LastMissionPassedName)
-                && MissionPackGame.Equals(other.MissionPackGame)
-                && CurrLevel.Equals(other.CurrLevel)
-                && CameraPosition.Equals(other.CameraPosition)
-                && MillisecondsPerGameMinute.Equals(other.MillisecondsPerGameMinute)
-                && LastClockTick.Equals(other.LastClockTick)
-                && GameClockMonths.Equals(other.GameClockMonths)
-                && GameClockDays.Equals(other.GameClockDays)
-                && GameClockHours.Equals(other.GameClockHours)
-                && GameClockMinutes.Equals(other.GameClockMinutes)
-                && GameClockDayOfWeek.Equals(other.GameClockDayOfWeek)
-                && StoredGameClockMonths.Equals(other.StoredGameClockMonths)
-                && StoredGameClockDays.Equals(other.StoredGameClockDays)
-                && StoredGameClockHours.Equals(other.StoredGameClockHours)
-                && StoredGameClockMinutes.Equals(other.StoredGameClockMinutes)
-                && ClockHasBeenStored.Equals(other.ClockHasBeenStored)
-                && CurrPadMode.Equals(other.CurrPadMode)
-                && HasPlayerCheated.Equals(other.HasPlayerCheated)
-                && TimeInMilliseconds.Equals(other.TimeInMilliseconds)
-                && TimeScale.Equals(other.TimeScale)
-                && TimeStep.Equals(other.TimeStep)
-                && TimeStepNonClipped.Equals(other.TimeStepNonClipped)
-                && FrameCounter.Equals(other.FrameCounter)
-                && OldWeatherType.Equals(other.OldWeatherType)
-                && NewWeatherType.Equals(other.NewWeatherType)
-                && ForcedWeatherType.Equals(other.ForcedWeatherType)
-                && WeatherInterpolation.Equals(other.WeatherInterpolation)
-                && WeatherTypeInList.Equals(other.WeatherTypeInList)
-                && Rain.Equals(other.Rain)
-                && CameraCarZoomIndicator.Equals(other.CameraCarZoomIndicator)
-                && CameraPedZoomIndicator.Equals(other.CameraPedZoomIndicator)
-                && CurrArea.Equals(other.CurrArea)
-                && InvertLook4Pad.Equals(other.InvertLook4Pad)
-                && ExtraColour.Equals(other.ExtraColour)
-                && ExtraColourOn.Equals(other.ExtraColourOn)
-                && ExtraColourInterpolation.Equals(other.ExtraColourInterpolation)
-                && ExtraColourWeatherType.Equals(other.ExtraColourWeatherType)
-                && WaterConfiguration.Equals(other.WaterConfiguration)
-                && LARiots.Equals(other.LARiots)
-                && LARiotsNoPoliceCars.Equals(other.LARiotsNoPoliceCars)
-                && MaximumWantedLevel.Equals(other.MaximumWantedLevel)
-                && MaximumChaosLevel.Equals(other.MaximumChaosLevel)
-                && GermanGame.Equals(other.GermanGame)
-                && FrenchGame.Equals(other.FrenchGame)
-                && NastyGame.Equals(other.NastyGame)
-                && CinematicCamMessagesLeftToDisplay.Equals(other.CinematicCamMessagesLeftToDisplay)
-                && TimeLastSaved.Equals(other.TimeLastSaved)
-                && TargetMarkerHandle.Equals(other.TargetMarkerHandle)
-                && HasDisplayedPlayerQuitEnterCarHelpText.Equals(other.HasDisplayedPlayerQuitEnterCarHelpText)
-                && AllTaxisHaveNitro.Equals(other.AllTaxisHaveNitro)
-                && ProstiutesPayYou.Equals(other.ProstiutesPayYou);
-        }
-
-        public SimpleVariables DeepClone()
-        {
-            return new SimpleVariables(this);
         }
     }
 

@@ -4,9 +4,12 @@ using System.Numerics;
 
 namespace GTASaveData.GTA3
 {
-    public abstract class Entity : SaveDataObject
+    [SaveData]
+    public abstract partial class Entity : SaveDataObject
     {
+        [SaveDataCompare(nameof(Matrix.Compress))]
         private Matrix m_matrix;
+
         private EntityType m_entityType;
         private EntityStatus m_entityStatus;
         private EntityFlags m_entityFlags;
@@ -34,21 +37,13 @@ namespace GTASaveData.GTA3
             get { return m_matrix; }
             set { m_matrix = value; OnPropertyChanged(); }
         }
-        
+
         public Entity()
         {
             EntityType = EntityType.None;
             EntityStatus = EntityStatus.Abandoned;
             EntityFlags = EntityFlags.IsVisible;
             Matrix = Matrix.Identity;
-        }
-
-        public Entity(Entity other)
-        {
-            EntityType = other.EntityType;
-            EntityStatus = other.EntityStatus;
-            EntityFlags = other.EntityFlags;
-            Matrix = new Matrix(other.Matrix);
         }
 
         public Vector3 Position
@@ -148,7 +143,7 @@ namespace GTASaveData.GTA3
         IsStuck = (1L << 13),
         IsInSafePosition = (1L << 14),
         UseCollisionRecords = (1L << 15),
-        
+
         WasPostponed = (1L << 16),
         ExplosionProof = (1L << 17),
         IsVisible = (1L << 18),
@@ -157,7 +152,7 @@ namespace GTASaveData.GTA3
         HasBlip = (1L << 21),
         IsBigBuilding = (1L << 22),
         RenderDamaged = (1L << 23),
-        
+
         BulletProof = (1L << 24),
         FireProof = (1L << 25),
         CollisionProof = (1L << 26),

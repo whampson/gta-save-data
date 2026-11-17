@@ -1,11 +1,10 @@
-﻿using GTASaveData.Interfaces;
-using System;
+﻿using System;
 using System.Diagnostics;
 
 namespace GTASaveData.GTA3
 {
-    public class PlayerInfo : SaveDataObject,
-        IEquatable<PlayerInfo>, IDeepClonable<PlayerInfo>
+    [SaveData]
+    public partial class PlayerInfo : SaveDataObject
     {
         public const int MaxPlayerNameLength = 70;
 
@@ -106,23 +105,6 @@ namespace GTASaveData.GTA3
             PlayerName = "";
         }
 
-        public PlayerInfo(PlayerInfo other)
-        {
-            Money = other.Money;
-            WastedBustedState = other.WastedBustedState;
-            WastedBustedTime = other.WastedBustedTime;
-            TrafficMultiplier = other.TrafficMultiplier;
-            RoadDensity = other.RoadDensity;
-            MoneyOnScreen = other.MoneyOnScreen;
-            PackagesCollected = other.PackagesCollected;
-            PackagesTotal = other.PackagesTotal;
-            InfiniteSprint = other.InfiniteSprint;
-            FastReload = other.FastReload;
-            GetOutOfJailFree = other.GetOutOfJailFree;
-            GetOutOfHospitalFree = other.GetOutOfHospitalFree;
-            PlayerName = other.PlayerName;
-        }
-
         public int GiveMoney(int amount, bool animate = false)
         {
             Money += amount;
@@ -192,38 +174,6 @@ namespace GTASaveData.GTA3
 
             if (p.IsPS2) return 0x114;
             return 0x13C;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as PlayerInfo);
-        }
-
-        public bool Equals(PlayerInfo other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return Money.Equals(other.Money)
-                && WastedBustedState.Equals(other.WastedBustedState)
-                && WastedBustedTime.Equals(other.WastedBustedTime)
-                && TrafficMultiplier.Equals(other.TrafficMultiplier)
-                && RoadDensity.Equals(other.RoadDensity)
-                && MoneyOnScreen.Equals(other.MoneyOnScreen)
-                && PackagesCollected.Equals(other.PackagesCollected)
-                && PackagesTotal.Equals(other.PackagesTotal)
-                && InfiniteSprint.Equals(other.InfiniteSprint)
-                && FastReload.Equals(other.FastReload)
-                && GetOutOfJailFree.Equals(other.GetOutOfJailFree)
-                && GetOutOfHospitalFree.Equals(other.GetOutOfHospitalFree)
-                && PlayerName.Equals(other.PlayerName);
-        }
-
-        public PlayerInfo DeepClone()
-        {
-            return new PlayerInfo(this);
         }
     }
 

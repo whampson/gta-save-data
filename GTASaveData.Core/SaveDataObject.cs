@@ -114,6 +114,7 @@ namespace GTASaveData
             OnReading(p);
             ReadData(buf, p);
             OnRead(p);
+            OnPropertyChanged(string.Empty);    // bulk update for every property in object
 
             buf.MarkedPosition = oldMark;
             return buf.Position - start;

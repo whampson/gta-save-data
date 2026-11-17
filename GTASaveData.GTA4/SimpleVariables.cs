@@ -1,7 +1,7 @@
+using GTASaveData.Interfaces;
 using System;
 using System.Diagnostics;
 using System.Numerics;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.GTA4
 {
@@ -19,8 +19,8 @@ namespace GTASaveData.GTA4
         ExtraColors
     }
 
-    public class SimpleVariables : Block,
-        IEquatable<SimpleVariables>, IDeepClonable<SimpleVariables>
+    [SaveData]
+    public partial class SimpleVariables : Block
     {
         private int m_closestSafehouseIndex;
         private bool m_fadeInAfterLoad;
@@ -322,51 +322,6 @@ namespace GTASaveData.GTA4
             CameraPosition = new Vector3();
         }
 
-        public SimpleVariables(SimpleVariables other)
-        {
-            ClosestSafehouseIndex = other.ClosestSafehouseIndex;
-            FadeInAfterLoad = other.FadeInAfterLoad;
-            Unknown04h = other.Unknown04h;
-            Unknown08h = other.Unknown08h;
-            CameraPosition = other.CameraPosition;
-            MillisecondsPerGameMinute = other.MillisecondsPerGameMinute;
-            LastClockTick = other.LastClockTick;
-            GameClockMonths = other.GameClockMonths;
-            GameClockDays = other.GameClockDays;
-            GameClockHours = other.GameClockHours;
-            GameClockMinutes = other.GameClockMinutes;
-            GameClockDayOfWeek = other.GameClockDayOfWeek;
-            HasPlayerCheated = other.HasPlayerCheated;
-            TimeInMilliseconds = other.TimeInMilliseconds;
-            FrameCounter = other.FrameCounter;
-            OldWeatherType = other.OldWeatherType;
-            NewWeatherType = other.NewWeatherType;
-            ForcedWeatherType = other.ForcedWeatherType;
-            WeatherInterpolation = other.WeatherInterpolation;
-            WeatherTypeInList = other.WeatherTypeInList;
-            Rain = other.Rain;
-            CameraCarZoomIndicator = other.CameraCarZoomIndicator;
-            CameraPedZoomIndicator = other.CameraPedZoomIndicator;
-            CameraGunZoomIndicator = other.CameraGunZoomIndicator;
-            Unknown6Ch = other.Unknown6Ch;
-            Unknown70h = other.Unknown70h;
-            Unknown74h = other.Unknown74h;
-            Unknown78h = other.Unknown78h;
-            Unknown7Ch = other.Unknown7Ch;
-            MaximumWantedLevel = other.MaximumWantedLevel;
-            MaximumChaos = other.MaximumChaos;
-            Unknown88h = other.Unknown88h;
-            Unknown8Ch = other.Unknown8Ch;
-            Unknown90h = other.Unknown90h;
-            TargetMarkerHandle = other.TargetMarkerHandle;
-            Unknown98h = other.Unknown98h;
-            Unknown9Ch = other.Unknown9Ch;
-            UnknownA0h = other.UnknownA0h;
-            UnknownA4h = other.UnknownA4h;
-            UnknownA8h = other.UnknownA8h;
-            UnknownACh = other.UnknownACh;
-        }
-
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             BlockHeader head = ReadBlockHeader(buf);
@@ -477,66 +432,6 @@ namespace GTASaveData.GTA4
         protected override int GetSize(SerializationParams p)
         {
             return 0xB0;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as SimpleVariables);
-        }
-
-        public bool Equals(SimpleVariables other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return ClosestSafehouseIndex.Equals(other.ClosestSafehouseIndex)
-                && FadeInAfterLoad.Equals(other.FadeInAfterLoad)
-                && Unknown04h.Equals(other.Unknown04h)
-                && Unknown08h.Equals(other.Unknown08h)
-                && CameraPosition.Equals(other.CameraPosition)
-                && MillisecondsPerGameMinute.Equals(other.MillisecondsPerGameMinute)
-                && LastClockTick.Equals(other.LastClockTick)
-                && GameClockMonths.Equals(other.GameClockMonths)
-                && GameClockDays.Equals(other.GameClockDays)
-                && GameClockHours.Equals(other.GameClockHours)
-                && GameClockMinutes.Equals(other.GameClockMinutes)
-                && GameClockDayOfWeek.Equals(other.GameClockDayOfWeek)
-                && HasPlayerCheated.Equals(other.HasPlayerCheated)
-                && TimeInMilliseconds.Equals(other.TimeInMilliseconds)
-                && FrameCounter.Equals(other.FrameCounter)
-                && OldWeatherType.Equals(other.OldWeatherType)
-                && NewWeatherType.Equals(other.NewWeatherType)
-                && ForcedWeatherType.Equals(other.ForcedWeatherType)
-                && WeatherInterpolation.Equals(other.WeatherInterpolation)
-                && WeatherTypeInList.Equals(other.WeatherTypeInList)
-                && Rain.Equals(other.Rain)
-                && CameraCarZoomIndicator.Equals(other.CameraCarZoomIndicator)
-                && CameraPedZoomIndicator.Equals(other.CameraPedZoomIndicator)
-                && CameraGunZoomIndicator.Equals(other.CameraGunZoomIndicator)
-                && Unknown6Ch.Equals(other.Unknown6Ch)
-                && Unknown70h.Equals(other.Unknown70h)
-                && Unknown74h.Equals(other.Unknown74h)
-                && Unknown78h.Equals(other.Unknown78h)
-                && Unknown7Ch.Equals(other.Unknown7Ch)
-                && MaximumWantedLevel.Equals(other.MaximumWantedLevel)
-                && MaximumChaos.Equals(other.MaximumChaos)
-                && Unknown88h.Equals(other.Unknown88h)
-                && Unknown8Ch.Equals(other.Unknown8Ch)
-                && Unknown90h.Equals(other.Unknown90h)
-                && TargetMarkerHandle.Equals(other.TargetMarkerHandle)
-                && Unknown98h.Equals(other.Unknown98h)
-                && Unknown9Ch.Equals(other.Unknown9Ch)
-                && UnknownA0h.Equals(other.UnknownA0h)
-                && UnknownA4h.Equals(other.UnknownA4h)
-                && UnknownA8h.Equals(other.UnknownA8h)
-                && UnknownACh.Equals(other.UnknownACh);
-        }
-
-        public override SimpleVariables DeepClone()
-        {
-            return new SimpleVariables(this);
         }
     }
 }

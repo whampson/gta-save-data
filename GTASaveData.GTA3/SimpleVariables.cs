@@ -2,15 +2,14 @@
 using System.Diagnostics;
 using System.Numerics;
 using GTASaveData.Types;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.GTA3
 {
     /// <summary>
     /// Miscelllaneous variables saved in a GTA3 save file.
     /// </summary>
-    public class SimpleVariables : SaveDataObject,
-        IEquatable<SimpleVariables>, IDeepClonable<SimpleVariables>
+    [SaveData]
+    public partial class SimpleVariables : SaveDataObject
     {
         private string m_lastMissionPassedName;
         private SystemTime m_timeStamp;
@@ -84,7 +83,7 @@ namespace GTASaveData.GTA3
         public int SizeOfGameInBytes
         {
             get { return m_sizeOfGameInBytes; }
-            set { m_sizeOfGameInBytes = value; }
+            set { m_sizeOfGameInBytes = value; OnPropertyChanged(); }
         }
 
         /// <summary>
@@ -496,52 +495,10 @@ namespace GTASaveData.GTA3
 
         public SimpleVariables()
         {
-            LastMissionPassedName = "";
-            TimeStamp = SystemTime.MinValue;
-            CompileDateAndTime = Date.MinValue;
-            CameraPosition = new Vector3();
-        }
-
-        public SimpleVariables(SimpleVariables other)
-        {
-            LastMissionPassedName = other.LastMissionPassedName;
-            TimeStamp = other.TimeStamp;
-            SizeOfGameInBytes = other.SizeOfGameInBytes;
-            CurrentLevel = other.CurrentLevel;
-            CameraPosition = other.CameraPosition;
-            MillisecondsPerGameMinute = other.MillisecondsPerGameMinute;
-            LastClockTick = other.LastClockTick;
-            GameClockHours = other.GameClockHours;
-            GameClockMinutes = other.GameClockMinutes;
-            CurrPadMode = other.CurrPadMode;
-            TimeInMilliseconds = other.TimeInMilliseconds;
-            TimeScale = other.TimeScale;
-            TimeStep = other.TimeStep;
-            TimeStepNonClipped = other.TimeStepNonClipped;
-            FrameCounter = other.FrameCounter;
-            TimeStep2 = other.TimeStep2;
-            FramesPerUpdate = other.FramesPerUpdate;
-            TimeScale2 = other.TimeScale2;
-            OldWeatherType = other.OldWeatherType;
-            NewWeatherType = other.NewWeatherType;
-            ForcedWeatherType = other.ForcedWeatherType;
-            WeatherInterpolation = other.WeatherInterpolation;
-            MusicVolume = other.MusicVolume;
-            SfxVolume = other.SfxVolume;
-            UseVibration = other.UseVibration;
-            UseMono = other.UseMono;
-            RadioStation = other.RadioStation;
-            Brightness = other.Brightness;
-            ShowSubtitles = other.ShowSubtitles;
-            Language = other.Language;
-            UseWideScreen = other.UseWideScreen;
-            Trails = other.Trails;
-            CompileDateAndTime = other.CompileDateAndTime;
-            WeatherTypeInList = other.WeatherTypeInList;
-            CameraModeInCar = other.CameraModeInCar;
-            CameraModeOnFoot = other.CameraModeOnFoot;
-            IsQuickSave = other.IsQuickSave;
-            CheatedFlag = other.CheatedFlag;
+            m_lastMissionPassedName = "";
+            m_timeStamp = SystemTime.MinValue;
+            m_compileDateAndTime = Date.MinValue;
+            m_cameraPosition = new Vector3();
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
@@ -552,97 +509,97 @@ namespace GTASaveData.GTA3
             {
                 int titleSize = buf.ReadInt32();
                 Debug.Assert(titleSize < 8, "Title is longer than a GXT key!");
-                LastMissionPassedName = buf.ReadChars(titleSize);
+                m_lastMissionPassedName = buf.ReadChars(titleSize);
             }
             else
             {
                 if (!p.IsPS2)
                 {
-                    LastMissionPassedName = buf.ReadChars(p.LastMissionPassedNameLength, unicode: true);
+                    m_lastMissionPassedName = buf.ReadChars(p.LastMissionPassedNameLength, unicode: true);
                 }
                 if (p.IsPC || p.IsXbox)
                 {
-                    TimeStamp = buf.ReadStruct<SystemTime>();
+                    m_timeStamp = buf.ReadStruct<SystemTime>();
                 }
             }
-            SizeOfGameInBytes = buf.ReadInt32();
-            CurrentLevel = (Level) buf.ReadInt32();
-            CameraPosition = buf.ReadStruct<Vector3>();
-            MillisecondsPerGameMinute = buf.ReadInt32();
-            LastClockTick = buf.ReadUInt32();
-            GameClockHours = buf.ReadByte();
+            m_sizeOfGameInBytes = buf.ReadInt32();
+            m_currLevel = (Level) buf.ReadInt32();
+            m_cameraPosition = buf.ReadStruct<Vector3>();
+            m_millisecondsPerGameMinute = buf.ReadInt32();
+            m_lastClockTick = buf.ReadUInt32();
+            m_gameClockHours = buf.ReadByte();
             if (!p.IsDE) buf.Align4();
-            GameClockMinutes = buf.ReadByte();
+            m_gameClockMinutes = buf.ReadByte();
             if (!p.IsDE) buf.Align4();
-            CurrPadMode = buf.ReadInt16();
+            m_currPadMode = buf.ReadInt16();
             if (!p.IsDE) buf.Align4();
-            TimeInMilliseconds = buf.ReadUInt32();
-            TimeScale = buf.ReadFloat();
-            TimeStep = buf.ReadFloat();
-            TimeStepNonClipped = buf.ReadFloat();
-            FrameCounter = buf.ReadUInt32();
-            TimeStep2 = buf.ReadFloat();
-            FramesPerUpdate = buf.ReadFloat();
-            TimeScale2 = buf.ReadFloat();
-            OldWeatherType = (WeatherType) buf.ReadInt16();
+            m_timeInMilliseconds = buf.ReadUInt32();
+            m_timeScale = buf.ReadFloat();
+            m_timeStep = buf.ReadFloat();
+            m_timeStepNonClipped = buf.ReadFloat();
+            m_frameCounter = buf.ReadUInt32();
+            m_timeStep2 = buf.ReadFloat();
+            m_framesPerUpdate = buf.ReadFloat();
+            m_timeScale2 = buf.ReadFloat();
+            m_oldWeatherType = (WeatherType) buf.ReadInt16();
             if (!p.IsDE) buf.Align4();
-            NewWeatherType = (WeatherType) buf.ReadInt16();
+            m_newWeatherType = (WeatherType) buf.ReadInt16();
             if (!p.IsDE) buf.Align4();
-            ForcedWeatherType = (WeatherType) buf.ReadInt16();
+            m_forcedWeatherType = (WeatherType) buf.ReadInt16();
             if (!p.IsDE) buf.Align4();
-            WeatherInterpolation = buf.ReadFloat();
+            m_weatherInterpolationValue = buf.ReadFloat();
             if (p.IsPS2)
             {
-                MusicVolume = buf.ReadInt32();
-                SfxVolume = buf.ReadInt32();
+                m_prefsMusicVolume = buf.ReadInt32();
+                m_prefsSfxVolume = buf.ReadInt32();
                 if (!p.IsPS2AU)
                 {
-                    CurrPadMode = buf.ReadInt16();  // duplicate of CurrPadMode
+                    m_currPadMode = buf.ReadInt16();  // duplicate of m_currPadMode
                     buf.Align4();
                 }
-                UseVibration = buf.ReadBool();
+                m_prefsUseVibration = buf.ReadBool();
                 buf.Align4();
-                UseMono = buf.ReadBool();
+                m_prefsStereoMono = buf.ReadBool();
                 buf.Align4();
-                RadioStation = (RadioStation) buf.ReadByte();
+                m_prefsRadioStation = (RadioStation) buf.ReadByte();
                 buf.Align4();
-                Brightness = buf.ReadInt32();
+                m_prefsBrightness = buf.ReadInt32();
                 if (!p.IsPS2AU)
                 {
-                    Trails = buf.ReadBool();        // duplicate of BlurOn
+                    m_blurOn = buf.ReadBool();        // duplicate of BlurOn
                     buf.Align4();
                 }
-                ShowSubtitles = buf.ReadBool();
+                m_prefsShowSubtitles = buf.ReadBool();
                 buf.Align4();
-                Language = (Language) buf.ReadInt32();
-                UseWideScreen = buf.ReadBool();
+                m_prefsLanguage = (Language) buf.ReadInt32();
+                m_prefsUseWideScreen = buf.ReadBool();
                 buf.Align4();
-                CurrPadMode = buf.ReadInt16();      // duplicate of CurrPadMode
+                m_currPadMode = buf.ReadInt16();      // duplicate of m_currPadMode
                 buf.Align4();
-                Trails = buf.ReadBool();
+                m_blurOn = buf.ReadBool();
                 buf.Align4();
             }
-            CompileDateAndTime = buf.ReadStruct<Date>();
-            WeatherTypeInList = buf.ReadInt32();
+            m_compileDateAndTime = buf.ReadStruct<Date>();
+            m_weatherTypeInList = buf.ReadInt32();
             if (p.IsDE)
             {
-                CameraModeInCar = (CameraMode) buf.ReadInt32();
-                CameraModeOnFoot = (CameraMode) buf.ReadInt32();
+                m_cameraCarZoomIndicator = (CameraMode) buf.ReadInt32();
+                m_cameraPedZoomIndicator = (CameraMode) buf.ReadInt32();
             }
             else
             {
                 // TODO: param to toggle float or int read
-                CameraModeInCar = (CameraMode) (int) buf.ReadFloat();
-                CameraModeOnFoot = (CameraMode) (int) buf.ReadFloat();
+                m_cameraCarZoomIndicator = (CameraMode) (int) buf.ReadFloat();
+                m_cameraPedZoomIndicator = (CameraMode) (int) buf.ReadFloat();
             }
             if (p.IsMobile || p.IsDE)
             {
-                IsQuickSave = (QuickSaveState) buf.ReadInt32();
+                m_isQuickSave = (QuickSaveState) buf.ReadInt32();
             }
             if (p.IsDE)
             {
                 _ = buf.ReadBytes(3);   // unused
-                CheatedFlag = buf.ReadBool();
+                m_cheatedFlag = buf.ReadBool();
             }
 
             Debug.Assert(buf.Offset == GetSize(p));
@@ -654,95 +611,95 @@ namespace GTASaveData.GTA3
 
             if (p.IsDE)
             {
-                int len = Math.Min(LastMissionPassedName.Length, 7) + 1;
+                int len = Math.Min(m_lastMissionPassedName.Length, 7) + 1;
                 buf.Write(len);
-                buf.Write(LastMissionPassedName, len);
+                buf.Write(m_lastMissionPassedName, len);
             }
             else
             {
-                if (!p.IsPS2) buf.Write($"{LastMissionPassedName}\0", p.LastMissionPassedNameLength, unicode: true, zeroTerminate: false);
-                if (p.IsPC || p.IsXbox) buf.Write(TimeStamp);
+                if (!p.IsPS2) buf.Write($"{m_lastMissionPassedName}\0", p.LastMissionPassedNameLength, unicode: true, zeroTerminate: false);
+                if (p.IsPC || p.IsXbox) buf.Write(m_timeStamp);
             }
-            buf.Write(SizeOfGameInBytes);
-            buf.Write((int) CurrentLevel);
-            buf.Write(CameraPosition);
-            buf.Write(MillisecondsPerGameMinute);
-            buf.Write(LastClockTick);
-            buf.Write(GameClockHours);
+            buf.Write(m_sizeOfGameInBytes);
+            buf.Write((int) m_currLevel);
+            buf.Write(m_cameraPosition);
+            buf.Write(m_millisecondsPerGameMinute);
+            buf.Write(m_lastClockTick);
+            buf.Write(m_gameClockHours);
             if (!p.IsDE) buf.Align4();
-            buf.Write(GameClockMinutes);
+            buf.Write(m_gameClockMinutes);
             if (!p.IsDE) buf.Align4();
-            buf.Write(CurrPadMode);
+            buf.Write(m_currPadMode);
             if (!p.IsDE) buf.Align4();
-            buf.Write(TimeInMilliseconds);
-            buf.Write(TimeScale);
-            buf.Write(TimeStep);
-            buf.Write(TimeStepNonClipped);
-            buf.Write(FrameCounter);
-            buf.Write(TimeStep2);
-            buf.Write(FramesPerUpdate);
-            buf.Write(TimeScale2);
-            buf.Write((short) OldWeatherType);
+            buf.Write(m_timeInMilliseconds);
+            buf.Write(m_timeScale);
+            buf.Write(m_timeStep);
+            buf.Write(m_timeStepNonClipped);
+            buf.Write(m_frameCounter);
+            buf.Write(m_timeStep2);
+            buf.Write(m_framesPerUpdate);
+            buf.Write(m_timeScale2);
+            buf.Write((short) m_oldWeatherType);
             if (!p.IsDE) buf.Align4();
-            buf.Write((short) NewWeatherType);
+            buf.Write((short) m_newWeatherType);
             if (!p.IsDE) buf.Align4();
-            buf.Write((short) ForcedWeatherType);
+            buf.Write((short) m_forcedWeatherType);
             if (!p.IsDE) buf.Align4();
-            buf.Write(WeatherInterpolation);
+            buf.Write(m_weatherInterpolationValue);
             if (p.IsPS2)
             {
-                buf.Write(MusicVolume);
-                buf.Write(SfxVolume);
+                buf.Write(m_prefsMusicVolume);
+                buf.Write(m_prefsSfxVolume);
                 if (!p.IsPS2AU)
                 {
-                    buf.Write(CurrPadMode);
+                    buf.Write(m_currPadMode);
                     buf.Align4();
                 }
-                buf.Write(UseVibration);
+                buf.Write(m_prefsUseVibration);
                 buf.Align4();
-                buf.Write(UseMono);
+                buf.Write(m_prefsStereoMono);
                 buf.Align4();
-                buf.Write((byte) RadioStation);
+                buf.Write((byte) m_prefsRadioStation);
                 buf.Align4();
-                buf.Write(Brightness);
+                buf.Write(m_prefsBrightness);
                 if (!p.IsPS2AU)
                 {
-                    buf.Write(Trails);
+                    buf.Write(m_blurOn);
                     buf.Align4();
                 }
-                buf.Write(ShowSubtitles);
+                buf.Write(m_prefsShowSubtitles);
                 buf.Align4();
-                buf.Write((int) Language);
-                buf.Write(UseWideScreen);
+                buf.Write((int) m_prefsLanguage);
+                buf.Write(m_prefsUseWideScreen);
                 buf.Align4();
-                buf.Write(CurrPadMode);
+                buf.Write(m_currPadMode);
                 buf.Align4();
-                buf.Write(Trails);
+                buf.Write(m_blurOn);
                 buf.Align4();
             }
-            buf.Write(CompileDateAndTime.Second);
-            buf.Write(CompileDateAndTime.Minute);
-            buf.Write(CompileDateAndTime.Hour);
-            buf.Write(CompileDateAndTime.Day);
-            buf.Write(CompileDateAndTime.Month);
-            buf.Write(CompileDateAndTime.Year);
-            buf.Write(WeatherTypeInList);
+            buf.Write(m_compileDateAndTime.Second);
+            buf.Write(m_compileDateAndTime.Minute);
+            buf.Write(m_compileDateAndTime.Hour);
+            buf.Write(m_compileDateAndTime.Day);
+            buf.Write(m_compileDateAndTime.Month);
+            buf.Write(m_compileDateAndTime.Year);
+            buf.Write(m_weatherTypeInList);
             if (p.IsDE)
             {
-                buf.Write((int) CameraModeInCar);
-                buf.Write((int) CameraModeOnFoot);
+                buf.Write((int) m_cameraCarZoomIndicator);
+                buf.Write((int) m_cameraPedZoomIndicator);
             }
             else
             {
-                buf.Write((float) CameraModeInCar);     // stored as a float for some reason
-                buf.Write((float) CameraModeOnFoot);    // stored as a float for some reason
+                buf.Write((float) m_cameraCarZoomIndicator);     // stored as a float for some reason
+                buf.Write((float) m_cameraPedZoomIndicator);    // stored as a float for some reason
             }
-            if (p.IsMobile || p.IsDE) buf.Write((int) IsQuickSave);
+            if (p.IsMobile || p.IsDE) buf.Write((int) m_isQuickSave);
             if (p.IsDE)
             {
                 buf.Write((short) 0);
                 buf.Write((byte) 0);
-                buf.Write(CheatedFlag);
+                buf.Write(m_cheatedFlag);
             }
 
             Debug.Assert(buf.Offset == SizeOf<SimpleVariables>(p));
@@ -755,7 +712,7 @@ namespace GTASaveData.GTA3
 
             if (p.IsDE)
             {
-                return 0x7A + Math.Min(LastMissionPassedName.Length, 7) + 1;
+                return 0x7A + Math.Min(m_lastMissionPassedName.Length, 7) + 1;
             }
 
             if (p.IsPS2AU) return 0xA8;
@@ -764,62 +721,6 @@ namespace GTASaveData.GTA3
             if (p.IsPC || p.IsXbox) return 0xBC;
 
             throw SizeNotDefined(p);
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as SimpleVariables);
-        }
-
-        public bool Equals(SimpleVariables other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return LastMissionPassedName.Equals(other.LastMissionPassedName)
-                && TimeStamp.Equals(other.TimeStamp)
-                && SizeOfGameInBytes.Equals(other.SizeOfGameInBytes)
-                && CurrentLevel.Equals(other.CurrentLevel)
-                && CameraPosition.Equals(other.CameraPosition)
-                && MillisecondsPerGameMinute.Equals(other.MillisecondsPerGameMinute)
-                && LastClockTick.Equals(other.LastClockTick)
-                && GameClockHours.Equals(other.GameClockHours)
-                && GameClockMinutes.Equals(other.GameClockMinutes)
-                && CurrPadMode.Equals(other.CurrPadMode)
-                && TimeInMilliseconds.Equals(other.TimeInMilliseconds)
-                && TimeScale.Equals(other.TimeScale)
-                && TimeStep.Equals(other.TimeStep)
-                && TimeStepNonClipped.Equals(other.TimeStepNonClipped)
-                && FrameCounter.Equals(other.FrameCounter)
-                && TimeStep2.Equals(other.TimeStep2)
-                && FramesPerUpdate.Equals(other.FramesPerUpdate)
-                && TimeScale2.Equals(other.TimeScale2)
-                && OldWeatherType.Equals(other.OldWeatherType)
-                && NewWeatherType.Equals(other.NewWeatherType)
-                && ForcedWeatherType.Equals(other.ForcedWeatherType)
-                && WeatherInterpolation.Equals(other.WeatherInterpolation)
-                && MusicVolume.Equals(other.MusicVolume)
-                && SfxVolume.Equals(other.SfxVolume)
-                && UseVibration.Equals(other.UseVibration)
-                && UseMono.Equals(other.UseMono)
-                && RadioStation.Equals(other.RadioStation)
-                && Brightness.Equals(other.Brightness)
-                && ShowSubtitles.Equals(other.ShowSubtitles)
-                && Language.Equals(other.Language)
-                && UseWideScreen.Equals(other.UseWideScreen)
-                && Trails.Equals(other.Trails)
-                && CompileDateAndTime.Equals(other.CompileDateAndTime)
-                && WeatherTypeInList.Equals(other.WeatherTypeInList)
-                && CameraModeInCar.Equals(other.CameraModeInCar)
-                && CameraModeOnFoot.Equals(other.CameraModeOnFoot)
-                && IsQuickSave.Equals(other.IsQuickSave);
-        }
-
-        public SimpleVariables DeepClone()
-        {
-            return new SimpleVariables(this);
         }
     }
 }

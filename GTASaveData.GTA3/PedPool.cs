@@ -1,15 +1,14 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Linq;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.GTA3
 {
     /// <summary>
     /// the data block in GTA3 saves that contains the player peds.
     /// </summary>
-    public class PedPool : SaveDataObject,
-        IEquatable<PedPool>, IDeepClonable<PedPool>
+    [SaveData]
+    public partial class PedPool : SaveDataObject
     {
         private ObservableArray<PlayerPed> m_playerPeds;
 
@@ -32,11 +31,6 @@ namespace GTASaveData.GTA3
             {
                 new PlayerPed()
             };
-        }
-
-        public PedPool(PedPool other)
-        {
-            PlayerPeds = ArrayHelper.DeepClone(other.PlayerPeds);
         }
 
         /// <summary>
@@ -183,26 +177,6 @@ namespace GTASaveData.GTA3
             }
 
             return sizeof(int) + size;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as PedPool);
-        }
-
-        public bool Equals(PedPool other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return PlayerPeds.SequenceEqual(other.PlayerPeds);
-        }
-
-        public PedPool DeepClone()
-        {
-            return new PedPool(this);
         }
     }
 }

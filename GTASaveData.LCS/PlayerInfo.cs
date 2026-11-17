@@ -1,13 +1,13 @@
-﻿using System;
+﻿using GTASaveData.Interfaces;
+using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.LCS
 {
-    public class PlayerInfo : SaveDataObject,
-        IEquatable<PlayerInfo>, IDeepClonable<PlayerInfo>
+    [SaveData]
+    public partial class PlayerInfo : SaveDataObject
     {
         public const int MaxPlayerNameLength = 35;
 
@@ -166,31 +166,6 @@ namespace GTASaveData.LCS
             PspUnknownData = new byte[74];
         }
 
-        public PlayerInfo(PlayerInfo other)
-        {
-            Money = other.Money;
-            WastedBustedState = other.WastedBustedState;
-            WastedBustedTime = other.WastedBustedTime;
-            TrafficMultiplier = other.TrafficMultiplier;
-            RoadDensity = other.RoadDensity;
-            CarDensity = other.CarDensity;
-            PackagesTotal = other.PackagesTotal;
-            UnknownData = other.UnknownData.ToArray();
-            PspUnknownData = other.PspUnknownData.ToArray();
-            UnknownState = other.UnknownState;
-            UnknownFlag = other.UnknownFlag;
-            MoneyOnScreen = other.MoneyOnScreen;
-            PackagesCollected = other.PackagesCollected;
-            MaxHealth = other.MaxHealth;
-            MaxArmor = other.MaxArmor;
-            InfiniteSprint = other.InfiniteSprint;
-            FastReload = other.FastReload;
-            FireProof = other.FireProof;
-            GetOutOfJailFree = other.GetOutOfJailFree;
-            GetOutOfHospitalFree = other.GetOutOfHospitalFree;
-            PlayerName = other.PlayerName;
-        }
-
         protected override void ReadData(DataBuffer buf, SerializationParams p)
         {
             LCSSaveParams param = p as LCSSaveParams;
@@ -337,46 +312,6 @@ namespace GTASaveData.LCS
             if (param.IsPS2) return 0x190;
             if (param.IsMobile) return 0xA8;
             throw SizeNotDefined(param);
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as PlayerInfo);
-        }
-
-        public bool Equals(PlayerInfo other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return Money.Equals(other.Money)
-                && WastedBustedState.Equals(other.WastedBustedState)
-                && WastedBustedTime.Equals(other.WastedBustedTime)
-                && TrafficMultiplier.Equals(other.TrafficMultiplier)
-                && RoadDensity.Equals(other.RoadDensity)
-                && CarDensity.Equals(other.CarDensity)
-                && PackagesTotal.Equals(other.PackagesTotal)
-                && UnknownData.SequenceEqual(other.UnknownData)
-                && PspUnknownData.SequenceEqual(other.PspUnknownData)
-                && UnknownState.Equals(other.UnknownState)
-                && UnknownFlag.Equals(other.UnknownFlag)
-                && MoneyOnScreen.Equals(other.MoneyOnScreen)
-                && PackagesCollected.Equals(other.PackagesCollected)
-                && MaxHealth.Equals(other.MaxHealth)
-                && MaxArmor.Equals(other.MaxArmor)
-                && InfiniteSprint.Equals(other.InfiniteSprint)
-                && FastReload.Equals(other.FastReload)
-                && FireProof.Equals(other.FireProof)
-                && GetOutOfJailFree.Equals(other.GetOutOfJailFree)
-                && GetOutOfHospitalFree.Equals(other.GetOutOfHospitalFree)
-                && PlayerName.Equals(other.PlayerName);
-        }
-
-        public PlayerInfo DeepClone()
-        {
-            return new PlayerInfo(this);
         }
     }
 

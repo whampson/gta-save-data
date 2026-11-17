@@ -2,13 +2,12 @@
 using System.Diagnostics;
 using System.Drawing;
 using System.Numerics;
-using GTASaveData.Interfaces;
 
 #pragma warning disable CS0618 // Type or member is obsolete
 namespace GTASaveData.GTA3
 {
-    public class ParticleObject : SaveDataObject,
-        IEquatable<ParticleObject>, IDeepClonable<ParticleObject>
+    [SaveData]
+    public partial class ParticleObject : SaveDataObject
     {
         private Vector3 m_position;
         private uint m_nextParticleObjectPointer;
@@ -147,28 +146,6 @@ namespace GTASaveData.GTA3
             Target = new Vector3();
         }
 
-        public ParticleObject(ParticleObject other)
-        {
-            Position = other.Position;
-            NextParticleObjectPointer = other.NextParticleObjectPointer;
-            PrevParticleObjectPointer = other.PrevParticleObjectPointer;
-            ParticlePointer = other.ParticlePointer;
-            Timer = other.Timer;
-            Type = other.Type;
-            ParticleType = other.ParticleType;
-            NumEffectCycles = other.NumEffectCycles;
-            SkipFrames = other.SkipFrames;
-            FrameCounter = other.FrameCounter;
-            State = other.State;
-            Target = other.Target;
-            Spread = other.Spread;
-            Size = other.Size;
-            Color = other.Color;
-            DestroyWhenFar = other.DestroyWhenFar;
-            CreationChance = other.CreationChance;
-            Unknown = other.Unknown;
-        }
-
         public Color GetColor()
         {
             uint rgb = Color & (0xFFFFFF00 >> 8);
@@ -261,43 +238,6 @@ namespace GTASaveData.GTA3
             if (p.IsPS2) return 0xA0;
 
             return 0x88;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as ParticleObject);
-        }
-
-        public bool Equals(ParticleObject other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return Position.Equals(other.Position)
-                && NextParticleObjectPointer.Equals(other.NextParticleObjectPointer)
-                && PrevParticleObjectPointer.Equals(other.PrevParticleObjectPointer)
-                && ParticlePointer.Equals(other.ParticlePointer)
-                && Timer.Equals(other.Timer)
-                && Type.Equals(other.Type)
-                && ParticleType.Equals(other.ParticleType)
-                && NumEffectCycles.Equals(other.NumEffectCycles)
-                && SkipFrames.Equals(other.SkipFrames)
-                && FrameCounter.Equals(other.FrameCounter)
-                && State.Equals(other.State)
-                && Target.Equals(other.Target)
-                && Spread.Equals(other.Spread)
-                && Size.Equals(other.Size)
-                && Color.Equals(other.Color)
-                && DestroyWhenFar.Equals(other.DestroyWhenFar)
-                && CreationChance.Equals(other.CreationChance)
-                && Unknown.Equals(other.Unknown);
-        }
-
-        public ParticleObject DeepClone()
-        {
-            return new ParticleObject(this);
         }
     }
 

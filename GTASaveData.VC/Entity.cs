@@ -1,12 +1,15 @@
-﻿using System;
+﻿using GTASaveData.Types;
+using System;
 using System.Numerics;
-using GTASaveData.Types;
 
 namespace GTASaveData.VC
 {
-    public abstract class Entity : SaveDataObject
+    [SaveData]
+    public abstract partial class Entity : SaveDataObject
     {
+        [SaveDataCompare(nameof(Matrix.Compress))]
         private Matrix m_matrix;
+
         private EntityType m_entityType;
         private EntityStatus m_entityStatus;
         private EntityFlags m_entityFlags;
@@ -34,21 +37,13 @@ namespace GTASaveData.VC
             get { return m_matrix; }
             set { m_matrix = value; OnPropertyChanged(); }
         }
-        
+
         public Entity()
         {
             EntityType = EntityType.None;
             EntityStatus = EntityStatus.Abandoned;
             EntityFlags = EntityFlags.IsVisible;
             Matrix = Matrix.Identity;
-        }
-
-        public Entity(Entity other)
-        {
-            EntityType = other.EntityType;
-            EntityStatus = other.EntityStatus;
-            EntityFlags = other.EntityFlags;
-            Matrix = new Matrix(other.Matrix);
         }
 
         public Vector3 Position
@@ -150,7 +145,7 @@ namespace GTASaveData.VC
         IsStuck = (1L << 13),
         IsInSafePosition = (1L << 14),
         UseCollisionRecords = (1L << 15),
-        
+
         WasPostponed = (1L << 16),
         ExplosionProof = (1L << 17),
         IsVisible = (1L << 18),
@@ -159,7 +154,7 @@ namespace GTASaveData.VC
         HasBlip = (1L << 21),
         IsBigBuilding = (1L << 22),
         IsStreamBigBuilding = (1L << 23),
-        
+
         RenderDamaged = (1L << 24),
         BulletProof = (1L << 25),
         FireProof = (1L << 26),

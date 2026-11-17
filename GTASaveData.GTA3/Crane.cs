@@ -1,12 +1,11 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Numerics;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.GTA3
 {
-    public class Crane : SaveDataObject,
-        IEquatable<Crane>, IDeepClonable<Crane>
+    [SaveData]
+    public partial class Crane : SaveDataObject
     {
         private uint m_handle;
         private uint m_hookHandle;
@@ -227,40 +226,6 @@ namespace GTASaveData.GTA3
             HookVelocity = new Vector2();
         }
 
-        public Crane(Crane other)
-        {
-            Handle = other.Handle;
-            HookHandle = other.HookHandle;
-            AudioHandle = other.AudioHandle;
-            PickupX1 = other.PickupX1;
-            PickupX2 = other.PickupX2;
-            PickupY1 = other.PickupY1;
-            PickupY2 = other.PickupY2;
-            DropoffTarget = other.DropoffTarget;
-            DropoffHeading = other.DropoffHeading;
-            PickupAngle = other.PickupAngle;
-            DropoffAngle = other.DropoffAngle;
-            PickupDistance = other.PickupDistance;
-            DropoffDistance = other.DropoffDistance;
-            PickupHeight = other.PickupHeight;
-            DropoffHeight = other.DropoffHeight;
-            HookAngle = other.HookAngle;
-            HookDistance = other.HookDistance;
-            HookHeight = other.HookHeight;
-            HookInitialPosition = other.HookInitialPosition;
-            HookCurrentPosition = other.HookCurrentPosition;
-            HookVelocity = other.HookVelocity;
-            VehiclePickedUpHandle = other.VehiclePickedUpHandle;
-            TimeForNextCheck = other.TimeForNextCheck;
-            Status = other.Status;
-            State = other.State;
-            VehiclesCollected = other.VehiclesCollected;
-            IsCrusher = other.IsCrusher;
-            IsMilitaryCrane = other.IsMilitaryCrane;
-            WasMilitaryCrane = other.WasMilitaryCrane;
-            IsTop = other.IsTop;
-        }
-
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             Handle = buf.ReadUInt32();
@@ -338,55 +303,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 0x80;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as Crane);
-        }
-
-        public bool Equals(Crane other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return Handle.Equals(other.Handle)
-                && HookHandle.Equals(other.HookHandle)
-                && AudioHandle.Equals(other.AudioHandle)
-                && PickupX1.Equals(other.PickupX1)
-                && PickupX2.Equals(other.PickupX2)
-                && PickupY1.Equals(other.PickupY1)
-                && PickupY2.Equals(other.PickupY2)
-                && DropoffTarget.Equals(other.DropoffTarget)
-                && DropoffHeading.Equals(other.DropoffHeading)
-                && PickupAngle.Equals(other.PickupAngle)
-                && DropoffAngle.Equals(other.DropoffAngle)
-                && PickupDistance.Equals(other.PickupDistance)
-                && DropoffDistance.Equals(other.DropoffDistance)
-                && PickupHeight.Equals(other.PickupHeight)
-                && DropoffHeight.Equals(other.DropoffHeight)
-                && HookAngle.Equals(other.HookAngle)
-                && HookDistance.Equals(other.HookDistance)
-                && HookHeight.Equals(other.HookHeight)
-                && HookInitialPosition.Equals(other.HookInitialPosition)
-                && HookCurrentPosition.Equals(other.HookCurrentPosition)
-                && HookVelocity.Equals(other.HookVelocity)
-                && VehiclePickedUpHandle.Equals(other.VehiclePickedUpHandle)
-                && TimeForNextCheck.Equals(other.TimeForNextCheck)
-                && Status.Equals(other.Status)
-                && State.Equals(other.State)
-                && VehiclesCollected.Equals(other.VehiclesCollected)
-                && IsCrusher.Equals(other.IsCrusher)
-                && IsMilitaryCrane.Equals(other.IsMilitaryCrane)
-                && WasMilitaryCrane.Equals(other.WasMilitaryCrane)
-                && IsTop.Equals(other.IsTop);
-        }
-
-        public Crane DeepClone()
-        {
-            return new Crane(this);
         }
     }
 }

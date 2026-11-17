@@ -1,17 +1,19 @@
 ﻿using System;
 using System.Diagnostics;
 using GTASaveData.Types;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.GTA3
 {
-    public class PhysicalObject : Entity,
-        IEquatable<PhysicalObject>, IDeepClonable<PhysicalObject>
+    [SaveData]
+    public partial class PhysicalObject : Entity
     {
         private short m_modelIndex;
         private int m_handle;
         private float m_uprootLimit;
+
+        [SaveDataCompare(nameof(Matrix.Compress))]
         private Matrix m_objectMatrix;
+
         private ObjectCreatedBy m_createdBy;
         private bool m_isPickup;
         private bool m_isPickupInShop;
@@ -127,27 +129,6 @@ namespace GTASaveData.GTA3
             EntityType = EntityType.Object;
         }
 
-        public PhysicalObject(PhysicalObject other)
-            : base(other)
-        {
-            ModelIndex = other.ModelIndex;
-            Handle = other.Handle;
-            UprootLimit = other.UprootLimit;
-            ObjectMatrix = new Matrix(other.ObjectMatrix);
-            CreatedBy = other.CreatedBy;
-            IsPickup = other.IsPickup;
-            IsPickupInShop = other.IsPickupInShop;
-            IsPickupOutOfStock = other.IsPickupOutOfStock;
-            IsGlassCracked = other.IsGlassCracked;
-            IsGlassBroken = other.IsGlassBroken;
-            HasBeenDamaged = other.HasBeenDamaged;
-            UseCarColors = other.UseCarColors;
-            CollisionDamageMultiplier = other.CollisionDamageMultiplier;
-            CollisionDamageEffect = other.CollisionDamageEffect;
-            SpecialCollisionResponseCases = other.SpecialCollisionResponseCases;
-            EndOfLifeTime = other.EndOfLifeTime;
-        }
-
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             GTA3SaveParams p = (GTA3SaveParams) prm;
@@ -211,44 +192,6 @@ namespace GTASaveData.GTA3
             if (p.IsPS2 && !p.IsPS2JP) return 0x4C;
             if (p.IsiOS) return 0x52;
             return 0x54;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as PhysicalObject);
-        }
-
-        public bool Equals(PhysicalObject other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return ModelIndex.Equals(other.ModelIndex)
-                && Handle.Equals(other.Handle)
-                && Position.Equals(other.Position)
-                && UprootLimit.Equals(other.UprootLimit)
-                && CreatedBy.Equals(other.CreatedBy)
-                && IsPickup.Equals(other.IsPickup)
-                && IsPickupInShop.Equals(other.IsPickupInShop)
-                && IsPickupOutOfStock.Equals(other.IsPickupOutOfStock)
-                && IsGlassCracked.Equals(other.IsGlassCracked)
-                && IsGlassBroken.Equals(other.IsGlassBroken)
-                && HasBeenDamaged.Equals(other.HasBeenDamaged)
-                && UseCarColors.Equals(other.UseCarColors)
-                && CollisionDamageMultiplier.Equals(other.CollisionDamageMultiplier)
-                && CollisionDamageEffect.Equals(other.CollisionDamageEffect)
-                && SpecialCollisionResponseCases.Equals(other.SpecialCollisionResponseCases)
-                && EndOfLifeTime.Equals(other.EndOfLifeTime)
-                && EntityType.Equals(other.EntityType)
-                && EntityStatus.Equals(other.EntityStatus)
-                && EntityFlags.Equals(other.EntityFlags);
-        }
-
-        public PhysicalObject DeepClone()
-        {
-            return new PhysicalObject(this);
         }
     }
 

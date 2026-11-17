@@ -1,6 +1,6 @@
 using System.ComponentModel;
 
-﻿namespace GTASaveData.LCS
+namespace GTASaveData.LCS
 {
     /// <summary>
     /// Identifies the mission script (main.scm) that produced a save, as recorded

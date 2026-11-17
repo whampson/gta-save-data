@@ -2,14 +2,12 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
-using GTASaveData.Interfaces;
 using GTASaveData.Helpers;
 
 namespace GTASaveData.GTA3
 {
-    public class CarGeneratorData : SaveDataObject,
-        IEquatable<CarGeneratorData>, IDeepClonable<CarGeneratorData>,
+    [SaveData]
+    public partial class CarGeneratorData : SaveDataObject,
         IEnumerable<CarGenerator>
     {
         public const int MaxNumCarGenerators = 160;
@@ -58,15 +56,6 @@ namespace GTASaveData.GTA3
             CarGenerators = ArrayHelper.CreateArray<CarGenerator>(MaxNumCarGenerators);
         }
 
-        public CarGeneratorData(CarGeneratorData other)
-        {
-            NumberOfCarGenerators = other.NumberOfCarGenerators;
-            NumberOfEnabledCarGenerators = other.NumberOfEnabledCarGenerators;
-            ProcessCounter = other.ProcessCounter;
-            GenerateEvenIfPlayerIsCloseCounter = other.GenerateEvenIfPlayerIsCloseCounter;
-            CarGenerators = ArrayHelper.DeepClone(other.CarGenerators);
-        }
-
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             int size = SaveHelper.ReadBlockHeader(buf, out string tag);
@@ -106,30 +95,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 0x2D1C;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as CarGeneratorData);
-        }
-
-        public bool Equals(CarGeneratorData other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return NumberOfCarGenerators.Equals(other.NumberOfCarGenerators)
-                && NumberOfEnabledCarGenerators.Equals(other.NumberOfEnabledCarGenerators)
-                && ProcessCounter.Equals(other.ProcessCounter)
-                && GenerateEvenIfPlayerIsCloseCounter.Equals(other.GenerateEvenIfPlayerIsCloseCounter)
-                && CarGenerators.SequenceEqual(other.CarGenerators);
-        }
-
-        public CarGeneratorData DeepClone()
-        {
-            return new CarGeneratorData(this);
         }
 
         public IEnumerator<CarGenerator> GetEnumerator()

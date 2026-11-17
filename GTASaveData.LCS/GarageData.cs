@@ -12,8 +12,8 @@ using System.Linq;
 namespace GTASaveData.LCS
 {
     [JsonObject]
-    public class GarageData : SaveDataObject,
-        IEquatable<GarageData>, IDeepClonable<GarageData>,
+    [SaveData]
+    public partial class GarageData : SaveDataObject,
         IEnumerable<Garage>
     {
         public const int NumStoredCars = 48;
@@ -162,23 +162,6 @@ namespace GTASaveData.LCS
             Garages = ArrayHelper.CreateArray<Garage>(MaxNumGarages);
         }
 
-        public GarageData(GarageData other)
-        {
-            NumGarages = other.NumGarages;
-            FreeBombs = other.FreeBombs;
-            FreeResprays = other.FreeResprays;
-            CarsCollected = other.CarsCollected;
-            BankVansCollected = other.BankVansCollected;
-            PoliceCarsCollected = other.PoliceCarsCollected;
-            CarTypesCollected = other.CarTypesCollected;
-            CarTypesCollected2 = other.CarTypesCollected2;
-            CarTypesCollected3 = other.CarTypesCollected3;
-            CarTypesCollected4 = other.CarTypesCollected4;
-            TimeHelpMessageLastShown = other.TimeHelpMessageLastShown;
-            CarsInSafeHouse = ArrayHelper.DeepClone(other.CarsInSafeHouse);
-            Garages = ArrayHelper.DeepClone(other.Garages);
-        }
-
         protected override void ReadData(DataBuffer buf, SerializationParams p)
         {
             LCSSaveParams param = p as LCSSaveParams;
@@ -232,38 +215,6 @@ namespace GTASaveData.LCS
             if (param.IsPS2) return 0x29C4;
             if (param.IsPSP || param.IsMobile) return 0x25C4;
             throw SizeNotDefined(param);
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as GarageData);
-        }
-
-        public bool Equals(GarageData other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return NumGarages.Equals(other.NumGarages)
-                && FreeBombs.Equals(other.FreeBombs)
-                && FreeResprays.Equals(other.FreeResprays)
-                && CarsCollected.Equals(other.CarsCollected)
-                && BankVansCollected.Equals(other.BankVansCollected)
-                && PoliceCarsCollected.Equals(other.PoliceCarsCollected)
-                && CarTypesCollected.Equals(other.CarTypesCollected)
-                && CarTypesCollected2.Equals(other.CarTypesCollected2)
-                && CarTypesCollected3.Equals(other.CarTypesCollected3)
-                && CarTypesCollected4.Equals(other.CarTypesCollected4)
-                && TimeHelpMessageLastShown.Equals(other.TimeHelpMessageLastShown)
-                && CarsInSafeHouse.SequenceEqual(other.CarsInSafeHouse)
-                && Garages.SequenceEqual(other.Garages);
-        }
-
-        public GarageData DeepClone()
-        {
-            return new GarageData(this);
         }
 
         public IEnumerator<Garage> GetEnumerator()

@@ -8,8 +8,8 @@ using System.Linq;
 
 namespace GTASaveData.VCS
 {
-    public class RunningScript : SaveDataObject,
-        IEquatable<RunningScript>, IDeepClonable<RunningScript>
+    [SaveData]
+    public partial class RunningScript : SaveDataObject
     {
         public const int MaxNameLength = 8;
         public const int MaxStackDepth = 16;
@@ -157,29 +157,6 @@ namespace GTASaveData.VCS
             m_localVariables = ArrayHelper.CreateArray<int>(NumLocalVariables);
         }
 
-        public RunningScript(RunningScript other)
-        {
-            NextScriptPointer = other.NextScriptPointer;
-            PrevScriptPointer = other.PrevScriptPointer;
-            Id = other.Id;
-            Field10h = other.Field10h;
-            InstructionPointer = other.InstructionPointer;
-            Stack = ArrayHelper.DeepClone(other.Stack);
-            StackPointer = other.StackPointer;
-            Locals = ArrayHelper.DeepClone(other.Locals);
-            TimerA = other.TimerA;
-            TimerB = other.TimerB;
-            Field1FCh = other.Field1FCh;
-            WakeTime = other.WakeTime;
-            Field204h = other.Field204h;
-            Field208h = other.Field208h;
-            Field20Ch = other.Field20Ch;
-            Field20Dh = other.Field20Dh;
-            Field20Eh = other.Field20Eh;
-            Name = other.Name;
-            Field217h = other.Field217h;
-        }
-
         public void PushStack(int value)
         {
             if (StackPointer + 1 >= Stack.Count)
@@ -271,44 +248,6 @@ namespace GTASaveData.VCS
         protected override int GetSize(SerializationParams p)
         {
             return 0x218;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as RunningScript);
-        }
-
-        public bool Equals(RunningScript other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return NextScriptPointer.Equals(other.NextScriptPointer)
-                && PrevScriptPointer.Equals(other.PrevScriptPointer)
-                && Id.Equals(other.Id)
-                && Field10h.Equals(other.Field10h)
-                && InstructionPointer.Equals(other.InstructionPointer)
-                && Stack.SequenceEqual(other.Stack)
-                && StackPointer.Equals(other.StackPointer)
-                && Locals.SequenceEqual(other.Locals)
-                && TimerA.Equals(other.TimerA)
-                && TimerB.Equals(other.TimerB)
-                && Field1FCh.Equals(other.Field1FCh)
-                && WakeTime.Equals(other.WakeTime)
-                && Field204h.Equals(other.Field204h)
-                && Field208h.Equals(other.Field208h)
-                && Field20Ch.Equals(other.Field20Ch)
-                && Field20Dh.Equals(other.Field20Dh)
-                && Field20Eh.Equals(other.Field20Eh)
-                && Name.Equals(other.Name)
-                && Field217h.Equals(other.Field217h);
-        }
-
-        public RunningScript DeepClone()
-        {
-            return new RunningScript(this);
         }
     }
 }

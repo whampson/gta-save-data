@@ -2,13 +2,11 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.GTA3
 {
-    public class PickupData : SaveDataObject,
-        IEquatable<PickupData>, IDeepClonable<PickupData>,
+    [SaveData]
+    public partial class PickupData : SaveDataObject,
         IEnumerable<Pickup>
     {
         public const int MaxNumPickups = 336;
@@ -42,13 +40,6 @@ namespace GTASaveData.GTA3
             PickupsCollected = ArrayHelper.CreateArray<int>(MaxNumCollectedPickups);
         }
 
-        public PickupData(PickupData other)
-        {
-            Pickups = ArrayHelper.DeepClone(other.Pickups);
-            LastCollectedIndex = other.LastCollectedIndex;
-            PickupsCollected = ArrayHelper.DeepClone(other.PickupsCollected);
-        }
-
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             Pickups = buf.ReadArray<Pickup>(MaxNumPickups);
@@ -72,28 +63,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 0x2514;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as PickupData);
-        }
-
-        public bool Equals(PickupData other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return Pickups.SequenceEqual(other.Pickups)
-                && LastCollectedIndex.Equals(other.LastCollectedIndex)
-                && PickupsCollected.SequenceEqual(other.PickupsCollected);
-        }
-
-        public PickupData DeepClone()
-        {
-            return new PickupData(this);
         }
 
         public IEnumerator<Pickup> GetEnumerator()

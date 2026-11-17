@@ -7,8 +7,8 @@ using System.Linq;
 
 namespace GTASaveData.GTA4
 {
-    public class PickupData : Block,
-        IEquatable<PickupData>, IDeepClonable<PickupData>,
+    [SaveData]
+    public partial class PickupData : Block,
         IEnumerable<Pickup>
     {
         public const int MaxNumPickups = 650;
@@ -47,14 +47,6 @@ namespace GTASaveData.GTA4
             Pickups = ArrayHelper.CreateArray<Pickup>(MaxNumPickups);
         }
 
-        public PickupData(PickupData other)
-        {
-            NumPickups = other.NumPickups;
-            Pickups = ArrayHelper.DeepClone(other.Pickups);
-            WeaponPickupMessagesRemaining = other.WeaponPickupMessagesRemaining;
-            Unknown = other.Unknown;
-        }
-
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             BlockHeader head = ReadBlockHeader(buf);
@@ -81,29 +73,6 @@ namespace GTASaveData.GTA4
         protected override int GetSize(SerializationParams p)
         {
             return 0xD551;  // TODO: calculate this
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as PickupData);
-        }
-
-        public bool Equals(PickupData other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return NumPickups.Equals(other.NumPickups)
-                && Pickups.SequenceEqual(other.Pickups)
-                && WeaponPickupMessagesRemaining.Equals(other.WeaponPickupMessagesRemaining)
-                && Unknown.Equals(other.Unknown);
-        }
-
-        public override PickupData DeepClone()
-        {
-            return new PickupData(this);
         }
 
         public IEnumerator<Pickup> GetEnumerator()

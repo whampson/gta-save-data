@@ -1,13 +1,13 @@
-﻿using System;
+﻿using GTASaveData.Interfaces;
+using System;
 using System.Diagnostics;
 using System.Linq;
 using System.Numerics;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.VC
 {
-    public class PlayerPed : SaveDataObject,
-        IEquatable<PlayerPed>, IDeepClonable<PlayerPed>
+    [SaveData]
+    public partial class PlayerPed : SaveDataObject
     {
         public const int NumWeapons = 10;
         public const int MaxModelNameLength = 22;
@@ -124,23 +124,6 @@ namespace GTASaveData.VC
             Position = new Vector3();
         }
 
-        public PlayerPed(PlayerPed other)
-        {
-            Type = other.Type;
-            ModelIndex = other.ModelIndex;
-            Handle = other.Handle;
-            Position = other.Position;
-            CreatedBy = other.CreatedBy;
-            Health = other.Health;
-            Armor = other.Armor;
-            Weapons = ArrayHelper.DeepClone(other.Weapons);
-            MaxStamina = other.MaxStamina;
-            TargetableObjects = ArrayHelper.DeepClone(other.TargetableObjects);
-            MaxWantedLevel = other.MaxWantedLevel;
-            MaxChaosLevel = other.MaxChaosLevel;
-            ModelName = other.ModelName;
-        }
-
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             var p = (VCSaveParams) prm;
@@ -209,38 +192,6 @@ namespace GTASaveData.VC
             if (p.IsiOS) return 0x728;
             if (p.IsPC) return 0x6D8;
             throw SizeNotDefined(prm);
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as PlayerPed);
-        }
-
-        public bool Equals(PlayerPed other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return Type.Equals(other.Type)
-                && ModelIndex.Equals(other.ModelIndex)
-                && Handle.Equals(other.Handle)
-                && Position.Equals(other.Position)
-                && CreatedBy.Equals(other.CreatedBy)
-                && Health.Equals(other.Health)
-                && Armor.Equals(other.Armor)
-                && Weapons.SequenceEqual(other.Weapons)
-                && MaxStamina.Equals(other.MaxStamina)
-                && TargetableObjects.SequenceEqual(other.TargetableObjects)
-                && MaxWantedLevel.Equals(other.MaxWantedLevel)
-                && MaxChaosLevel.Equals(other.MaxChaosLevel)
-                && ModelName.Equals(other.ModelName);
-        }
-
-        public PlayerPed DeepClone()
-        {
-            return new PlayerPed(this);
         }
     }
 

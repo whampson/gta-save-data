@@ -6,8 +6,8 @@ using System.Numerics;
 
 namespace GTASaveData.LCS
 {
-    public class StoredCar : SaveDataObject,
-        IEquatable<StoredCar>, IDeepClonable<StoredCar>
+    [SaveData]
+    public partial class StoredCar : SaveDataObject
     {
         private int m_model;
         private Vector3 m_position;
@@ -85,20 +85,6 @@ namespace GTASaveData.LCS
             Position = new Vector3();
         }
 
-        public StoredCar(StoredCar other)
-        {
-            Model = other.Model;
-            Position = other.Position;
-            Forward = other.Forward;
-            TractionMultiplier = other.TractionMultiplier;
-            Flags = other.Flags;
-            Color1 = other.Color1;
-            Color2 = other.Color2;
-            Radio = other.Radio;
-            Extra1 = other.Extra1;
-            Extra2 = other.Extra2;
-        }
-
         protected override void ReadData(DataBuffer buf, SerializationParams p)
         {
             Model = buf.ReadInt32();
@@ -136,35 +122,6 @@ namespace GTASaveData.LCS
         protected override int GetSize(SerializationParams p)
         {
             return 0x2C;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as StoredCar);
-        }
-
-        public bool Equals(StoredCar other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return Model.Equals(other.Model)
-                && Vector3.Distance(Position, other.Position) < 0.001
-                && Vector3.Distance(Forward, other.Forward) < 0.001
-                && TractionMultiplier.Equals(other.TractionMultiplier)
-                && Flags.Equals(other.Flags)
-                && Color1.Equals(other.Color1)
-                && Color2.Equals(other.Color2)
-                && Radio.Equals(other.Radio)
-                && Extra1.Equals(other.Extra1)
-                && Extra2.Equals(other.Extra2);
-        }
-
-        public StoredCar DeepClone()
-        {
-            return new StoredCar(this);
         }
     }
 

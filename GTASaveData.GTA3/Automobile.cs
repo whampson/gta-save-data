@@ -1,11 +1,10 @@
 ﻿using System;
 using System.Diagnostics;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.GTA3
 {
-    public class Automobile : Vehicle,
-        IEquatable<Automobile>, IDeepClonable<Automobile>
+    [SaveData]
+    public partial class Automobile : Vehicle
     {
         private DamageManager m_damage;
 
@@ -27,12 +26,6 @@ namespace GTASaveData.GTA3
             : base(VehicleType.Car, model, handle)
         {
             Damage = new DamageManager();
-        }
-
-        public Automobile(Automobile other)
-            : base(other)
-        {
-            Damage = new DamageManager(other.Damage);
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
@@ -64,27 +57,6 @@ namespace GTASaveData.GTA3
             if (p.IsPS2JP) return 0x630;
             if (p.IsPS2) return 0x650;
             throw SizeNotDefined(p);
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as Automobile);
-        }
-
-        public bool Equals(Automobile other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return base.Equals(other)
-                && Damage.Equals(other.Damage);
-        }
-
-        public Automobile DeepClone()
-        {
-            return new Automobile(this);
         }
     }
 }

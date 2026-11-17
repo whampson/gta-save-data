@@ -1,14 +1,14 @@
-﻿using System;
+﻿using GTASaveData.Interfaces;
+using GTASaveData.Types;
+using System;
 using System.Diagnostics;
 using System.Linq;
 using System.Numerics;
-using GTASaveData.Types;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.VC
 {
-    public class SimpleVariables : SaveDataObject,
-        IEquatable<SimpleVariables>, IDeepClonable<SimpleVariables>
+    [SaveData]
+    public partial class SimpleVariables : SaveDataObject
     {
         public const int MaxMissionPassedNameLength = 24;
         public const int MaxMissionPassedNameLengthMobile = 28;
@@ -53,7 +53,7 @@ namespace GTASaveData.VC
         public int SaveVersionNumber
         {
             get { return m_saveVersionNumber; }
-            set { m_saveVersionNumber = value; }
+            set { m_saveVersionNumber = value; OnPropertyChanged(); }
         }
 
         public string LastMissionPassedName
@@ -71,7 +71,7 @@ namespace GTASaveData.VC
         public int SizeOfGameInBytes
         {
             get { return m_sizeOfGameInBytes; }
-            set { m_sizeOfGameInBytes = value; }
+            set { m_sizeOfGameInBytes = value; OnPropertyChanged(); }
         }
 
         public Level CurrLevel
@@ -261,44 +261,6 @@ namespace GTASaveData.VC
             RadioStationPositionList = new ObservableArray<int>();
         }
 
-        public SimpleVariables(SimpleVariables other)
-        {
-            SaveVersionNumber = other.SaveVersionNumber;
-            LastMissionPassedName = other.LastMissionPassedName;
-            TimeStamp = other.TimeStamp;
-            SizeOfGameInBytes = other.SizeOfGameInBytes;
-            CurrLevel = other.CurrLevel;
-            CameraPosition = other.CameraPosition;
-            SteamMagicNumber = other.SteamMagicNumber;
-            MillisecondsPerGameMinute = other.MillisecondsPerGameMinute;
-            LastClockTick = other.LastClockTick;
-            GameClockHours = other.GameClockHours;
-            GameClockMinutes = other.GameClockMinutes;
-            CurrPadMode = other.CurrPadMode;
-            TimeInMilliseconds = other.TimeInMilliseconds;
-            TimerTimeScale = other.TimerTimeScale;
-            TimerTimeStep = other.TimerTimeStep;
-            TimerTimeStepNonClipped = other.TimerTimeStepNonClipped;
-            FrameCounter = other.FrameCounter;
-            TimeStep = other.TimeStep;
-            FramesPerUpdate = other.FramesPerUpdate;
-            TimeScale = other.TimeScale;
-            OldWeatherType = other.OldWeatherType;
-            NewWeatherType = other.NewWeatherType;
-            ForcedWeatherType = other.ForcedWeatherType;
-            WeatherInterpolation = other.WeatherInterpolation;
-            WeatherTypeInList = other.WeatherTypeInList;
-            CameraCarZoomIndicator = other.CameraCarZoomIndicator;
-            CameraPedZoomIndicator = other.CameraPedZoomIndicator;
-            CurrArea = other.CurrArea;
-            AllTaxisHaveNitro = other.AllTaxisHaveNitro;
-            InvertLook4Pad = other.InvertLook4Pad;
-            ExtraColour = other.ExtraColour;
-            ExtraColourOn = other.ExtraColourOn;
-            ExtraColourInterpolation = other.ExtraColourInterpolation;
-            RadioStationPositionList = other.RadioStationPositionList;
-        }
-
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             var p = (VCSaveParams) prm;
@@ -431,59 +393,6 @@ namespace GTASaveData.VC
             }
 
             throw SizeNotDefined(p);
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as SimpleVariables);
-        }
-
-        public bool Equals(SimpleVariables other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return SaveVersionNumber.Equals(other.SaveVersionNumber)
-                && LastMissionPassedName.Equals(other.LastMissionPassedName)
-                && TimeStamp.Equals(other.TimeStamp)
-                && SizeOfGameInBytes.Equals(other.SizeOfGameInBytes)
-                && CurrLevel.Equals(other.CurrLevel)
-                && CameraPosition.Equals(other.CameraPosition)
-                && SteamMagicNumber.Equals(other.SteamMagicNumber)
-                && MillisecondsPerGameMinute.Equals(other.MillisecondsPerGameMinute)
-                && LastClockTick.Equals(other.LastClockTick)
-                && GameClockHours.Equals(other.GameClockHours)
-                && GameClockMinutes.Equals(other.GameClockMinutes)
-                && CurrPadMode.Equals(other.CurrPadMode)
-                && TimeInMilliseconds.Equals(other.TimeInMilliseconds)
-                && TimerTimeScale.Equals(other.TimerTimeScale)
-                && TimerTimeStep.Equals(other.TimerTimeStep)
-                && TimerTimeStepNonClipped.Equals(other.TimerTimeStepNonClipped)
-                && FrameCounter.Equals(other.FrameCounter)
-                && TimeStep.Equals(other.TimeStep)
-                && FramesPerUpdate.Equals(other.FramesPerUpdate)
-                && TimeScale.Equals(other.TimeScale)
-                && OldWeatherType.Equals(other.OldWeatherType)
-                && NewWeatherType.Equals(other.NewWeatherType)
-                && ForcedWeatherType.Equals(other.ForcedWeatherType)
-                && WeatherInterpolation.Equals(other.WeatherInterpolation)
-                && WeatherTypeInList.Equals(other.WeatherTypeInList)
-                && CameraCarZoomIndicator.Equals(other.CameraCarZoomIndicator)
-                && CameraPedZoomIndicator.Equals(other.CameraPedZoomIndicator)
-                && CurrArea.Equals(other.CurrArea)
-                && AllTaxisHaveNitro.Equals(other.AllTaxisHaveNitro)
-                && InvertLook4Pad.Equals(other.InvertLook4Pad)
-                && ExtraColour.Equals(other.ExtraColour)
-                && ExtraColourOn.Equals(other.ExtraColourOn)
-                && ExtraColourInterpolation.Equals(other.ExtraColourInterpolation)
-                && RadioStationPositionList.SequenceEqual(other.RadioStationPositionList);
-        }
-
-        public SimpleVariables DeepClone()
-        {
-            return new SimpleVariables(this);
         }
     }
 

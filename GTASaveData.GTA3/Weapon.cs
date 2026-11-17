@@ -1,11 +1,10 @@
 ﻿using System;
 using System.Diagnostics;
-using GTASaveData.Interfaces;
 
 namespace GTASaveData.GTA3
 {
-    public class Weapon : SaveDataObject,
-        IEquatable<Weapon>, IDeepClonable<Weapon>
+    [SaveData]
+    public partial class Weapon : SaveDataObject
     {
         private WeaponType m_type;
         private WeaponState m_state;
@@ -53,15 +52,6 @@ namespace GTASaveData.GTA3
         public Weapon()
         { }
 
-        public Weapon(Weapon other)
-        {
-            Type = other.Type;
-            State = other.State;
-            AmmoInClip = other.AmmoInClip;
-            AmmoInClip = other.AmmoInClip;
-            AddRotOffset = other.AddRotOffset;
-        }
-
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             GTA3SaveParams p = (GTA3SaveParams) prm;
@@ -108,30 +98,6 @@ namespace GTASaveData.GTA3
             }
 
             return 24;
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as Weapon);
-        }
-
-        public bool Equals(Weapon other)
-        {
-            if (other == null)
-            {
-                return false;
-            }
-
-            return Type.Equals(other.Type)
-                && State.Equals(other.State)
-                && AmmoInClip.Equals(other.AmmoInClip)
-                && AmmoInClip.Equals(other.AmmoInClip)
-                && AddRotOffset.Equals(other.AddRotOffset);
-        }
-
-        public Weapon DeepClone()
-        {
-            return new Weapon(this);
         }
     }
 

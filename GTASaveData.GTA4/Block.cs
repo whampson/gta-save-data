@@ -4,11 +4,10 @@ using System.Diagnostics;
 
 namespace GTASaveData.GTA4
 {
-    public class Block : BufferedObject,
-         IEquatable<Block>, IDeepClonable<Block>
+    [SaveData]
+    public partial class Block : BufferedObject
     {
         public Block() { }
-        public Block(Block other) : base(other) { }
 
         protected struct BlockHeader
         {
@@ -44,21 +43,6 @@ namespace GTASaveData.GTA4
             buf.Write("BLOCK", zeroTerminate: false);
             buf.Write(WorkBuffer.Count + 9);
             buf.Write(WorkBuffer);
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as Block);
-        }
-
-        public bool Equals(Block other)
-        {
-            throw new NotImplementedException();
-        }
-
-        public virtual Block DeepClone()
-        {
-            return new Block(this);
         }
     }
 }
