@@ -14,36 +14,12 @@ namespace GTASaveData.GTA3
         private EntityStatus m_entityStatus;
         private EntityFlags m_entityFlags;
 
-        public EntityType EntityType
-        {
-            get { return m_entityType; }
-            set { m_entityType = value; OnPropertyChanged(); }
-        }
-
-        public EntityStatus EntityStatus
-        {
-            get { return m_entityStatus; }
-            set { m_entityStatus = value; OnPropertyChanged(); }
-        }
-
-        public EntityFlags EntityFlags
-        {
-            get { return m_entityFlags; }
-            set { m_entityFlags = value; OnPropertyChanged(); }
-        }
-
-        public Matrix Matrix
-        {
-            get { return m_matrix; }
-            set { m_matrix = value; OnPropertyChanged(); }
-        }
-
         public Entity()
         {
-            EntityType = EntityType.None;
-            EntityStatus = EntityStatus.Abandoned;
-            EntityFlags = EntityFlags.IsVisible;
-            Matrix = Matrix.Identity;
+            m_entityType = EntityType.None;
+            m_entityStatus = EntityStatus.Abandoned;
+            m_entityFlags = EntityFlags.IsVisible;
+            m_matrix = Matrix.Identity;
         }
 
         public Vector3 Position

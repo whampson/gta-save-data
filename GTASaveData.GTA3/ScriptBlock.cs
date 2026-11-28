@@ -22,20 +22,6 @@ namespace GTASaveData.GTA3
         /// </summary>
         public const int KeyLengthInScript = 8;
 
-        private ScriptInfo m_scriptInfo;
-        private ObservableArray<byte> m_scriptSpace;
-        private int m_onAMissionFlag;
-        private ObservableArray<Contact> m_contacts;
-        private ObservableArray<Collective> m_collectives;    // not used
-        private int m_nextFreeCollectiveIndex;      // not used
-        private ObservableArray<BuildingSwap> m_buildingSwapArray;
-        private ObservableArray<InvisibleObject> m_invisibilitySettingArray;
-        private bool m_usingAMultiScriptFile;
-        private int m_mainScriptSize;
-        private int m_largestMissionScriptSize;
-        private short m_numberOfMissionScripts;
-        private ObservableArray<RunningScript> m_activeScripts;
-
         /// <summary>
         /// MAIN.SCM metadata including label names, global variable names, and
         /// mission offsets.
@@ -44,11 +30,7 @@ namespace GTASaveData.GTA3
         /// This data is only available on saves compatible with
         /// <i>Grand Theft Auto III - The Definitive Edition</i>.
         /// </remarks>
-        public ScriptInfo ScriptInfo
-        {
-            get { return m_scriptInfo; }
-            set { m_scriptInfo = value; OnPropertyChanged(); }
-        }
+        private ScriptInfo m_scriptInfo;
 
         /// <summary>
         /// A chunk of <c>MAIN.SCM</c> which normally stores the game's global variables.
@@ -89,11 +71,80 @@ namespace GTASaveData.GTA3
         /// <seealso cref="WriteFloatToScript(int, float)"/>
         /// <seealso cref="WriteTextLabelToScript(int, string)"/>
         [JsonConverter(typeof(ByteArrayConverter))]
-        public ObservableArray<byte> ScriptSpace
-        {
-            get { return m_scriptSpace; }
-            set { m_scriptSpace = value; OnPropertyChanged(); }
-        }
+        private ObservableArray<byte> m_scriptSpace;
+
+        /// <summary>
+        /// The offset in <see cref="ScriptSpace"/> of the $ONMISSION variable.
+        /// </summary>
+        private int m_onAMissionFlag;
+
+        /// <summary>
+        /// Data for a cut feature that would have shown a different wasted/busted message
+        /// for each mission contact when the player died or got busted on a mission.
+        /// </summary>
+        /// <remarks>
+        /// This data is not used in the vanilla game.
+        /// </remarks>
+        private ObservableArray<Contact> m_contacts;
+
+        /// <summary>
+        /// Data for an unused feature related to peds.
+        /// </summary>
+        /// <remarks>
+        /// This data is not used in the vanilla game (to my knowledge).
+        /// </remarks>
+        private ObservableArray<Collective> m_collectives;    // not used
+
+        /// <summary>
+        /// The next available index in the <see cref="Collectives"/> array.
+        /// </summary>
+        /// <remarks>
+        /// This data is not used in the vanilla game (to my knowledge).
+        /// </remarks>
+        private int m_nextFreeCollectiveIndex;      // not used
+
+        /// <summary>
+        /// Building model info for script-controlled building model swaps.
+        /// (e.g. Callahan Bridge parts, Triad fish factory, Yakuza cafe)
+        /// </summary>
+        [SaveDataPropertyName("BuildingSwaps")]
+        private ObservableArray<BuildingSwap> m_buildingSwapArray;
+
+        /// <summary>
+        /// Model info for objects whose visibility is controlled by the script.
+        /// (e.g. bridge barriers)
+        /// </summary>
+        [SaveDataPropertyName("InvisibilitySettings")]
+        private ObservableArray<InvisibleObject> m_invisibilitySettingArray;
+
+        /// <summary>
+        /// Indicates whether the game script was compiled from multiple smaller scripts.
+        /// </summary>
+        /// <remarks>
+        /// This should be set to true in a vanilla game.
+        /// </remarks>
+        private bool m_usingAMultiScriptFile;
+
+        /// <summary>
+        /// The size of the 'MAIN' script code in bytes.
+        /// </summary>
+        private int m_mainScriptSize;
+
+        /// <summary>
+        /// The size of the largest mission script code in bytes.
+        /// </summary>
+        private int m_largestMissionScriptSize;
+
+        /// <summary>
+        /// The total number of mission scripts compiled into MAIN.SCM.
+        /// </summary>
+        private short m_numberOfMissionScripts;
+
+        /// <summary>
+        /// The saved state of every active mission script.
+        /// </summary>
+        [SaveDataPropertyName("RunningScripts")]
+        private ObservableArray<RunningScript> m_activeScripts;
 
         /// <summary>
         /// Global variables list.
@@ -119,129 +170,15 @@ namespace GTASaveData.GTA3
             }
         }
 
-        /// <summary>
-        /// The offset in <see cref="ScriptSpace"/> of the $ONMISSION variable.
-        /// </summary>
-        public int OnAMissionFlag
-        {
-            get { return m_onAMissionFlag; }
-            set { m_onAMissionFlag = value; OnPropertyChanged(); }
-        }
-
-        /// <summary>
-        /// Data for a cut feature that would have shown a different wasted/busted message
-        /// for each mission contact when the player died or got busted on a mission.
-        /// </summary>
-        /// <remarks>
-        /// This data is not used in the vanilla game.
-        /// </remarks>
-        public ObservableArray<Contact> Contacts
-        {
-            get { return m_contacts; }
-            set { m_contacts = value; OnPropertyChanged(); }
-        }
-
-        /// <summary>
-        /// Data for an unused feature releated to peds.
-        /// </summary>
-        /// <remarks>
-        /// This data is not used in the vanilla game (to my knowledge).
-        /// </remarks>
-        public ObservableArray<Collective> Collectives
-        {
-            get { return m_collectives; }
-            set { m_collectives = value; OnPropertyChanged(); }
-        }
-
-        /// <summary>
-        /// The next available index in the <see cref="Collectives"/> array.
-        /// </summary>
-        /// <remarks>
-        /// This data is not used in the vanilla game (to my knowledge).
-        /// </remarks>
-        public int NextFreeCollectiveIndex
-        {
-            get { return m_nextFreeCollectiveIndex; }
-            set { m_nextFreeCollectiveIndex = value; OnPropertyChanged(); }
-        }
-
-        /// <summary>
-        /// Building model info for script-controlled building model swaps.
-        /// (e.g. Callahan Bridge parts, Triad fish factory, Yakuza cafe)
-        /// </summary>
-        public ObservableArray<BuildingSwap> BuildingSwaps
-        {
-            get { return m_buildingSwapArray; }
-            set { m_buildingSwapArray = value; OnPropertyChanged(); }
-        }
-
-        /// <summary>
-        /// Model info for objects whose visibility is controlled by the script.
-        /// (e.g. bridge barriers)
-        /// </summary>
-        public ObservableArray<InvisibleObject> InvisibilitySettings
-        {
-            get { return m_invisibilitySettingArray; }
-            set { m_invisibilitySettingArray = value; OnPropertyChanged(); }
-        }
-
-        /// <summary>
-        /// Indicates whether the game script was compiled from multiple smaller scripts.
-        /// </summary>
-        /// <remarks>
-        /// This should be set to true in a vanilla game.
-        /// </remarks>
-        public bool UsingAMultiScriptFile
-        {
-            get { return m_usingAMultiScriptFile; }
-            set { m_usingAMultiScriptFile = value; OnPropertyChanged(); }
-        }
-
-        /// <summary>
-        /// The size of the 'MAIN' script code in bytes.
-        /// </summary>
-        public int MainScriptSize
-        {
-            get { return m_mainScriptSize; }
-            set { m_mainScriptSize = value; OnPropertyChanged(); }
-        }
-
-        /// <summary>
-        /// The size of the largest mission script code in bytes.
-        /// </summary>
-        public int LargestMissionScriptSize
-        {
-            get { return m_largestMissionScriptSize; }
-            set { m_largestMissionScriptSize = value; OnPropertyChanged(); }
-        }
-
-        /// <summary>
-        /// The total number of mission scripts compiled into MAIN.SCM.
-        /// </summary>
-        public short NumberOfMissionScripts
-        {
-            get { return m_numberOfMissionScripts; }
-            set { m_numberOfMissionScripts = value; OnPropertyChanged(); }
-        }
-
-        /// <summary>
-        /// The saved state of every active mission script.
-        /// </summary>
-        public ObservableArray<RunningScript> RunningScripts
-        {
-            get { return m_activeScripts; }
-            set { m_activeScripts = value; OnPropertyChanged(); }
-        }
-
         public ScriptBlock()
         {
-            ScriptInfo = new ScriptInfo();
-            ScriptSpace = new ObservableArray<byte>();
-            Contacts = new ObservableArray<Contact>();
-            Collectives = new ObservableArray<Collective>();
-            BuildingSwaps = new ObservableArray<BuildingSwap>();
-            InvisibilitySettings = new ObservableArray<InvisibleObject>();
-            RunningScripts = new ObservableArray<RunningScript>();
+            m_scriptInfo = new ScriptInfo();
+            m_scriptSpace = new ObservableArray<byte>();
+            m_contacts = new ObservableArray<Contact>();
+            m_collectives = new ObservableArray<Collective>();
+            m_buildingSwapArray = new ObservableArray<BuildingSwap>();
+            m_invisibilitySettingArray = new ObservableArray<InvisibleObject>();
+            m_activeScripts = new ObservableArray<RunningScript>();
         }
 
         /// <summary>
@@ -358,7 +295,7 @@ namespace GTASaveData.GTA3
         /// <returns>The newly-created <see cref="RunningScript"/>.</returns>
         public RunningScript StartNewScript(int ip)
         {
-            RunningScript script = new RunningScript() { IP = ip };
+            RunningScript script = new RunningScript() { ProgramCounter = ip };
             RunningScripts.Add(script);
 
             return script;
@@ -372,7 +309,7 @@ namespace GTASaveData.GTA3
         /// </summary>
         public RunningScript GetRunningScriptByName(string name)
         {
-            return RunningScripts.Where(x => x.Name == name).FirstOrDefault();
+            return RunningScripts.FirstOrDefault(x => x.Name == name);
         }
 
         /// <summary>
@@ -644,7 +581,6 @@ namespace GTASaveData.GTA3
             int ret = Read2BytesFromScript(ip, out short s);
             value = s / 16.0f;
             return ret;
-
         }
 
         /// <summary>
@@ -789,7 +725,7 @@ namespace GTASaveData.GTA3
 
             if (p.IsDE)
             {
-                ScriptInfo = buf.ReadObject<ScriptInfo>();
+                m_scriptInfo = buf.ReadObject<ScriptInfo>();
                 // TODO: artificially create this for other script versions
             }
 
@@ -798,7 +734,7 @@ namespace GTASaveData.GTA3
             Debug.Assert(tag == "SCR");
 
             int varSpace = buf.ReadInt32();
-            ScriptSpace = buf.ReadArray<byte>(varSpace);
+            m_scriptSpace = buf.ReadArray<byte>(varSpace);
             int unusedSize = buf.ReadInt32();
             Debug.Assert(unusedSize == sizeof(int)
                 + SizeOf<Contact>(prm) * p.NumContacts
@@ -807,21 +743,21 @@ namespace GTASaveData.GTA3
                 + SizeOf<BuildingSwap>(prm) * p.NumBuildingSwaps
                 + SizeOf<InvisibleObject>(prm) * p.NumInvisibilitySettings
                 + 4 * sizeof(int));
-            OnAMissionFlag = buf.ReadInt32();
-            Contacts = buf.ReadArray<Contact>(p.NumContacts);
-            Collectives = buf.ReadArray<Collective>(p.NumCollectives);
-            NextFreeCollectiveIndex = buf.ReadInt32();
-            BuildingSwaps = buf.ReadArray<BuildingSwap>(p.NumBuildingSwaps);
-            InvisibilitySettings = buf.ReadArray<InvisibleObject>(p.NumInvisibilitySettings);
-            UsingAMultiScriptFile = buf.ReadBool();
+            m_onAMissionFlag = buf.ReadInt32();
+            m_contacts = buf.ReadArray<Contact>(p.NumContacts);
+            m_collectives = buf.ReadArray<Collective>(p.NumCollectives);
+            m_nextFreeCollectiveIndex = buf.ReadInt32();
+            m_buildingSwapArray = buf.ReadArray<BuildingSwap>(p.NumBuildingSwaps);
+            m_invisibilitySettingArray = buf.ReadArray<InvisibleObject>(p.NumInvisibilitySettings);
+            m_usingAMultiScriptFile = buf.ReadBool();
             buf.ReadByte();
             buf.ReadUInt16();
-            MainScriptSize = buf.ReadInt32();
-            LargestMissionScriptSize = buf.ReadInt32();
-            NumberOfMissionScripts = buf.ReadInt16();
+            m_mainScriptSize = buf.ReadInt32();
+            m_largestMissionScriptSize = buf.ReadInt32();
+            m_numberOfMissionScripts = buf.ReadInt16();
             buf.ReadUInt16();
             int runningScripts = buf.ReadInt32();
-            RunningScripts = buf.ReadArray<RunningScript>(runningScripts);
+            m_activeScripts = buf.ReadArray<RunningScript>(runningScripts);
 
             Debug.Assert(buf.Offset == size + SaveHelper.BlockHeaderSize);
             Debug.Assert(size == SizeOf(this, p) - SaveHelper.BlockHeaderSize);
@@ -833,7 +769,7 @@ namespace GTASaveData.GTA3
 
             if (p.IsDE)
             {
-                buf.Write(ScriptInfo);
+                buf.Write(m_scriptInfo);
             }
 
             int size = SizeOf(this, p);
@@ -848,24 +784,24 @@ namespace GTASaveData.GTA3
             buf.Mark();
             SaveHelper.WriteBlockHeader(buf, "SCR", size - SaveHelper.BlockHeaderSize);
 
-            buf.Write(ScriptSpace.Count);
-            buf.Write(ScriptSpace);
+            buf.Write(m_scriptSpace.Count);
+            buf.Write(m_scriptSpace);
             buf.Write(unusedSize);
-            buf.Write(OnAMissionFlag);
-            buf.Write(Contacts, p.NumContacts);
-            buf.Write(Collectives, p.NumCollectives);
-            buf.Write(NextFreeCollectiveIndex);
-            buf.Write(BuildingSwaps, p.NumBuildingSwaps);
-            buf.Write(InvisibilitySettings, p.NumInvisibilitySettings);
-            buf.Write(UsingAMultiScriptFile);
+            buf.Write(m_onAMissionFlag);
+            buf.Write(m_contacts, p.NumContacts);
+            buf.Write(m_collectives, p.NumCollectives);
+            buf.Write(m_nextFreeCollectiveIndex);
+            buf.Write(m_buildingSwapArray, p.NumBuildingSwaps);
+            buf.Write(m_invisibilitySettingArray, p.NumInvisibilitySettings);
+            buf.Write(m_usingAMultiScriptFile);
             buf.Write((byte) 0);
             buf.Write((short) 0);
-            buf.Write(MainScriptSize);
-            buf.Write(LargestMissionScriptSize);
-            buf.Write(NumberOfMissionScripts);
+            buf.Write(m_mainScriptSize);
+            buf.Write(m_largestMissionScriptSize);
+            buf.Write(m_numberOfMissionScripts);
             buf.Write((short) 0);
-            buf.Write(RunningScripts.Count);
-            buf.Write(RunningScripts);
+            buf.Write(m_activeScripts.Count);
+            buf.Write(m_activeScripts);
 
             Debug.Assert(buf.Offset == size);
         }
@@ -876,7 +812,7 @@ namespace GTASaveData.GTA3
 
             return SaveHelper.BlockHeaderSize
                 + sizeof(int)
-                + ScriptSpace.Count
+                + m_scriptSpace.Count
                 + sizeof(int)
                 + sizeof(int)
                 + SizeOf<Contact>(prm) * p.NumContacts
@@ -885,7 +821,7 @@ namespace GTASaveData.GTA3
                 + SizeOf<BuildingSwap>(prm) * p.NumBuildingSwaps
                 + SizeOf<InvisibleObject>(prm) * p.NumInvisibilitySettings
                 + 5 * sizeof(int)
-                + SizeOf<RunningScript>(prm) * RunningScripts.Count;
+                + SizeOf<RunningScript>(prm) * m_activeScripts.Count;
         }
     }
 }

@@ -46,6 +46,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\GTASaveData.Core\GTASaveData.Core.csproj" />
+    <ProjectReference Include="..\GTASaveData.Generators\GTASaveData.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
   </ItemGroup>
 
 </Project>

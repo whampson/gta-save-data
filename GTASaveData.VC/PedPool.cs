@@ -16,12 +16,6 @@ namespace GTASaveData.VC
 
         private ObservableArray<PlayerPed> m_playerPeds;
 
-        public ObservableArray<PlayerPed> PlayerPeds
-        {
-            get { return m_playerPeds; }
-            set { m_playerPeds = value; OnPropertyChanged(); }
-        }
-
         public PlayerPed this[int i]
         {
             get { return PlayerPeds[i]; }
@@ -35,7 +29,7 @@ namespace GTASaveData.VC
 
         public PedPool()
         {
-            PlayerPeds = new ObservableArray<PlayerPed>()
+            m_playerPeds = new ObservableArray<PlayerPed>()
             {
                 new PlayerPed()
             };
@@ -55,7 +49,7 @@ namespace GTASaveData.VC
         {
             var param = (VCSaveParams) prm;
 
-            PlayerPeds.Clear();
+            m_playerPeds.Clear();
 
             int numPeds = buf.ReadInt32();
             for (int i = 0; i < numPeds; i++)
@@ -69,7 +63,7 @@ namespace GTASaveData.VC
                 p.MaxChaosLevel = buf.ReadInt32();
                 p.ModelName = buf.ReadChars(PlayerPed.MaxModelNameLength);
                 if (param.IsMobile) buf.Skip(4);
-                PlayerPeds.Add(p);
+                m_playerPeds.Add(p);
             }
 
             Debug.Assert(buf.Offset == SizeOf(this, prm));
@@ -79,9 +73,9 @@ namespace GTASaveData.VC
         {
             var param = (VCSaveParams) prm;
 
-            buf.Write(PlayerPeds.Count);
+            buf.Write(m_playerPeds.Count);
 
-            foreach (PlayerPed p in PlayerPeds)
+            foreach (PlayerPed p in m_playerPeds)
             {
                 buf.Write((int) p.Type);
                 buf.Write(p.ModelIndex);
@@ -105,7 +99,7 @@ namespace GTASaveData.VC
             if (param.IsMobile) footerSize += sizeof(int);
 
             int size = 0;
-            foreach (PlayerPed p in PlayerPeds)
+            foreach (PlayerPed p in m_playerPeds)
             {
                 size += headerSize;
                 size += SizeOf(p, prm);

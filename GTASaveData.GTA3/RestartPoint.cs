@@ -10,35 +10,23 @@ namespace GTASaveData.GTA3
         private Vector3 m_position;
         private float m_angle;
 
-        public Vector3 Position
-        {
-            get { return m_position; }
-            set { m_position = value; OnPropertyChanged(); }
-        }
-
-        public float Angle
-        {
-            get { return m_angle; }
-            set { m_angle = value; OnPropertyChanged(); }
-        }
-
         public RestartPoint()
         {
-            Position = new Vector3();
+            m_position = new Vector3();
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            Position = buf.ReadStruct<Vector3>();
-            Angle = buf.ReadFloat();
+            m_position = buf.ReadStruct<Vector3>();
+            m_angle = buf.ReadFloat();
 
             Debug.Assert(buf.Offset == SizeOf<RestartPoint>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            buf.Write(Position);
-            buf.Write(Angle);
+            buf.Write(m_position);
+            buf.Write(m_angle);
 
             Debug.Assert(buf.Offset == SizeOf<RestartPoint>());
         }

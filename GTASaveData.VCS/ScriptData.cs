@@ -24,101 +24,48 @@ namespace GTASaveData.VCS
 
         // Only the global variables are editable :(
 
-        private ObservableArray<int> m_globals;
-        private int m_onAMissionFlag;
-        private uint m_lastMissionPassedTime;
-        private ObservableArray<BuildingSwap> m_buildingSwapArray;
-        private ObservableArray<InvisibleObject> m_invisibilitySettingArray;
-        private bool m_usingAMultiScriptFile;
-        private bool m_playerHasMetDebbieHarry;
-        private int m_mainScriptSize;
-        private int m_largestMissionScriptSize;
-        private short m_numberOfMissionScripts;
-        private ObservableArray<RunningScript> m_activeScripts;
-
         [JsonConverter(typeof(IntArrayConverter))]
-        public ObservableArray<int> Globals
-        {
-            get { return m_globals; }
-            set { m_globals = value; OnPropertyChanged(); }
-        }
+        private ObservableArray<int> m_globals;
 
         [Obsolete("Not loaded by the game.")]
-        public int OnAMissionFlag
-        {
-            get { return m_onAMissionFlag; }
-            set { m_onAMissionFlag = value; OnPropertyChanged(); }
-        }
+        private int m_onAMissionFlag;
 
         [Obsolete("Not loaded by the game.")]
-        public uint LastMissionPassedTime
-        {
-            get { return m_lastMissionPassedTime; }
-            set { m_lastMissionPassedTime = value; OnPropertyChanged(); }
-        }
+        private uint m_lastMissionPassedTime;
 
         [Obsolete("Not loaded by the game.")]
-        public ObservableArray<BuildingSwap> BuildingSwaps
-        {
-            get { return m_buildingSwapArray; }
-            set { m_buildingSwapArray = value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("BuildingSwaps")]
+        private ObservableArray<BuildingSwap> m_buildingSwapArray;
 
         [Obsolete("Not loaded by the game.")]
-        public ObservableArray<InvisibleObject> InvisibilitySettings
-        {
-            get { return m_invisibilitySettingArray; }
-            set { m_invisibilitySettingArray = value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("InvisibilitySettings")]
+        private ObservableArray<InvisibleObject> m_invisibilitySettingArray;
 
         [Obsolete("Not loaded by the game.")]
-        public bool UsingAMultiScriptFile
-        {
-            get { return m_usingAMultiScriptFile; }
-            set { m_usingAMultiScriptFile = value; OnPropertyChanged(); }
-        }
+        private bool m_usingAMultiScriptFile;
 
         [Obsolete("Not loaded by the game.")]
-        public bool PlayerHasMetDebbieHarry
-        {
-            get { return m_playerHasMetDebbieHarry; }
-            set { m_playerHasMetDebbieHarry = value; OnPropertyChanged(); }
-        }
+        private bool m_playerHasMetDebbieHarry;
 
         [Obsolete("Not loaded by the game.")]
-        public int MainScriptSize
-        {
-            get { return m_mainScriptSize; }
-            set { m_mainScriptSize = value; OnPropertyChanged(); }
-        }
+        private int m_mainScriptSize;
 
         [Obsolete("Not loaded by the game.")]
-        public int LargestMissionScriptSize
-        {
-            get { return m_largestMissionScriptSize; }
-            set { m_largestMissionScriptSize = value; OnPropertyChanged(); }
-        }
+        private int m_largestMissionScriptSize;
 
         [Obsolete("Not loaded by the game.")]
-        public short NumberOfMissionScripts
-        {
-            get { return m_numberOfMissionScripts; }
-            set { m_numberOfMissionScripts = value; OnPropertyChanged(); }
-        }
+        private short m_numberOfMissionScripts;
 
         [Obsolete("Not loaded by the game.")]
-        public ObservableArray<RunningScript> Threads
-        {
-            get { return m_activeScripts; }
-            set { m_activeScripts = value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("Threads")]
+        private ObservableArray<RunningScript> m_activeScripts;
 
         public ScriptData()
         {
-            Globals = new ObservableArray<int>();
-            BuildingSwaps = ArrayHelper.CreateArray<BuildingSwap>(NumBuildingSwaps);
-            InvisibilitySettings = ArrayHelper.CreateArray<InvisibleObject>(NumInvisibilitySettings);
-            Threads = new ObservableArray<RunningScript>();
+            m_globals = new ObservableArray<int>();
+            m_buildingSwapArray = ArrayHelper.CreateArray<BuildingSwap>(NumBuildingSwaps);
+            m_invisibilitySettingArray = ArrayHelper.CreateArray<InvisibleObject>(NumInvisibilitySettings);
+            m_activeScripts = new ObservableArray<RunningScript>();
         }
 
         public RunningScript GetThread(string name)
@@ -156,23 +103,23 @@ namespace GTASaveData.VCS
             Debug.Assert(tag == "SCR");
 
             int varSpace = buf.ReadInt32();
-            Globals = buf.ReadArray<int>(varSpace / sizeof(int));
+            m_globals = buf.ReadArray<int>(varSpace / sizeof(int));
             buf.Align4();
             int scriptDataSize = buf.ReadInt32();
             Debug.Assert(scriptDataSize == ScriptDataSize);
-            OnAMissionFlag = buf.ReadInt32();
-            LastMissionPassedTime = buf.ReadUInt32();
-            BuildingSwaps = buf.ReadArray<BuildingSwap>(NumBuildingSwaps);
-            InvisibilitySettings = buf.ReadArray<InvisibleObject>(NumInvisibilitySettings);
-            UsingAMultiScriptFile = buf.ReadBool();
-            PlayerHasMetDebbieHarry = buf.ReadBool();
+            m_onAMissionFlag = buf.ReadInt32();
+            m_lastMissionPassedTime = buf.ReadUInt32();
+            m_buildingSwapArray = buf.ReadArray<BuildingSwap>(NumBuildingSwaps);
+            m_invisibilitySettingArray = buf.ReadArray<InvisibleObject>(NumInvisibilitySettings);
+            m_usingAMultiScriptFile = buf.ReadBool();
+            m_playerHasMetDebbieHarry = buf.ReadBool();
             buf.ReadUInt16();
-            MainScriptSize = buf.ReadInt32();
-            LargestMissionScriptSize = buf.ReadInt32();
-            NumberOfMissionScripts = buf.ReadInt16();
+            m_mainScriptSize = buf.ReadInt32();
+            m_largestMissionScriptSize = buf.ReadInt32();
+            m_numberOfMissionScripts = buf.ReadInt16();
             buf.ReadUInt16();
             int runningScripts = buf.ReadInt32();
-            Threads = buf.ReadArray<RunningScript>(runningScripts);
+            m_activeScripts = buf.ReadArray<RunningScript>(runningScripts);
 
             Debug.Assert(buf.Offset == size + SaveHelper.BlockHeaderSize);
             Debug.Assert(size == SizeOf(this, param) - SaveHelper.BlockHeaderSize);
@@ -185,31 +132,31 @@ namespace GTASaveData.VCS
             int size = SizeOf(this, param);
             SaveHelper.WriteBlockHeader(buf, "SCR", size - SaveHelper.BlockHeaderSize);
 
-            buf.Write(Globals.Count * sizeof(int));
-            buf.Write(Globals);
+            buf.Write(m_globals.Count * sizeof(int));
+            buf.Write(m_globals);
             buf.Align4();
             buf.Write(ScriptDataSize);
-            buf.Write(OnAMissionFlag);
-            buf.Write(LastMissionPassedTime);
-            buf.Write(BuildingSwaps, NumBuildingSwaps);
-            buf.Write(InvisibilitySettings, NumInvisibilitySettings);
-            buf.Write(UsingAMultiScriptFile);
-            buf.Write(PlayerHasMetDebbieHarry);
+            buf.Write(m_onAMissionFlag);
+            buf.Write(m_lastMissionPassedTime);
+            buf.Write(m_buildingSwapArray, NumBuildingSwaps);
+            buf.Write(m_invisibilitySettingArray, NumInvisibilitySettings);
+            buf.Write(m_usingAMultiScriptFile);
+            buf.Write(m_playerHasMetDebbieHarry);
             buf.Write((short) 0);
-            buf.Write(MainScriptSize);
-            buf.Write(LargestMissionScriptSize);
-            buf.Write(NumberOfMissionScripts);
+            buf.Write(m_mainScriptSize);
+            buf.Write(m_largestMissionScriptSize);
+            buf.Write(m_numberOfMissionScripts);
             buf.Write((short) 0);
-            buf.Write(Threads.Count);
-            buf.Write(Threads);
+            buf.Write(m_activeScripts.Count);
+            buf.Write(m_activeScripts);
 
             Debug.Assert(buf.Offset == size);
         }
 
         protected override int GetSize(SerializationParams p)
         {
-            return SizeOf<RunningScript>(p) * Threads.Count
-                + Globals.Count * sizeof(int)
+            return SizeOf<RunningScript>(p) * m_activeScripts.Count
+                + m_globals.Count * sizeof(int)
                 + ScriptDataSize
                 + SaveHelper.BlockHeaderSize
                 + 3 * sizeof(int);

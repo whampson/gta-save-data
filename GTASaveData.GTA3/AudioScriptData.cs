@@ -12,15 +12,9 @@ namespace GTASaveData.GTA3
     {
         private ObservableArray<AudioScriptObject> m_audioScriptObjects;
 
-        public ObservableArray<AudioScriptObject> AudioScriptObjects
-        {
-            get { return m_audioScriptObjects; }
-            set { m_audioScriptObjects = value; OnPropertyChanged(); }
-        }
-
         public AudioScriptData()
         {
-            AudioScriptObjects = new ObservableArray<AudioScriptObject>();
+            m_audioScriptObjects = new ObservableArray<AudioScriptObject>();
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
@@ -29,7 +23,7 @@ namespace GTASaveData.GTA3
             Debug.Assert(tag == "AUD");
 
             int count = buf.ReadInt32();
-            AudioScriptObjects = buf.ReadArray<AudioScriptObject>(count);
+            m_audioScriptObjects = buf.ReadArray<AudioScriptObject>(count);
 
             Debug.Assert(buf.Offset == size + SaveHelper.BlockHeaderSize);
             Debug.Assert(size == SizeOf(this) - SaveHelper.BlockHeaderSize);
@@ -39,15 +33,15 @@ namespace GTASaveData.GTA3
         {
             SaveHelper.WriteBlockHeader(buf, "AUD", SizeOf(this) - SaveHelper.BlockHeaderSize);
 
-            buf.Write(AudioScriptObjects.Count);
-            buf.Write(AudioScriptObjects);
+            buf.Write(m_audioScriptObjects.Count);
+            buf.Write(m_audioScriptObjects);
 
             Debug.Assert(buf.Offset == SizeOf(this));
         }
 
         protected override int GetSize(SerializationParams prm)
         {
-            return SizeOf<AudioScriptObject>() * AudioScriptObjects.Count
+            return SizeOf<AudioScriptObject>() * m_audioScriptObjects.Count
                 + SaveHelper.BlockHeaderSize
                 + sizeof(int);
         }

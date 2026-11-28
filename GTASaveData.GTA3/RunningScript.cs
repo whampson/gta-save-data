@@ -14,25 +14,6 @@ namespace GTASaveData.GTA3
         /// </summary>
         public const int MaxNameLength = 8;
 
-        private uint m_pNextScript; // not loaded
-        private uint m_pPrevScript; // not loaded
-        private string m_name;
-        private int m_ip;
-        private ObservableArray<int> m_stack;
-        private short m_stackPointer;
-        private ObservableArray<int> m_localVariables;
-        private uint m_timerA;
-        private uint m_timerB;
-        private bool m_condResult;
-        private bool m_isMissionScript;
-        private bool m_skipWakeTime;
-        private uint m_wakeTime;
-        private AndOrState m_andOrState;
-        private bool m_notFlag;
-        private bool m_deathArrestEnabled;
-        private bool m_deathArrestExecuted;
-        private bool m_missionFlag;
-
         /// <summary>
         /// Pointer to the next <c>CRunningScript</c> in the list.
         /// </summary>
@@ -40,11 +21,8 @@ namespace GTASaveData.GTA3
         /// Useless value. Game always re-creates the list and does not use
         /// old pointers.
         /// </remarks>
-        public uint NextScriptPointer
-        {
-            get { return m_pNextScript; }
-            set { m_pNextScript = value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("NextScriptPointer")]
+        private uint m_pNextScript; // not loaded
 
         /// <summary>
         /// Pointer to the previous <c>CRunningScript</c> in the list.
@@ -53,29 +31,19 @@ namespace GTASaveData.GTA3
         /// Useless value. Game always re-creates the list and does not use
         /// old pointers.
         /// </remarks>
-        public uint PrevScriptPointer
-        {
-            get { return m_pPrevScript; }
-            set { m_pPrevScript = value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("PrevScriptPointer")]
+        private uint m_pPrevScript; // not loaded
 
         /// <summary>
         /// Script name, as set by opcode 03A4. Length: 8 (NUL-terminated)
         /// </summary>
-        public string Name
-        {
-            get { return m_name; }
-            set { m_name = value; OnPropertyChanged(); }
-        }
+        private string m_name;
 
         /// <summary>
         /// Current instruction pointer.
         /// </summary>
-        public int IP
-        {
-            get { return m_ip; }
-            set { m_ip = value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("ProgramCounter")]
+        private int m_ip;
 
         /// <summary>
         /// <c>gosub</c> return address stack.
@@ -85,20 +53,13 @@ namespace GTASaveData.GTA3
         /// <seealso cref="PopStack"/>
         /// <seealso cref="PeekStack"/>
         /// <seealso cref="IsStackEmpty"/>
-        public ObservableArray<int> Stack
-        {
-            get { return m_stack; }
-            set { m_stack = value; OnPropertyChanged(); }
-        }
+        private ObservableArray<int> m_stack;
 
         /// <summary>
         /// Current stack pointer.
         /// </summary>
-        public short StackIndex
-        {
-            get { return m_stackPointer; }
-            set { m_stackPointer = value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("StackIndex")]
+        private short m_stackPointer;
 
         /// <summary>
         /// Local variables, not including the timers.
@@ -107,116 +68,70 @@ namespace GTASaveData.GTA3
         /// <seealso cref="GetLocalAsFloat(int)"/>
         /// <seealso cref="SetLocal(int, int)"/>
         /// <seealso cref="SetLocal(int, float)"/>
-        public ObservableArray<int> Locals
-        {
-            get { return m_localVariables; }
-            set { m_localVariables = value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("Locals")]
+        private ObservableArray<int> m_localVariables;
 
         /// <summary>
         /// Timer #1.
         /// </summary>
-        public uint TimerA
-        {
-            get { return m_timerA; }
-            set { m_timerA = value; OnPropertyChanged(); }
-        }
+        private uint m_timerA;
 
         /// <summary>
         /// Timer #2.
         /// </summary>
-        public uint TimerB
-        {
-            get { return m_timerB; }
-            set { m_timerB = value; OnPropertyChanged(); }
-        }
+        private uint m_timerB;
 
         /// <summary>
         /// Comparison flag; result of the last command that updates the flag.
         /// </summary>
-        public bool CompareFlag
-        {
-            get { return m_condResult; }
-            set { m_condResult = value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("CompareFlag")]
+        private bool m_condResult;
 
         /// <summary>
-        /// Indiciates that this is a mission script.
+        /// Indicates that this is a mission script.
         /// </summary>
-        public bool IsMissionScript
-        {
-            get { return m_isMissionScript; }
-            set { m_isMissionScript = value; OnPropertyChanged(); }
-        }
+        private bool m_isMissionScript;
 
         /// <summary>
         /// When set, bypasses the wake timer, effectively breaking
         /// the script from a wait loop.
         /// </summary>
-        public bool SkipWakeTime
-        {
-            get { return m_skipWakeTime; }
-            set { m_skipWakeTime = value; OnPropertyChanged(); }
-        }
+        private bool m_skipWakeTime;
 
         /// <summary>
         /// The wakeup timer. The script will resume execution after
         /// the global timer has passed this value, otherwise the
         /// script is considered to be in a wait state.
         /// </summary>
-        public uint WakeTime
-        {
-            get { return m_wakeTime; }
-            set { m_wakeTime = value; OnPropertyChanged(); }
-        }
+        private uint m_wakeTime;
 
         /// <summary>
         /// The number of conditions remaining in the current if..and or if..or chain.
         /// </summary>
-        public AndOrState AndOrState
-        {
-            get { return m_andOrState; }
-            set { m_andOrState = value; OnPropertyChanged(); }
-        }
+        private AndOrState m_andOrState;
 
         /// <summary>
         /// Negated instruction flag. True if the MSB of the current opcode
         /// is set.
         /// </summary>
-        public bool NotFlag
-        {
-            get { return m_notFlag; }
-            set { m_notFlag = value; OnPropertyChanged(); }
-        }
+        private bool m_notFlag;
 
         /// <summary>
         /// Sets whether the Wasted/Busted check is enabled. Only valid if
         /// <see cref="IsMissionScript"/> is true and <c>$ONMISSION = 1</c>.
         /// </summary>
-        public bool DeathArrestEnabled
-        {
-            get { return m_deathArrestEnabled; }
-            set { m_deathArrestEnabled = value; OnPropertyChanged(); }
-        }
+        private bool m_deathArrestEnabled;
 
         /// <summary>
         /// Set if the Wasted/Busted check result was true (player is Wasted or Busted).
         /// </summary>
-        public bool DeathArrestExecuted
-        {
-            get { return m_deathArrestExecuted; }
-            set { m_deathArrestExecuted = value; OnPropertyChanged(); }
-        }
+        private bool m_deathArrestExecuted;
 
         /// <summary>
         /// Similar to <see cref="IsMissionScript"/>. Not sure why R* used two
         /// mission flags. Best to keep this in-line with <see cref="IsMissionScript"/>.
         /// </summary>
-        public bool MissionFlag
-        {
-            get { return m_missionFlag; }
-            set { m_missionFlag = value; OnPropertyChanged(); }
-        }
+        private bool m_missionFlag;
 
         public RunningScript()
             : this("noname")
@@ -224,16 +139,16 @@ namespace GTASaveData.GTA3
 
         public RunningScript(string name)
         {
-            Name = name;
-            Stack = new ObservableArray<int>();
-            Locals = new ObservableArray<int>();
-            DeathArrestEnabled = true;
+            m_name = name;
+            m_stack = new ObservableArray<int>();
+            m_localVariables = new ObservableArray<int>();
+            m_deathArrestEnabled = true;
         }
 
         public RunningScript(string name, int ip)
             : this(name)
         {
-            IP = ip;
+            m_ip = ip;
         }
 
         /// <summary>
@@ -324,26 +239,26 @@ namespace GTASaveData.GTA3
         {
             var p = (GTA3SaveParams) prm;
 
-            NextScriptPointer = buf.ReadUInt32();
-            PrevScriptPointer = buf.ReadUInt32();
-            Name = buf.ReadChars(MaxNameLength);
-            IP = buf.ReadInt32();
-            Stack = buf.ReadArray<int>(p.StackDepth);
-            StackIndex = buf.ReadInt16();
+            m_pNextScript = buf.ReadUInt32();
+            m_pPrevScript = buf.ReadUInt32();
+            m_name = buf.ReadChars(MaxNameLength);
+            m_ip = buf.ReadInt32();
+            m_stack = buf.ReadArray<int>(p.StackDepth);
+            m_stackPointer = buf.ReadInt16();
             buf.Align4();
-            Locals = buf.ReadArray<int>(p.NumLocalVariables);
-            TimerA = buf.ReadUInt32();
-            TimerB = buf.ReadUInt32();
-            CompareFlag = buf.ReadBool();
-            IsMissionScript = buf.ReadBool();
-            SkipWakeTime = buf.ReadBool();
+            m_localVariables = buf.ReadArray<int>(p.NumLocalVariables);
+            m_timerA = buf.ReadUInt32();
+            m_timerB = buf.ReadUInt32();
+            m_condResult = buf.ReadBool();
+            m_isMissionScript = buf.ReadBool();
+            m_skipWakeTime = buf.ReadBool();
             buf.Align4();
-            WakeTime = buf.ReadUInt32();
-            AndOrState = (AndOrState) buf.ReadInt16();
-            NotFlag = buf.ReadBool();
-            DeathArrestEnabled = buf.ReadBool();
-            DeathArrestExecuted = buf.ReadBool();
-            MissionFlag = buf.ReadBool();
+            m_wakeTime = buf.ReadUInt32();
+            m_andOrState = (AndOrState) buf.ReadInt16();
+            m_notFlag = buf.ReadBool();
+            m_deathArrestEnabled = buf.ReadBool();
+            m_deathArrestExecuted = buf.ReadBool();
+            m_missionFlag = buf.ReadBool();
             buf.Align4();
 
             Debug.Assert(buf.Offset == GetSize(p));
@@ -353,26 +268,26 @@ namespace GTASaveData.GTA3
         {
             var p = (GTA3SaveParams) prm;
 
-            buf.Write(NextScriptPointer);
-            buf.Write(PrevScriptPointer);
-            buf.Write(Name, MaxNameLength);
-            buf.Write(IP);
-            buf.Write(Stack, p.StackDepth);
-            buf.Write(StackIndex);
+            buf.Write(m_pNextScript);
+            buf.Write(m_pPrevScript);
+            buf.Write(m_name, MaxNameLength);
+            buf.Write(m_ip);
+            buf.Write(m_stack, p.StackDepth);
+            buf.Write(m_stackPointer);
             buf.Align4();
-            buf.Write(Locals, p.NumLocalVariables);
-            buf.Write(TimerA);
-            buf.Write(TimerB);
-            buf.Write(CompareFlag);
-            buf.Write(IsMissionScript);
-            buf.Write(SkipWakeTime);
+            buf.Write(m_localVariables, p.NumLocalVariables);
+            buf.Write(m_timerA);
+            buf.Write(m_timerB);
+            buf.Write(m_condResult);
+            buf.Write(m_isMissionScript);
+            buf.Write(m_skipWakeTime);
             buf.Align4();
-            buf.Write(WakeTime);
-            buf.Write((short) AndOrState);
-            buf.Write(NotFlag);
-            buf.Write(DeathArrestEnabled);
-            buf.Write(DeathArrestExecuted);
-            buf.Write(MissionFlag);
+            buf.Write(m_wakeTime);
+            buf.Write((short) m_andOrState);
+            buf.Write(m_notFlag);
+            buf.Write(m_deathArrestEnabled);
+            buf.Write(m_deathArrestExecuted);
+            buf.Write(m_missionFlag);
             buf.Align4();
 
             Debug.Assert(buf.Offset == GetSize(p));
@@ -402,7 +317,7 @@ namespace GTASaveData.GTA3
 
         public override string ToString()
         {
-            return $"{Name}, {IP}, Mission = {IsMissionScript}";
+            return $"{Name}, {ProgramCounter}, Mission = {IsMissionScript}";
         }
     }
 }

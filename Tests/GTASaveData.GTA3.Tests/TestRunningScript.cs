@@ -13,7 +13,7 @@ namespace GTASaveData.GTA3.Tests
                 .RuleFor(x => x.NextScriptPointer, f => f.Random.UInt())
                 .RuleFor(x => x.PrevScriptPointer, f => f.Random.UInt())
                 .RuleFor(x => x.Name, f => Generator.Words(f, RunningScript.MaxNameLength - 1))
-                .RuleFor(x => x.IP, f => f.Random.Int())
+                .RuleFor(x => x.ProgramCounter, f => f.Random.Int())
                 .RuleFor(x => x.Stack, f => Generator.Array(p.StackDepth, g => f.Random.Int()))
                 .RuleFor(x => x.StackIndex, f => f.Random.Short())
                 .RuleFor(x => x.Locals, f => Generator.Array(p.NumLocalVariables, g => f.Random.Int()))
@@ -43,7 +43,7 @@ namespace GTASaveData.GTA3.Tests
             Assert.Equal(x0.NextScriptPointer, x1.NextScriptPointer);
             Assert.Equal(x0.PrevScriptPointer, x1.PrevScriptPointer);
             Assert.Equal(x0.Name, x1.Name);
-            Assert.Equal(x0.IP, x1.IP);
+            Assert.Equal(x0.ProgramCounter, x1.ProgramCounter);
             Assert.Equal(x0.Stack, x1.Stack);
             Assert.Equal(x0.StackIndex, x1.StackIndex);
             Assert.Equal(x0.Locals, x1.Locals);

@@ -7,7 +7,9 @@ namespace GTASaveData.GTA3
     [SaveData]
     public partial class CarGenerator : SaveDataObject
     {
+        [SaveDataPropertyName("Model")]
         private int m_modelIndex;
+
         private Vector3 m_position;
         private float m_heading;
         private short m_color1;
@@ -21,165 +23,69 @@ namespace GTASaveData.GTA3
         private int m_handle;
         private bool m_enabled;
         private bool m_isBlocking;
+
+        [SaveDataPropertyName("CollisionBoundingMin")]
         private Vector3 m_vecInf;
+
+        [SaveDataPropertyName("CollisionBoundingMax")]
         private Vector3 m_vecSup;
-        private float m_size;
 
-        public int Model
-        {
-            get { return m_modelIndex; }
-            set { m_modelIndex = value; OnPropertyChanged(); }
-        }
-
-        public Vector3 Position
-        {
-            get { return m_position; }
-            set { m_position = value; OnPropertyChanged(); }
-        }
-
-        public float Heading
-        {
-            get { return m_heading; }
-            set { m_heading = value; OnPropertyChanged(); }
-        }
-
-        public short Color1
-        {
-            get { return m_color1; }
-            set { m_color1 = value; OnPropertyChanged(); }
-        }
-
-        public short Color2
-        {
-            get { return m_color2; }
-            set { m_color2 = value; OnPropertyChanged(); }
-        }
-
-        public bool ForceSpawn
-        {
-            get { return m_forceSpawn; }
-            set { m_forceSpawn = value; OnPropertyChanged(); }
-        }
-
-        public byte AlarmChance
-        {
-            get { return m_alarmChance; }
-            set { m_alarmChance = value; OnPropertyChanged(); }
-        }
-
-        public byte LockedChance
-        {
-            get { return m_lockedChance; }
-            set { m_lockedChance = value; OnPropertyChanged(); }
-        }
-
-        public ushort MinDelay
-        {
-            get { return m_minDelay; }
-            set { m_minDelay = value; OnPropertyChanged(); }
-        }
-
-        public ushort MaxDelay
-        {
-            get { return m_maxDelay; }
-            set { m_maxDelay = value; OnPropertyChanged(); }
-        }
-
-        public uint Timer
-        {
-            get { return m_timer; }
-            set { m_timer = value; OnPropertyChanged(); }
-        }
-
-        public int Handle
-        {
-            get { return m_handle; }
-            set { m_handle = value; OnPropertyChanged(); }
-        }
-
-        public bool Enabled
-        {
-            get { return m_enabled; }
-            set { m_enabled = value; OnPropertyChanged(); }
-        }
-
-        public bool IsBlocking
-        {
-            get { return m_isBlocking; }
-            set { m_isBlocking = value; OnPropertyChanged(); }
-        }
-
-        public Vector3 CollisionBoundingMin
-        {
-            get { return m_vecInf; }
-            set { m_vecInf = value; OnPropertyChanged(); }
-        }
-
-        public Vector3 CollisionBoundingMax
-        {
-            get { return m_vecSup; }
-            set { m_vecSup = value; OnPropertyChanged(); }
-        }
-
-        public float CollisionSize
-        {
-            get { return m_size; }
-            set { m_size= value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("CollisionSize")]
+        private float m_colSize;
 
         public CarGenerator()
         {
-            Position = new Vector3();
-            CollisionBoundingMin = new Vector3();
-            CollisionBoundingMax = new Vector3();
+            m_position = new Vector3();
+            m_vecInf = new Vector3();
+            m_vecSup = new Vector3();
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            Model = buf.ReadInt32();
-            Position = buf.ReadStruct<Vector3>();
-            Heading = buf.ReadFloat();
-            Color1 = buf.ReadInt16();
-            Color2 = buf.ReadInt16();
-            ForceSpawn = buf.ReadBool();
-            AlarmChance = buf.ReadByte();
-            LockedChance = buf.ReadByte();
+            m_modelIndex = buf.ReadInt32();
+            m_position = buf.ReadStruct<Vector3>();
+            m_heading = buf.ReadFloat();
+            m_color1 = buf.ReadInt16();
+            m_color2 = buf.ReadInt16();
+            m_forceSpawn = buf.ReadBool();
+            m_alarmChance = buf.ReadByte();
+            m_lockedChance = buf.ReadByte();
             buf.ReadByte();
-            MinDelay = buf.ReadUInt16();
-            MaxDelay = buf.ReadUInt16();
-            Timer = buf.ReadUInt32();
-            Handle = buf.ReadInt32();
-            Enabled = buf.ReadBool(2);
-            IsBlocking = buf.ReadBool();
+            m_minDelay = buf.ReadUInt16();
+            m_maxDelay = buf.ReadUInt16();
+            m_timer = buf.ReadUInt32();
+            m_handle = buf.ReadInt32();
+            m_enabled = buf.ReadBool(2);
+            m_isBlocking = buf.ReadBool();
             buf.ReadByte();
-            CollisionBoundingMin = buf.ReadStruct<Vector3>();
-            CollisionBoundingMax = buf.ReadStruct<Vector3>();
-            CollisionSize = buf.ReadFloat();
+            m_vecInf = buf.ReadStruct<Vector3>();
+            m_vecSup = buf.ReadStruct<Vector3>();
+            m_colSize = buf.ReadFloat();
 
             Debug.Assert(buf.Offset == GetSize(prm));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            buf.Write(Model);
-            buf.Write(Position);
-            buf.Write(Heading);
-            buf.Write(Color1);
-            buf.Write(Color2);
-            buf.Write(ForceSpawn);
-            buf.Write(AlarmChance);
-            buf.Write(LockedChance);
+            buf.Write(m_modelIndex);
+            buf.Write(m_position);
+            buf.Write(m_heading);
+            buf.Write(m_color1);
+            buf.Write(m_color2);
+            buf.Write(m_forceSpawn);
+            buf.Write(m_alarmChance);
+            buf.Write(m_lockedChance);
             buf.Write((byte) 0);
-            buf.Write(MinDelay);
-            buf.Write(MaxDelay);
-            buf.Write(Timer);
-            buf.Write(Handle);
+            buf.Write(m_minDelay);
+            buf.Write(m_maxDelay);
+            buf.Write(m_timer);
+            buf.Write(m_handle);
             buf.Write((short) (Enabled ? -1 : 0));
-            buf.Write(IsBlocking);
+            buf.Write(m_isBlocking);
             buf.Write((byte) 0);
-            buf.Write(CollisionBoundingMin);
-            buf.Write(CollisionBoundingMax);
-            buf.Write(CollisionSize);
+            buf.Write(m_vecInf);
+            buf.Write(m_vecSup);
+            buf.Write(m_colSize);
 
             Debug.Assert(buf.Offset == GetSize(prm));
         }

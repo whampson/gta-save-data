@@ -20,83 +20,23 @@ namespace GTASaveData.LCS
         private sbyte m_extra1;
         private sbyte m_extra2;
 
-        public int Model
-        {
-            get { return m_model; }
-            set { m_model = value; OnPropertyChanged(); }
-        }
-
-        public Vector3 Position
-        {
-            get { return m_position; }
-            set { m_position = value; OnPropertyChanged(); }
-        }
-
-        public Vector3 Forward
-        {
-            get { return m_forward; }
-            set { m_forward = value; OnPropertyChanged(); }
-        }
-
-        public float TractionMultiplier
-        {
-            get { return m_tractionMultiplier; }
-            set { m_tractionMultiplier = value; OnPropertyChanged(); }
-        }
-
-        public StoredCarFlags Flags
-        {
-            get { return m_flags; }
-            set { m_flags = value; OnPropertyChanged(); }
-        }
-
-        public byte Color1
-        {
-            get { return m_color1; }
-            set { m_color1 = value; OnPropertyChanged(); }
-        }
-
-        public byte Color2
-        {
-            get { return m_color2; }
-            set { m_color2 = value; OnPropertyChanged(); }
-        }
-
-        public RadioStation Radio
-        {
-            get { return m_radio; }
-            set { m_radio = value; OnPropertyChanged(); }
-        }
-
-        public sbyte Extra1
-        {
-            get { return m_extra1; }
-            set { m_extra1 = value; OnPropertyChanged(); }
-        }
-
-        public sbyte Extra2
-        {
-            get { return m_extra2; }
-            set { m_extra2 = value; OnPropertyChanged(); }
-        }
-
         public StoredCar()
         {
-            Position = new Vector3();
+            m_position = new Vector3();
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams p)
         {
-            Model = buf.ReadInt32();
-            Position = buf.ReadStruct<Vector3>();
-            Forward = buf.ReadStruct<Vector3>();
-            TractionMultiplier = buf.ReadFloat();
-            Flags = (StoredCarFlags) buf.ReadInt32();
-            Color1 = buf.ReadByte();
-            Color2 = buf.ReadByte();
-            Radio = (RadioStation) buf.ReadSByte();
-            Extra1 = buf.ReadSByte();
-            Extra2 = buf.ReadSByte();
+            m_model = buf.ReadInt32();
+            m_position = buf.ReadStruct<Vector3>();
+            m_forward = buf.ReadStruct<Vector3>();
+            m_tractionMultiplier = buf.ReadFloat();
+            m_flags = (StoredCarFlags) buf.ReadInt32();
+            m_color1 = buf.ReadByte();
+            m_color2 = buf.ReadByte();
+            m_radio = (RadioStation) buf.ReadSByte();
+            m_extra1 = buf.ReadSByte();
+            m_extra2 = buf.ReadSByte();
             buf.Skip(3);
 
             Debug.Assert(buf.Offset == SizeOf<StoredCar>());
@@ -104,16 +44,16 @@ namespace GTASaveData.LCS
 
         protected override void WriteData(DataBuffer buf, SerializationParams p)
         {
-            buf.Write(Model);
-            buf.Write(Position);
-            buf.Write(Forward);
-            buf.Write(TractionMultiplier);
-            buf.Write((int) Flags);
-            buf.Write(Color1);
-            buf.Write(Color2);
-            buf.Write((sbyte) Radio);
-            buf.Write(Extra1);
-            buf.Write(Extra2);
+            buf.Write(m_model);
+            buf.Write(m_position);
+            buf.Write(m_forward);
+            buf.Write(m_tractionMultiplier);
+            buf.Write((int) m_flags);
+            buf.Write(m_color1);
+            buf.Write(m_color2);
+            buf.Write((sbyte) m_radio);
+            buf.Write(m_extra1);
+            buf.Write(m_extra2);
             buf.Skip(3);
 
             Debug.Assert(buf.Offset == SizeOf<StoredCar>());

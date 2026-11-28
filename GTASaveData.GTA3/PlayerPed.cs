@@ -32,21 +32,6 @@ namespace GTASaveData.GTA3
         /// </summary>
         public const int NumTargetableObjects = 4;
 
-        private PedTypeId m_type;
-        private short m_modelIndex;
-        private int m_handle;
-        private Vector3 m_position;
-        private CharCreatedBy m_createdBy;
-        private float m_health;
-        private float m_armor;
-        private ObservableArray<Weapon> m_weapons;
-        private byte m_maxWeaponTypeAllowed;
-        private float m_maxStamina;
-        private ObservableArray<int> m_targetableObjects;
-        private int m_maxWantedLevel;
-        private int m_maxChaosLevel;
-        private string m_modelName;
-
         /// <summary>
         /// The ped type.
         /// </summary>
@@ -54,11 +39,7 @@ namespace GTASaveData.GTA3
         /// Should almost always be <see cref="PedTypeId.Player1"/>.
         /// Game may crash otherwise.
         /// </remarks>
-        public PedTypeId Type
-        {
-            get { return m_type; }
-            set { m_type = value; OnPropertyChanged(); }
-        }
+        private PedTypeId m_type;
 
         /// <summary>
         /// The player model index.
@@ -66,11 +47,7 @@ namespace GTASaveData.GTA3
         /// <remarks>
         /// Should almost always be 0 (<c>MI_PLAYER</c>).
         /// </remarks>
-        public short ModelIndex
-        {
-            get { return m_modelIndex; }
-            set { m_modelIndex = value; OnPropertyChanged(); }
-        }
+        private short m_modelIndex;
 
         /// <summary>
         /// The ped pool handle.
@@ -81,20 +58,12 @@ namespace GTASaveData.GTA3
         /// be unique and not too large. It's computed as follows:
         /// <code>handle = (index &lt;&lt; 8) | flags</code>
         /// </remarks>
-        public int Handle
-        {
-            get { return m_handle; }
-            set { m_handle = value; OnPropertyChanged(); }
-        }
+        private int m_handle;
 
         /// <summary>
         /// The coordinates of this player in the game world.
         /// </summary>
-        public Vector3 Position
-        {
-            get { return m_position; }
-            set { m_position = value; OnPropertyChanged(); }
-        }
+        private Vector3 m_position;
 
         /// <summary>
         /// Used to distinguish between characters created for missions vs.
@@ -104,29 +73,18 @@ namespace GTASaveData.GTA3
         /// Should be <see cref="CharCreatedBy.Mission"/> for player peds, but
         /// I don't think changing it has any real effect for player peds.
         /// </remarks>
-        public CharCreatedBy CharCreatedBy
-        {
-            get { return m_createdBy; }
-            set { m_createdBy = value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("CharCreatedBy")]
+        private CharCreatedBy m_createdBy;
 
         /// <summary>
         /// The player ped's current health.
         /// </summary>
-        public float Health
-        {
-            get { return m_health; }
-            set { m_health = value; OnPropertyChanged(); }
-        }
+        private float m_health;
 
         /// <summary>
         /// The player ped's current armor.
         /// </summary>
-        public float Armor
-        {
-            get { return m_armor; }
-            set { m_armor = value; OnPropertyChanged(); }
-        }
+        private float m_armor;
 
         /// <summary>
         /// The player ped's weapon inventory.
@@ -134,31 +92,19 @@ namespace GTASaveData.GTA3
         /// <seealso cref="GiveWeapon(WeaponType, int)"/>
         /// <seealso cref="GetWeapon(WeaponType)"/>
         /// <seealso cref="SetWeapon(WeaponType, Weapon)"/>
-        public ObservableArray<Weapon> Weapons
-        {
-            get { return m_weapons; }
-            set { m_weapons = value; OnPropertyChanged(); }
-        }
+        private ObservableArray<Weapon> m_weapons;
 
         /// <summary>
         /// This value is useless pretty much useless. It's not really
         /// used for anything in-game.
         /// </summary>
-        public byte MaxWeaponTypeAllowed
-        {
-            get { return m_maxWeaponTypeAllowed; }
-            set { m_maxWeaponTypeAllowed = value; OnPropertyChanged(); }
-        }
+        private byte m_maxWeaponTypeAllowed;
 
         /// <summary>
         /// The player ped's maximum sprint energy. In a normal game, this
         /// ranges from 150 to 1000.
         /// </summary>
-        public float MaxStamina
-        {
-            get { return m_maxStamina; }
-            set { m_maxStamina = value; OnPropertyChanged(); }
-        }
+        private float m_maxStamina;
 
         /// <summary>
         /// List of targetable objects. Each entry is an object handle.
@@ -170,21 +116,13 @@ namespace GTASaveData.GTA3
         /// behind AmmuNation in Portland, the evidence pieces in <i>Evidence Dash</i>, and the
         /// full-body cast in <i>Plaster Blaster</i>.
         /// </remarks>
-        public ObservableArray<int> TargetableObjects
-        {
-            get { return m_targetableObjects; }
-            set { m_targetableObjects = value; OnPropertyChanged(); }
-        }
+        private ObservableArray<int> m_targetableObjects;
 
         /// <summary>
         /// The maximum wanted level. Valid values: 0-6
         /// </summary>
         /// <seealso cref="SetMaximumWantedLevel(int)"/>
-        public int MaxWantedLevel
-        {
-            get { return m_maxWantedLevel; }
-            set { m_maxWantedLevel = value; OnPropertyChanged(); }
-        }
+        private int m_maxWantedLevel;
 
         /// <summary>
         /// The maximum number of chaos points that can be attained.
@@ -198,11 +136,8 @@ namespace GTASaveData.GTA3
         /// chaos to the default value for a given wanted level.
         /// </remarks>
         /// <seealso cref="SetMaximumWantedLevel(int)"/>
-        public int MaxChaos
-        {
-            get { return m_maxChaosLevel; }
-            set { m_maxChaosLevel = value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("MaxChaos")]
+        private int m_maxChaosLevel;
 
         /// <summary>
         /// The name of the ped model to use for this player ped.
@@ -215,17 +150,13 @@ namespace GTASaveData.GTA3
         /// will crash the game when the cutscene loads!
         /// </para>
         /// </remarks>
-        public string ModelName
-        {
-            get { return m_modelName; }
-            set { m_modelName = value; OnPropertyChanged(); }
-        }
+        private string m_modelName;
 
         public PlayerPed()
         {
-            ModelName = "player";
-            Weapons = ArrayHelper.CreateArray<Weapon>(NumWeapons);
-            TargetableObjects = ArrayHelper.CreateArray<int>(NumTargetableObjects);
+            m_modelName = "player";
+            m_weapons = ArrayHelper.CreateArray<Weapon>(NumWeapons);
+            m_targetableObjects = ArrayHelper.CreateArray<int>(NumTargetableObjects);
         }
 
         /// <summary>
@@ -336,28 +267,28 @@ namespace GTASaveData.GTA3
 
             if (!p.IsPS2) buf.Skip(4);
             buf.Skip(48);
-            Position = buf.ReadStruct<Vector3>();
+            m_position = buf.ReadStruct<Vector3>();
             if (p.IsPC || p.IsXbox) buf.Skip(288);
             if (p.IsiOS) buf.Skip(292);
             if (p.IsAndroid || p.IsDE) buf.Skip(296);     // TODO: need to delineate between IsPC and IsDE
             if (p.IsPS2JP) buf.Skip(324);
             else if (p.IsPS2) buf.Skip(356);
-            CharCreatedBy = (CharCreatedBy) buf.ReadByte();
+            m_createdBy = (CharCreatedBy) buf.ReadByte();
             buf.Skip(351);
             if (p.IsXbox) buf.Skip(4);
-            Health = buf.ReadFloat();
-            Armor = buf.ReadFloat();
+            m_health = buf.ReadFloat();
+            m_armor = buf.ReadFloat();
             if (p.IsPS2) buf.Skip(164);
             else buf.Skip(148);
-            Weapons = buf.ReadArray<Weapon>(NumWeapons);
+            m_weapons = buf.ReadArray<Weapon>(NumWeapons);
             buf.Skip(5);
-            MaxWeaponTypeAllowed = buf.ReadByte();
+            m_maxWeaponTypeAllowed = buf.ReadByte();
             buf.Skip(178);
             if (p.IsMobile || p.IsDE) buf.Skip(4);
             if (p.IsPS2) buf.Skip(8);
-            MaxStamina = buf.ReadFloat();
+            m_maxStamina = buf.ReadFloat();
             buf.Skip(28);
-            TargetableObjects = buf.ReadArray<int>(NumTargetableObjects);
+            m_targetableObjects = buf.ReadArray<int>(NumTargetableObjects);
             if (p.IsPC || p.IsXbox) buf.Skip(116);
             if (p.IsMobile || p.IsDE) buf.Skip(144);
             if (p.IsPS2) buf.Skip(16);
@@ -371,28 +302,28 @@ namespace GTASaveData.GTA3
 
             if (!p.IsPS2) buf.Skip(4);
             buf.Skip(48);
-            buf.Write(Position);
+            buf.Write(m_position);
             if (p.IsPC || p.IsXbox) buf.Skip(288);
             if (p.IsiOS) buf.Skip(292);
             if (p.IsAndroid || p.IsDE) buf.Skip(296);
             if (p.IsPS2JP) buf.Skip(324);
             else if (p.IsPS2) buf.Skip(356);
-            buf.Write((byte) CharCreatedBy);
+            buf.Write((byte) m_createdBy);
             buf.Skip(351);
             if (p.IsXbox) buf.Skip(4);
-            buf.Write(Health);
-            buf.Write(Armor);
+            buf.Write(m_health);
+            buf.Write(m_armor);
             if (p.IsPS2) buf.Skip(164);
             else buf.Skip(148);
-            buf.Write(Weapons, NumWeapons);
+            buf.Write(m_weapons, NumWeapons);
             buf.Skip(5);
-            buf.Write(MaxWeaponTypeAllowed);
+            buf.Write(m_maxWeaponTypeAllowed);
             buf.Skip(178);
             if (p.IsMobile || p.IsDE) buf.Skip(4);
             if (p.IsPS2) buf.Skip(8);
-            buf.Write(MaxStamina);
+            buf.Write(m_maxStamina);
             buf.Skip(28);
-            buf.Write(TargetableObjects, NumTargetableObjects);
+            buf.Write(m_targetableObjects, NumTargetableObjects);
             if (p.IsPC || p.IsXbox) buf.Skip(116);
             if (p.IsMobile || p.IsDE) buf.Skip(144);
             if (p.IsPS2) buf.Skip(16);

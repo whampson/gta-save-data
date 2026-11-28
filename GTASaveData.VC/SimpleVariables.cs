@@ -38,7 +38,10 @@ namespace GTASaveData.VC
         private WeatherType m_oldWeatherType;
         private WeatherType m_newWeatherType;
         private WeatherType m_forcedWeatherType;
+
+        [SaveDataPropertyName("WeatherInterpolation")]
         private float m_weatherInterpolationValue;
+
         private int m_weatherTypeInList;
         private float m_cameraCarZoomIndicator;
         private float m_cameraPedZoomIndicator;
@@ -47,218 +50,17 @@ namespace GTASaveData.VC
         private bool m_invertLook4Pad;
         private int m_extraColour;
         private bool m_extraColourOn;
+
+        [SaveDataPropertyName("ExtraColourInterpolation")]
         private float m_extraColourInter;
+
         private ObservableArray<int> m_radioStationPositionList;
-
-        public int SaveVersionNumber
-        {
-            get { return m_saveVersionNumber; }
-            set { m_saveVersionNumber = value; OnPropertyChanged(); }
-        }
-
-        public string LastMissionPassedName
-        {
-            get { return m_lastMissionPassedName; }
-            set { m_lastMissionPassedName = value; OnPropertyChanged(); }
-        }
-
-        public SystemTime TimeStamp
-        {
-            get { return m_timeStamp; }
-            set { m_timeStamp = value; OnPropertyChanged(); }
-        }
-
-        public int SizeOfGameInBytes
-        {
-            get { return m_sizeOfGameInBytes; }
-            set { m_sizeOfGameInBytes = value; OnPropertyChanged(); }
-        }
-
-        public Level CurrLevel
-        {
-            get { return m_currLevel; }
-            set { m_currLevel = value; OnPropertyChanged(); }
-        }
-
-        public Vector3 CameraPosition
-        {
-            get { return m_cameraPosition; }
-            set { m_cameraPosition = value; OnPropertyChanged(); }
-        }
-
-        public int SteamMagicNumber
-        {
-            get { return m_steamMagicNumber; }
-            set { m_steamMagicNumber = value; OnPropertyChanged(); }
-        }
-
-        public int MillisecondsPerGameMinute
-        {
-            get { return m_millisecondsPerGameMinute; }
-            set { m_millisecondsPerGameMinute = value; OnPropertyChanged(); }
-        }
-
-        public uint LastClockTick
-        {
-            get { return m_lastClockTick; }
-            set { m_lastClockTick = value; OnPropertyChanged(); }
-        }
-
-        public byte GameClockHours
-        {
-            get { return m_gameClockHours; }
-            set { m_gameClockHours = value; OnPropertyChanged(); }
-        }
-
-        public byte GameClockMinutes
-        {
-            get { return m_gameClockMinutes; }
-            set { m_gameClockMinutes = value; OnPropertyChanged(); }
-        }
-
-        public short CurrPadMode
-        {
-            get { return m_currPadMode; }
-            set { m_currPadMode = value; OnPropertyChanged(); }
-        }
-
-        public uint TimeInMilliseconds
-        {
-            get { return m_timeInMilliseconds; }
-            set { m_timeInMilliseconds = value; OnPropertyChanged(); }
-        }
-
-        public float TimerTimeScale
-        {
-            get { return m_timerTimeScale; }
-            set { m_timerTimeScale = value; OnPropertyChanged(); }
-        }
-
-        public float TimerTimeStep
-        {
-            get { return m_timerTimeStep; }
-            set { m_timerTimeStep = value; OnPropertyChanged(); }
-        }
-
-        public float TimerTimeStepNonClipped
-        {
-            get { return m_timerTimeStepNonClipped; }
-            set { m_timerTimeStepNonClipped = value; OnPropertyChanged(); }
-        }
-
-        public uint FrameCounter
-        {
-            get { return m_frameCounter; }
-            set { m_frameCounter = value; OnPropertyChanged(); }
-        }
-
-        public float TimeStep
-        {
-            get { return m_timeStep; }
-            set { m_timeStep = value; OnPropertyChanged(); }
-        }
-
-        public float FramesPerUpdate
-        {
-            get { return m_framesPerUpdate; }
-            set { m_framesPerUpdate = value; OnPropertyChanged(); }
-        }
-
-        public float TimeScale
-        {
-            get { return m_timeScale; }
-            set { m_timeScale = value; OnPropertyChanged(); }
-        }
-
-        public WeatherType OldWeatherType
-        {
-            get { return m_oldWeatherType; }
-            set { m_oldWeatherType = value; OnPropertyChanged(); }
-        }
-
-        public WeatherType NewWeatherType
-        {
-            get { return m_newWeatherType; }
-            set { m_newWeatherType = value; OnPropertyChanged(); }
-        }
-
-        public WeatherType ForcedWeatherType
-        {
-            get { return m_forcedWeatherType; }
-            set { m_forcedWeatherType = value; OnPropertyChanged(); }
-        }
-
-        public float WeatherInterpolation
-        {
-            get { return m_weatherInterpolationValue; }
-            set { m_weatherInterpolationValue = value; OnPropertyChanged(); }
-        }
-
-        public int WeatherTypeInList
-        {
-            get { return m_weatherTypeInList; }
-            set { m_weatherTypeInList = value; OnPropertyChanged(); }
-        }
-
-        public float CameraCarZoomIndicator
-        {
-            get { return m_cameraCarZoomIndicator; }
-            set { m_cameraCarZoomIndicator = value; OnPropertyChanged(); }
-        }
-
-        public float CameraPedZoomIndicator
-        {
-            get { return m_cameraPedZoomIndicator; }
-            set { m_cameraPedZoomIndicator = value; OnPropertyChanged(); }
-        }
-
-        public Interior CurrArea
-        {
-            get { return m_currArea; }
-            set { m_currArea = value; OnPropertyChanged(); }
-        }
-
-        public bool AllTaxisHaveNitro
-        {
-            get { return m_allTaxisHaveNitro; }
-            set { m_allTaxisHaveNitro = value; OnPropertyChanged(); }
-        }
-
-        public bool InvertLook4Pad
-        {
-            get { return m_invertLook4Pad; }
-            set { m_invertLook4Pad = value; OnPropertyChanged(); }
-        }
-
-        public int ExtraColour
-        {
-            get { return m_extraColour; }
-            set { m_extraColour = value; OnPropertyChanged(); }
-        }
-
-        public bool ExtraColourOn
-        {
-            get { return m_extraColourOn; }
-            set { m_extraColourOn = value; OnPropertyChanged(); }
-        }
-
-        public float ExtraColourInterpolation
-        {
-            get { return m_extraColourInter; }
-            set { m_extraColourInter = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<int> RadioStationPositionList
-        {
-            get { return m_radioStationPositionList; }
-            set { m_radioStationPositionList = value; OnPropertyChanged(); }
-        }
 
         public SimpleVariables()
         {
-            LastMissionPassedName = "";
-            TimeStamp = SystemTime.MinValue;
-            RadioStationPositionList = new ObservableArray<int>();
+            m_lastMissionPassedName = "";
+            m_timeStamp = SystemTime.MinValue;
+            m_radioStationPositionList = new ObservableArray<int>();
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
@@ -267,53 +69,53 @@ namespace GTASaveData.VC
 
             if (p.IsMobile)
             {
-                SaveVersionNumber = buf.ReadInt32();
-                LastMissionPassedName = buf.ReadChars(MaxMissionPassedNameLengthMobile, unicode: true);
+                m_saveVersionNumber = buf.ReadInt32();
+                m_lastMissionPassedName = buf.ReadChars(MaxMissionPassedNameLengthMobile, unicode: true);
             }
             else
             {
-                LastMissionPassedName = buf.ReadChars(MaxMissionPassedNameLength, unicode: true);
-                TimeStamp = buf.ReadStruct<SystemTime>();
+                m_lastMissionPassedName = buf.ReadChars(MaxMissionPassedNameLength, unicode: true);
+                m_timeStamp = buf.ReadStruct<SystemTime>();
             }
-            SizeOfGameInBytes = buf.ReadInt32();
-            CurrLevel = (Level) buf.ReadInt32();
-            CameraPosition = buf.ReadStruct<Vector3>();
-            if (p.IsPC && p.IsSteam) SteamMagicNumber = buf.ReadInt32();
-            MillisecondsPerGameMinute = buf.ReadInt32();
-            LastClockTick = buf.ReadUInt32();
-            GameClockHours = (byte) buf.ReadInt32();
+            m_sizeOfGameInBytes = buf.ReadInt32();
+            m_currLevel = (Level) buf.ReadInt32();
+            m_cameraPosition = buf.ReadStruct<Vector3>();
+            if (p.IsPC && p.IsSteam) m_steamMagicNumber = buf.ReadInt32();
+            m_millisecondsPerGameMinute = buf.ReadInt32();
+            m_lastClockTick = buf.ReadUInt32();
+            m_gameClockHours = (byte) buf.ReadInt32();
             buf.Align4();
-            GameClockMinutes = (byte) buf.ReadInt32();
+            m_gameClockMinutes = (byte) buf.ReadInt32();
             buf.Align4();
-            CurrPadMode = buf.ReadInt16();
+            m_currPadMode = buf.ReadInt16();
             buf.Align4();
-            TimeInMilliseconds = buf.ReadUInt32();
-            TimerTimeScale = buf.ReadFloat();
-            TimerTimeStep = buf.ReadFloat();
-            TimerTimeStepNonClipped = buf.ReadFloat();
-            FrameCounter = buf.ReadUInt32();
-            TimeStep = buf.ReadFloat();
-            FramesPerUpdate = buf.ReadFloat();
-            TimeScale = buf.ReadFloat();
-            OldWeatherType = (WeatherType) buf.ReadInt16();
+            m_timeInMilliseconds = buf.ReadUInt32();
+            m_timerTimeScale = buf.ReadFloat();
+            m_timerTimeStep = buf.ReadFloat();
+            m_timerTimeStepNonClipped = buf.ReadFloat();
+            m_frameCounter = buf.ReadUInt32();
+            m_timeStep = buf.ReadFloat();
+            m_framesPerUpdate = buf.ReadFloat();
+            m_timeScale = buf.ReadFloat();
+            m_oldWeatherType = (WeatherType) buf.ReadInt16();
             buf.Align4();
-            NewWeatherType = (WeatherType) buf.ReadInt16();
+            m_newWeatherType = (WeatherType) buf.ReadInt16();
             buf.Align4();
-            ForcedWeatherType = (WeatherType) buf.ReadInt16();
+            m_forcedWeatherType = (WeatherType) buf.ReadInt16();
             buf.Align4();
-            WeatherInterpolation = buf.ReadFloat();
-            WeatherTypeInList = buf.ReadInt32();
-            CameraCarZoomIndicator = buf.ReadFloat();
-            CameraPedZoomIndicator = buf.ReadFloat();
-            CurrArea = (Interior) buf.ReadInt32();
-            AllTaxisHaveNitro = buf.ReadBool();
+            m_weatherInterpolationValue = buf.ReadFloat();
+            m_weatherTypeInList = buf.ReadInt32();
+            m_cameraCarZoomIndicator = buf.ReadFloat();
+            m_cameraPedZoomIndicator = buf.ReadFloat();
+            m_currArea = (Interior) buf.ReadInt32();
+            m_allTaxisHaveNitro = buf.ReadBool();
             buf.Align4();
-            InvertLook4Pad = buf.ReadBool();
+            m_invertLook4Pad = buf.ReadBool();
             buf.Align4();
-            ExtraColour = buf.ReadInt32();
-            ExtraColourOn = buf.ReadBool(4);
-            ExtraColourInterpolation = buf.ReadFloat();
-            RadioStationPositionList = buf.ReadArray<int>(RadioStationListCount);
+            m_extraColour = buf.ReadInt32();
+            m_extraColourOn = buf.ReadBool(4);
+            m_extraColourInter = buf.ReadFloat();
+            m_radioStationPositionList = buf.ReadArray<int>(RadioStationListCount);
 
             Debug.Assert(buf.Offset == GetSize(p));
         }
@@ -324,53 +126,53 @@ namespace GTASaveData.VC
 
             if (p.IsMobile)
             {
-                buf.Write(SaveVersionNumber);
-                buf.Write(LastMissionPassedName, MaxMissionPassedNameLengthMobile, unicode: true);
+                buf.Write(m_saveVersionNumber);
+                buf.Write(m_lastMissionPassedName, MaxMissionPassedNameLengthMobile, unicode: true);
             }
             else
             {
-                buf.Write(LastMissionPassedName, MaxMissionPassedNameLength, unicode: true);
-                buf.Write(TimeStamp);
+                buf.Write(m_lastMissionPassedName, MaxMissionPassedNameLength, unicode: true);
+                buf.Write(m_timeStamp);
             }
-            buf.Write(SizeOfGameInBytes);
-            buf.Write((int) CurrLevel);
-            buf.Write(CameraPosition);
-            if (p.IsPC && p.IsSteam) buf.Write(SteamMagicNumber);
-            buf.Write(MillisecondsPerGameMinute);
-            buf.Write(LastClockTick);
-            buf.Write(GameClockHours);
+            buf.Write(m_sizeOfGameInBytes);
+            buf.Write((int) m_currLevel);
+            buf.Write(m_cameraPosition);
+            if (p.IsPC && p.IsSteam) buf.Write(m_steamMagicNumber);
+            buf.Write(m_millisecondsPerGameMinute);
+            buf.Write(m_lastClockTick);
+            buf.Write(m_gameClockHours);
             buf.Align4();
-            buf.Write(GameClockMinutes);
+            buf.Write(m_gameClockMinutes);
             buf.Align4();
-            buf.Write(CurrPadMode);
+            buf.Write(m_currPadMode);
             buf.Align4();
-            buf.Write(TimeInMilliseconds);
-            buf.Write(TimerTimeScale);
-            buf.Write(TimerTimeStep);
-            buf.Write(TimerTimeStepNonClipped);
-            buf.Write(FrameCounter);
-            buf.Write(TimeStep);
-            buf.Write(FramesPerUpdate);
-            buf.Write(TimeScale);
-            buf.Write((short) OldWeatherType);
+            buf.Write(m_timeInMilliseconds);
+            buf.Write(m_timerTimeScale);
+            buf.Write(m_timerTimeStep);
+            buf.Write(m_timerTimeStepNonClipped);
+            buf.Write(m_frameCounter);
+            buf.Write(m_timeStep);
+            buf.Write(m_framesPerUpdate);
+            buf.Write(m_timeScale);
+            buf.Write((short) m_oldWeatherType);
             buf.Align4();
-            buf.Write((short) NewWeatherType);
+            buf.Write((short) m_newWeatherType);
             buf.Align4();
-            buf.Write((short) ForcedWeatherType);
+            buf.Write((short) m_forcedWeatherType);
             buf.Align4();
-            buf.Write(WeatherInterpolation);
-            buf.Write(WeatherTypeInList);
-            buf.Write(CameraCarZoomIndicator);
-            buf.Write(CameraPedZoomIndicator);
-            buf.Write((int) CurrArea);
-            buf.Write(AllTaxisHaveNitro);
+            buf.Write(m_weatherInterpolationValue);
+            buf.Write(m_weatherTypeInList);
+            buf.Write(m_cameraCarZoomIndicator);
+            buf.Write(m_cameraPedZoomIndicator);
+            buf.Write((int) m_currArea);
+            buf.Write(m_allTaxisHaveNitro);
             buf.Align4();
-            buf.Write(InvertLook4Pad);
+            buf.Write(m_invertLook4Pad);
             buf.Align4();
-            buf.Write(ExtraColour);
-            buf.Write(ExtraColourOn, 4);
-            buf.Write(ExtraColourInterpolation);
-            buf.Write(RadioStationPositionList, RadioStationListCount);
+            buf.Write(m_extraColour);
+            buf.Write(m_extraColourOn, 4);
+            buf.Write(m_extraColourInter);
+            buf.Write(m_radioStationPositionList, RadioStationListCount);
 
             Debug.Assert(buf.Offset == GetSize(p));
         }

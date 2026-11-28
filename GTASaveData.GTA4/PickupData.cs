@@ -18,33 +18,9 @@ namespace GTASaveData.GTA4
         private byte m_weaponPickupMessagesRemaining;
         private int m_unknown;
 
-        public int NumPickups
-        {
-            get { return m_numPickups; }
-            set { m_numPickups = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<Pickup> Pickups
-        {
-            get { return m_Pickups; }
-            set { m_Pickups = value; OnPropertyChanged(); }
-        }
-
-        public byte WeaponPickupMessagesRemaining
-        {
-            get { return m_weaponPickupMessagesRemaining; }
-            set { m_weaponPickupMessagesRemaining = value; OnPropertyChanged(); }
-        }
-
-        public int Unknown
-        {
-            get { return m_unknown; }
-            set { m_unknown = value; OnPropertyChanged(); }
-        }
-
         public PickupData()
         {
-            Pickups = ArrayHelper.CreateArray<Pickup>(MaxNumPickups);
+            m_Pickups = ArrayHelper.CreateArray<Pickup>(MaxNumPickups);
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
@@ -52,20 +28,20 @@ namespace GTASaveData.GTA4
             BlockHeader head = ReadBlockHeader(buf);
             buf.Mark();
 
-            NumPickups = buf.ReadInt32();
-            Pickups = buf.ReadArray<Pickup>(MaxNumPickups);
-            WeaponPickupMessagesRemaining = buf.ReadByte();
-            Unknown = buf.ReadInt32();
+            m_numPickups = buf.ReadInt32();
+            m_Pickups = buf.ReadArray<Pickup>(MaxNumPickups);
+            m_weaponPickupMessagesRemaining = buf.ReadByte();
+            m_unknown = buf.ReadInt32();
 
             Debug.Assert(buf.Offset == SizeOf<PickupData>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            buf.Write(NumPickups);
-            buf.Write(Pickups, MaxNumPickups);
-            buf.Write(WeaponPickupMessagesRemaining);
-            buf.Write(Unknown);
+            buf.Write(m_numPickups);
+            buf.Write(m_Pickups, MaxNumPickups);
+            buf.Write(m_weaponPickupMessagesRemaining);
+            buf.Write(m_unknown);
 
             Debug.Assert(buf.Offset == SizeOf<PickupData>());
         }

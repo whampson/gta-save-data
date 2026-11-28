@@ -8,12 +8,6 @@ namespace GTASaveData.GTA3
     {
         private DamageManager m_damage;
 
-        public DamageManager Damage
-        {
-            get { return m_damage; }
-            set { m_damage = value; OnPropertyChanged(); }
-        }
-
         public Automobile()
             : this(0, 0)
         { }
@@ -25,14 +19,14 @@ namespace GTASaveData.GTA3
         public Automobile(short model, int handle)
             : base(VehicleType.Car, model, handle)
         {
-            Damage = new DamageManager();
+            m_damage = new DamageManager();
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             base.ReadData(buf, prm);
 
-            Damage = buf.ReadObject<DamageManager>();
+            m_damage = buf.ReadObject<DamageManager>();
             buf.Skip(SizeOf<Automobile>(prm) - buf.Offset);    // The rest is useless
 
             Debug.Assert(buf.Offset == SizeOf<Automobile>(prm));
@@ -42,7 +36,7 @@ namespace GTASaveData.GTA3
         {
             base.WriteData(buf, prm);
 
-            buf.Write(Damage);
+            buf.Write(m_damage);
             buf.Skip(SizeOf<Automobile>(prm) - buf.Offset);
 
             Debug.Assert(buf.Offset == SizeOf<Automobile>(prm));

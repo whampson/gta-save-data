@@ -21,71 +21,11 @@ namespace GTASaveData.GTA3
         private Level m_overrideHospitalLevel;
         private Level m_overridePoliceStationLevel;
 
-        public ObservableArray<RestartPoint> WastedRestartPoints
-        {
-            get { return m_wastedRestartPoints; }
-            set { m_wastedRestartPoints = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<RestartPoint> BustedRestartPoints
-        {
-            get { return m_bustedRestartPoints; }
-            set { m_bustedRestartPoints = value; OnPropertyChanged(); }
-        }
-
-        public short NumberOfWastedRestartPoints
-        {
-            get { return m_numberOfWastedRestartPoints; }
-            set { m_numberOfWastedRestartPoints = value; OnPropertyChanged(); }
-        }
-
-        public short NumberOfBustedRestartPoints
-        {
-            get { return m_numberOfBustedRestartPoints; }
-            set { m_numberOfBustedRestartPoints = value; OnPropertyChanged(); }
-        }
-
-        public bool OverrideNextRestart
-        {
-            get { return m_overrideNextRestart; }
-            set { m_overrideNextRestart = value; OnPropertyChanged(); }
-        }
-
-        public RestartPoint OverrideRestartPoint
-        {
-            get { return m_overrideRestartPoint; }
-            set { m_overrideRestartPoint = value; OnPropertyChanged(); }
-        }
-
-        public bool FadeInAfterNextDeath
-        {
-            get { return m_fadeInAfterNextDeath; }
-            set { m_fadeInAfterNextDeath = value; OnPropertyChanged(); }
-        }
-
-        public bool FadeInAfterNextArrest
-        {
-            get { return m_fadeInAfterNextArrest; }
-            set { m_fadeInAfterNextArrest = value; OnPropertyChanged(); }
-        }
-
-        public Level OverrideHospitalLevel
-        {
-            get { return m_overrideHospitalLevel; }
-            set { m_overrideHospitalLevel = value; OnPropertyChanged(); }
-        }
-
-        public Level OverridePoliceStationLevel
-        {
-            get { return m_overridePoliceStationLevel; }
-            set { m_overridePoliceStationLevel = value; OnPropertyChanged(); }
-        }
-
         public RestartData()
         {
-            WastedRestartPoints = ArrayHelper.CreateArray<RestartPoint>(MaxNumWastedRestarts);
-            BustedRestartPoints = ArrayHelper.CreateArray<RestartPoint>(MaxNumBustedRestarts);
-            OverrideRestartPoint = new RestartPoint();
+            m_wastedRestartPoints = ArrayHelper.CreateArray<RestartPoint>(MaxNumWastedRestarts);
+            m_bustedRestartPoints = ArrayHelper.CreateArray<RestartPoint>(MaxNumBustedRestarts);
+            m_overrideRestartPoint = new RestartPoint();
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
@@ -93,17 +33,17 @@ namespace GTASaveData.GTA3
             int size = SaveHelper.ReadBlockHeader(buf, out string tag);
             Debug.Assert(tag == "RST");
 
-            WastedRestartPoints = buf.ReadArray<RestartPoint>(MaxNumWastedRestarts);
-            BustedRestartPoints = buf.ReadArray<RestartPoint>(MaxNumBustedRestarts);
-            NumberOfWastedRestartPoints = buf.ReadInt16();
-            NumberOfBustedRestartPoints = buf.ReadInt16();
-            OverrideNextRestart = buf.ReadBool();
+            m_wastedRestartPoints = buf.ReadArray<RestartPoint>(MaxNumWastedRestarts);
+            m_bustedRestartPoints = buf.ReadArray<RestartPoint>(MaxNumBustedRestarts);
+            m_numberOfWastedRestartPoints = buf.ReadInt16();
+            m_numberOfBustedRestartPoints = buf.ReadInt16();
+            m_overrideNextRestart = buf.ReadBool();
             buf.ReadBytes(3);
-            OverrideRestartPoint = buf.ReadObject<RestartPoint>();
-            FadeInAfterNextDeath = buf.ReadBool();
-            FadeInAfterNextArrest = buf.ReadBool();
-            OverrideHospitalLevel = (Level) buf.ReadByte();
-            OverridePoliceStationLevel = (Level) buf.ReadByte();
+            m_overrideRestartPoint = buf.ReadObject<RestartPoint>();
+            m_fadeInAfterNextDeath = buf.ReadBool();
+            m_fadeInAfterNextArrest = buf.ReadBool();
+            m_overrideHospitalLevel = (Level) buf.ReadByte();
+            m_overridePoliceStationLevel = (Level) buf.ReadByte();
 
             Debug.Assert(buf.Offset == size + SaveHelper.BlockHeaderSize);
             Debug.Assert(size == SizeOf<RestartData>() - SaveHelper.BlockHeaderSize);
@@ -113,17 +53,17 @@ namespace GTASaveData.GTA3
         {
             SaveHelper.WriteBlockHeader(buf, "RST", SizeOf<RestartData>() - SaveHelper.BlockHeaderSize);
 
-            buf.Write(WastedRestartPoints, MaxNumWastedRestarts);
-            buf.Write(BustedRestartPoints, MaxNumBustedRestarts);
-            buf.Write(NumberOfWastedRestartPoints);
-            buf.Write(NumberOfBustedRestartPoints);
-            buf.Write(OverrideNextRestart);
+            buf.Write(m_wastedRestartPoints, MaxNumWastedRestarts);
+            buf.Write(m_bustedRestartPoints, MaxNumBustedRestarts);
+            buf.Write(m_numberOfWastedRestartPoints);
+            buf.Write(m_numberOfBustedRestartPoints);
+            buf.Write(m_overrideNextRestart);
             buf.Write(new byte[3]);
-            buf.Write(OverrideRestartPoint);
-            buf.Write(FadeInAfterNextDeath);
-            buf.Write(FadeInAfterNextArrest);
-            buf.Write((byte) OverrideHospitalLevel);
-            buf.Write((byte) OverridePoliceStationLevel);
+            buf.Write(m_overrideRestartPoint);
+            buf.Write(m_fadeInAfterNextDeath);
+            buf.Write(m_fadeInAfterNextArrest);
+            buf.Write((byte) m_overrideHospitalLevel);
+            buf.Write((byte) m_overridePoliceStationLevel);
 
             Debug.Assert(buf.Offset == SizeOf<RestartData>());
         }

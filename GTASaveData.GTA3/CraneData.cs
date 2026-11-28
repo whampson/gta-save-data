@@ -15,43 +15,25 @@ namespace GTASaveData.GTA3
         private CollectCarsMilitaryCrane m_carsCollectedMilitaryCrane;
         private ObservableArray<Crane> m_cranes;
 
-        public int NumCranes
-        {
-            get { return m_numCranes; }
-            set { m_numCranes = value; OnPropertyChanged(); }
-        }
-
-        public CollectCarsMilitaryCrane CarsCollectedMilitaryCrane
-        {
-            get { return m_carsCollectedMilitaryCrane; }
-            set { m_carsCollectedMilitaryCrane = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<Crane> Cranes
-        {
-            get { return m_cranes; }
-            set { m_cranes = value; OnPropertyChanged(); }
-        }
-
         public CraneData()
         {
-            Cranes = ArrayHelper.CreateArray<Crane>(MaxNumCranes);
+            m_cranes = ArrayHelper.CreateArray<Crane>(MaxNumCranes);
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            NumCranes = buf.ReadInt32();
-            CarsCollectedMilitaryCrane = (CollectCarsMilitaryCrane) buf.ReadInt32();
-            Cranes = buf.ReadArray<Crane>(MaxNumCranes);
+            m_numCranes = buf.ReadInt32();
+            m_carsCollectedMilitaryCrane = (CollectCarsMilitaryCrane) buf.ReadInt32();
+            m_cranes = buf.ReadArray<Crane>(MaxNumCranes);
 
             Debug.Assert(buf.Offset == SizeOf<CraneData>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            buf.Write(NumCranes);
-            buf.Write((int) CarsCollectedMilitaryCrane);
-            buf.Write(Cranes, MaxNumCranes);
+            buf.Write(m_numCranes);
+            buf.Write((int) m_carsCollectedMilitaryCrane);
+            buf.Write(m_cranes, MaxNumCranes);
 
             Debug.Assert(buf.Offset == SizeOf<CraneData>());
         }

@@ -36,216 +36,48 @@ namespace GTASaveData.GTA3
         private Vector3 m_destination;
         private short m_pathFindNodesCount;
 
-        public int CurrRouteNode
-        {
-            get { return m_currRouteNode; }
-            set { m_currRouteNode = value; OnPropertyChanged(); }
-        }
-
-        public int NextRouteNode
-        {
-            get { return m_nextRouteNode; }
-            set { m_nextRouteNode = value; OnPropertyChanged(); }
-        }
-
-        public int PrevRouteNode
-        {
-            get { return m_prevRouteNode; }
-            set { m_prevRouteNode = value; OnPropertyChanged(); }
-        }
-
-        public uint TimeEnteredCurve
-        {
-            get { return m_timeEnteredCurve; }
-            set { m_timeEnteredCurve = value; OnPropertyChanged(); }
-        }
-
-        public uint TimeToSpendOnCurrentCurve
-        {
-            get { return m_timeToSpendOnCurrentCurve; }
-            set { m_timeToSpendOnCurrentCurve = value; OnPropertyChanged(); }
-        }
-
-        public int CurrPathNodeInfo
-        {
-            get { return m_currPathNodeInfo; }
-            set { m_currPathNodeInfo = value; OnPropertyChanged(); }
-        }
-
-        public int NextPathNodeInfo
-        {
-            get { return m_nextPathNodeInfo; }
-            set { m_nextPathNodeInfo = value; OnPropertyChanged(); }
-        }
-
-        public int PrevPathNodeInfo
-        {
-            get { return m_prevPathNodeInfo; }
-            set { m_prevPathNodeInfo = value; OnPropertyChanged(); }
-        }
-
-        public uint AntiReverseTimer
-        {
-            get { return m_antiReverseTimer; }
-            set { m_antiReverseTimer = value; OnPropertyChanged(); }
-        }
-
-        public uint TimeToStartMission
-        {
-            get { return m_timeToStartMission; }
-            set { m_timeToStartMission = value; OnPropertyChanged(); }
-        }
-
-        public byte PrevDirection
-        {
-            get { return m_prevDirection; }
-            set { m_prevDirection = value; OnPropertyChanged(); }
-        }
-
-        public byte CurrDirection
-        {
-            get { return m_currDirection; }
-            set { m_currDirection = value; OnPropertyChanged(); }
-        }
-
-        public byte NextDirection
-        {
-            get { return m_nextDirection; }
-            set { m_nextDirection = value; OnPropertyChanged(); }
-        }
-
-        public byte CurrLane
-        {
-            get { return m_currLane; }
-            set { m_currLane = value; OnPropertyChanged(); }
-        }
-
-        public byte NextLane
-        {
-            get { return m_nextLane; }
-            set { m_nextLane = value; OnPropertyChanged(); }
-        }
-
-        public CarDrivingStyle DrivingStyle
-        {
-            get { return m_drivingStyle; }
-            set { m_drivingStyle = value; OnPropertyChanged(); }
-        }
-
-        public CarMission Mission
-        {
-            get { return m_mission; }
-            set { m_mission = value; OnPropertyChanged(); }
-        }
-
-        public CarTempAction TempAction
-        {
-            get { return m_tempAction; }
-            set { m_tempAction = value; OnPropertyChanged(); }
-        }
-
-        public uint TimeTempAction
-        {
-            get { return m_timeTempAction; }
-            set { m_timeTempAction = value; OnPropertyChanged(); }
-        }
-
-        public float MaxTrafficSpeed
-        {
-            get { return m_maxTrafficSpeed; }
-            set { m_maxTrafficSpeed = value; OnPropertyChanged(); }
-        }
-
-        public byte CruiseSpeed
-        {
-            get { return m_cruiseSpeed; }
-            set { m_cruiseSpeed = value; OnPropertyChanged(); }
-        }
-
-        public bool SlowedDownByCars
-        {
-            get { return m_slowedDownByCars; }
-            set { m_slowedDownByCars = value; OnPropertyChanged(); }
-        }
-
-        public bool SlowedDownByPeds
-        {
-            get { return m_slowedDownByPeds; }
-            set { m_slowedDownByPeds = value; OnPropertyChanged(); }
-        }
-
-        public bool StayInCurrentLevel
-        {
-            get { return m_stayInCurrentLevel; }
-            set { m_stayInCurrentLevel = value; OnPropertyChanged(); }
-        }
-
-        public bool StayInFastLane
-        {
-            get { return m_stayInFastLane; }
-            set { m_stayInFastLane = value; OnPropertyChanged(); }
-        }
-
-        public bool IgnorePathFinding
-        {
-            get { return m_ignorePathFinding; }
-            set { m_ignorePathFinding = value; OnPropertyChanged(); }
-        }
-
-        public Vector3 Destination
-        {
-            get { return m_destination; }
-            set { m_destination = value; OnPropertyChanged(); }
-        }
-
-        public short PathFindNodesCount
-        {
-            get { return m_pathFindNodesCount; }
-            set { m_pathFindNodesCount = value; OnPropertyChanged(); }
-        }
-
         public AutoPilot()
         {
-            TimeToSpendOnCurrentCurve = 1000;
-            NextDirection = 1;
-            CruiseSpeed = 10;
-            MaxTrafficSpeed = 10;
-            Destination = new Vector3();
+            m_timeToSpendOnCurrentCurve = 1000;
+            m_nextDirection = 1;
+            m_cruiseSpeed = 10;
+            m_maxTrafficSpeed = 10;
+            m_destination = new Vector3();
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            CurrRouteNode = buf.ReadInt32();
-            NextRouteNode = buf.ReadInt32();
-            PrevRouteNode = buf.ReadInt32();
-            TimeEnteredCurve = buf.ReadUInt32();
-            TimeToSpendOnCurrentCurve = buf.ReadUInt32();
-            CurrPathNodeInfo = buf.ReadInt32();
-            NextPathNodeInfo = buf.ReadInt32();
-            PrevPathNodeInfo = buf.ReadInt32();
-            AntiReverseTimer = buf.ReadUInt32();
-            TimeToStartMission = buf.ReadUInt32();
-            PrevDirection = buf.ReadByte();
-            CurrDirection = buf.ReadByte();
-            NextDirection = buf.ReadByte();
-            CurrLane = buf.ReadByte();
-            NextLane = buf.ReadByte();
-            DrivingStyle = (CarDrivingStyle) buf.ReadByte();
-            Mission = (CarMission) buf.ReadByte();
-            TempAction = (CarTempAction) buf.ReadByte();
-            TimeTempAction = buf.ReadUInt32();
-            MaxTrafficSpeed = buf.ReadFloat();
-            CruiseSpeed = buf.ReadByte();
+            m_currRouteNode = buf.ReadInt32();
+            m_nextRouteNode = buf.ReadInt32();
+            m_prevRouteNode = buf.ReadInt32();
+            m_timeEnteredCurve = buf.ReadUInt32();
+            m_timeToSpendOnCurrentCurve = buf.ReadUInt32();
+            m_currPathNodeInfo = buf.ReadInt32();
+            m_nextPathNodeInfo = buf.ReadInt32();
+            m_prevPathNodeInfo = buf.ReadInt32();
+            m_antiReverseTimer = buf.ReadUInt32();
+            m_timeToStartMission = buf.ReadUInt32();
+            m_prevDirection = buf.ReadByte();
+            m_currDirection = buf.ReadByte();
+            m_nextDirection = buf.ReadByte();
+            m_currLane = buf.ReadByte();
+            m_nextLane = buf.ReadByte();
+            m_drivingStyle = (CarDrivingStyle) buf.ReadByte();
+            m_mission = (CarMission) buf.ReadByte();
+            m_tempAction = (CarTempAction) buf.ReadByte();
+            m_timeTempAction = buf.ReadUInt32();
+            m_maxTrafficSpeed = buf.ReadFloat();
+            m_cruiseSpeed = buf.ReadByte();
             byte flags = buf.ReadByte();
-            SlowedDownByCars = (flags & 0x01) != 0;
-            SlowedDownByPeds = (flags & 0x02) != 0;
-            StayInCurrentLevel = (flags & 0x04) != 0;
-            StayInFastLane = (flags & 0x08) != 0;
-            IgnorePathFinding = (flags & 0x10) != 0;
+            m_slowedDownByCars = (flags & 0x01) != 0;
+            m_slowedDownByPeds = (flags & 0x02) != 0;
+            m_stayInCurrentLevel = (flags & 0x04) != 0;
+            m_stayInFastLane = (flags & 0x08) != 0;
+            m_ignorePathFinding = (flags & 0x10) != 0;
             buf.Skip(2);
-            Destination = buf.ReadStruct<Vector3>();
+            m_destination = buf.ReadStruct<Vector3>();
             buf.Skip(32);
-            PathFindNodesCount = buf.ReadInt16();
+            m_pathFindNodesCount = buf.ReadInt16();
             buf.Skip(6);
 
             Debug.Assert(buf.Offset == SizeOf<AutoPilot>());
@@ -253,27 +85,27 @@ namespace GTASaveData.GTA3
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            buf.Write(CurrRouteNode);
-            buf.Write(NextRouteNode);
-            buf.Write(PrevRouteNode);
-            buf.Write(TimeEnteredCurve);
-            buf.Write(TimeToSpendOnCurrentCurve);
-            buf.Write(CurrPathNodeInfo);
-            buf.Write(NextPathNodeInfo);
-            buf.Write(PrevPathNodeInfo);
-            buf.Write(AntiReverseTimer);
-            buf.Write(TimeToStartMission);
-            buf.Write(PrevDirection);
-            buf.Write(CurrDirection);
-            buf.Write(NextDirection);
-            buf.Write(CurrLane);
-            buf.Write(NextLane);
-            buf.Write((byte) DrivingStyle);
-            buf.Write((byte) Mission);
-            buf.Write((byte) TempAction);
-            buf.Write(TimeTempAction);
-            buf.Write(MaxTrafficSpeed);
-            buf.Write(CruiseSpeed);
+            buf.Write(m_currRouteNode);
+            buf.Write(m_nextRouteNode);
+            buf.Write(m_prevRouteNode);
+            buf.Write(m_timeEnteredCurve);
+            buf.Write(m_timeToSpendOnCurrentCurve);
+            buf.Write(m_currPathNodeInfo);
+            buf.Write(m_nextPathNodeInfo);
+            buf.Write(m_prevPathNodeInfo);
+            buf.Write(m_antiReverseTimer);
+            buf.Write(m_timeToStartMission);
+            buf.Write(m_prevDirection);
+            buf.Write(m_currDirection);
+            buf.Write(m_nextDirection);
+            buf.Write(m_currLane);
+            buf.Write(m_nextLane);
+            buf.Write((byte) m_drivingStyle);
+            buf.Write((byte) m_mission);
+            buf.Write((byte) m_tempAction);
+            buf.Write(m_timeTempAction);
+            buf.Write(m_maxTrafficSpeed);
+            buf.Write(m_cruiseSpeed);
             byte flags = 0;
             if (SlowedDownByCars) flags |= 0x01;
             if (SlowedDownByPeds) flags |= 0x02;
@@ -282,9 +114,9 @@ namespace GTASaveData.GTA3
             if (IgnorePathFinding) flags |= 0x10;
             buf.Write(flags);
             buf.Skip(2);
-            buf.Write(Destination);
+            buf.Write(m_destination);
             buf.Skip(32);
-            buf.Write(PathFindNodesCount);
+            buf.Write(m_pathFindNodesCount);
             buf.Skip(6);
 
             Debug.Assert(buf.Offset == SizeOf<AutoPilot>());

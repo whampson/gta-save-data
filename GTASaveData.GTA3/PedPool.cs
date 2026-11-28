@@ -10,8 +10,6 @@ namespace GTASaveData.GTA3
     [SaveData]
     public partial class PedPool : SaveDataObject
     {
-        private ObservableArray<PlayerPed> m_playerPeds;
-
         /// <summary>
         /// The list of saved player peds.
         /// </summary>
@@ -19,15 +17,11 @@ namespace GTASaveData.GTA3
         /// There should always be at least one player ped otherwise the game
         /// will crash.
         /// </remarks>
-        public ObservableArray<PlayerPed> PlayerPeds
-        {
-            get { return m_playerPeds; }
-            set { m_playerPeds = value; OnPropertyChanged(); }
-        }
+        private ObservableArray<PlayerPed> m_playerPeds;
 
         public PedPool()
         {
-            PlayerPeds = new ObservableArray<PlayerPed>()
+            m_playerPeds = new ObservableArray<PlayerPed>()
             {
                 new PlayerPed()
             };
@@ -122,7 +116,7 @@ namespace GTASaveData.GTA3
         {
             int numPeds = buf.ReadInt32();
 
-            PlayerPeds.Clear();
+            m_playerPeds.Clear();
 
             for (int i = 0; i < numPeds; i++)
             {
@@ -139,7 +133,7 @@ namespace GTASaveData.GTA3
                 ped.MaxWantedLevel = buf.ReadInt32();
                 ped.MaxChaos = buf.ReadInt32();
                 ped.ModelName = buf.ReadChars(PlayerPed.ModelNameLength);
-                PlayerPeds.Add(ped);
+                m_playerPeds.Add(ped);
             }
 
             Debug.Assert(buf.Offset == SizeOf(this, prm));
@@ -147,9 +141,9 @@ namespace GTASaveData.GTA3
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            buf.Write(PlayerPeds.Count);
+            buf.Write(m_playerPeds.Count);
 
-            foreach (PlayerPed ped in PlayerPeds)
+            foreach (PlayerPed ped in m_playerPeds)
             {
                 buf.Write((int) ped.Type);
                 buf.Write(ped.ModelIndex);
@@ -169,7 +163,7 @@ namespace GTASaveData.GTA3
             int footerSize = 2 * sizeof(int) + PlayerPed.ModelNameLength;
 
             int size = 0;
-            foreach (PlayerPed ped in PlayerPeds)
+            foreach (PlayerPed ped in m_playerPeds)
             {
                 size += headerSize;
                 size += SizeOf(ped, prm);

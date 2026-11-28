@@ -11,22 +11,10 @@ namespace GTASaveData.GTA3
         private ObservableArray<Automobile> m_cars;
         private ObservableArray<Boat> m_boats;
 
-        public ObservableArray<Automobile> Cars
-        {
-            get { return m_cars; }
-            set { m_cars = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<Boat> Boats
-        {
-            get { return m_boats; }
-            set { m_boats = value; OnPropertyChanged(); }
-        }
-
         public VehiclePool()
         {
-            Cars = new ObservableArray<Automobile>();
-            Boats = new ObservableArray<Boat>();
+            m_cars = new ObservableArray<Automobile>();
+            m_boats = new ObservableArray<Boat>();
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
@@ -34,8 +22,8 @@ namespace GTASaveData.GTA3
             int numCars = buf.ReadInt32();
             int numBoats = buf.ReadInt32();
 
-            Cars.Clear();
-            Boats.Clear();
+            m_cars.Clear();
+            m_boats.Clear();
 
             for (int i = 0; i < numCars + numBoats; i++)
             {
@@ -46,13 +34,13 @@ namespace GTASaveData.GTA3
                 {
                     Automobile a = new Automobile(model, handle);
                     Serializer.Read(a, buf, prm);
-                    Cars.Add(a);
+                    m_cars.Add(a);
                 }
                 else if (type == VehicleType.Boat)
                 {
                     Boat b = new Boat(model, handle);
                     Serializer.Read(b, buf, prm);
-                    Boats.Add(b);
+                    m_boats.Add(b);
                 }
             }
 
@@ -61,10 +49,10 @@ namespace GTASaveData.GTA3
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            List<Vehicle> vehicles = Cars.Select(x => x as Vehicle).Concat(Boats.Select(x => x as Vehicle)).ToList();
+            List<Vehicle> vehicles = m_cars.Select(x => x as Vehicle).Concat(m_boats.Select(x => x as Vehicle)).ToList();
 
-            buf.Write(Cars.Count);
-            buf.Write(Boats.Count);
+            buf.Write(m_cars.Count);
+            buf.Write(m_boats.Count);
 
             foreach (Vehicle v in vehicles)
             {
@@ -80,8 +68,8 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             int headerSize = 2 * sizeof(int) + sizeof(short);
-            int sizeOfCars = (SizeOf<Automobile>(prm) + headerSize) * Cars.Count;
-            int sizeOfBoats = (SizeOf<Boat>(prm) + headerSize) * Boats.Count;
+            int sizeOfCars = (SizeOf<Automobile>(prm) + headerSize) * m_cars.Count;
+            int sizeOfBoats = (SizeOf<Boat>(prm) + headerSize) * m_boats.Count;
 
             return 2 * sizeof(int) + sizeOfCars + sizeOfBoats;
         }

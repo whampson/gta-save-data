@@ -107,741 +107,201 @@ namespace GTASaveData.VC
         private int m_cheatedCount;
         private ObservableArray<float> m_favoriteRadioStationList;
 
-        public int PeopleKilledByPlayer
-        {
-            get { return m_peopleKilledByPlayer; }
-            set { m_peopleKilledByPlayer = value; OnPropertyChanged(); }
-        }
-
-        public int PeopleKilledByOthers
-        {
-            get { return m_peopleKilledByOthers; }
-            set { m_peopleKilledByOthers = value; OnPropertyChanged(); }
-        }
-
-        public int CarsExploded
-        {
-            get { return m_carsExploded; }
-            set { m_carsExploded = value; OnPropertyChanged(); }
-        }
-
-        public int BoatsExploded
-        {
-            get { return m_boatsExploded; }
-            set { m_boatsExploded = value; OnPropertyChanged(); }
-        }
-
-        public int TyresPopped
-        {
-            get { return m_tyresPopped; }
-            set { m_tyresPopped = value; OnPropertyChanged(); }
-        }
-
-        public int RoundsFiredByPlayer
-        {
-            get { return m_roundsFiredByPlayer; }
-            set { m_roundsFiredByPlayer = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<int> PedsKilledOfThisType
-        {
-            get { return m_pedsKilledOfThisType; }
-            set { m_pedsKilledOfThisType = value; OnPropertyChanged(); }
-        }
-
-        public int HelisDestroyed
-        {
-            get { return m_helisDestroyed; }
-            set { m_helisDestroyed = value; OnPropertyChanged(); }
-        }
-
-        public float ProgressMade
-        {
-            get { return m_progressMade; }
-            set { m_progressMade = value; OnPropertyChanged(); }
-        }
-
-        public float TotalProgressInGame
-        {
-            get { return m_totalProgressInGame; }
-            set { m_totalProgressInGame = value; OnPropertyChanged(); }
-        }
-
-        public int KgsOfExplosivesUsed
-        {
-            get { return m_kgsOfExplosivesUsed; }
-            set { m_kgsOfExplosivesUsed = value; OnPropertyChanged(); }
-        }
-
-        public int BulletsThatHit
-        {
-            get { return m_bulletsThatHit; }
-            set { m_bulletsThatHit = value; OnPropertyChanged(); }
-        }
-
-        public int CarsCrushed
-        {
-            get { return m_carsCrushed; }
-            set { m_carsCrushed = value; OnPropertyChanged(); }
-        }
-
-        public int HeadsPopped
-        {
-            get { return m_headsPopped; }
-            set { m_headsPopped = value; OnPropertyChanged(); }
-        }
-
-        public int WantedStarsAttained
-        {
-            get { return m_wantedStarsAttained; }
-            set { m_wantedStarsAttained = value; OnPropertyChanged(); }
-        }
-
-        public int WantedStarsEvaded
-        {
-            get { return m_wantedStarsEvaded; }
-            set { m_wantedStarsEvaded = value; OnPropertyChanged(); }
-        }
-
-        public int TimesArrested
-        {
-            get { return m_timesArrested; }
-            set { m_timesArrested = value; OnPropertyChanged(); }
-        }
-
-        public int TimesDied
-        {
-            get { return m_timesDied; }
-            set { m_timesDied = value; OnPropertyChanged(); }
-        }
-
-        public int DaysPassed
-        {
-            get { return m_daysPassed; }
-            set { m_daysPassed = value; OnPropertyChanged(); }
-        }
-
-        public int SafeHouseVisits
-        {
-            get { return m_safeHouseVisits; }
-            set { m_safeHouseVisits = value; OnPropertyChanged(); }
-        }
-
-        public int Sprayings
-        {
-            get { return m_sprayings; }
-            set { m_sprayings = value; OnPropertyChanged(); }
-        }
-
-        public float MaximumJumpDistance
-        {
-            get { return m_maximumJumpDistance; }
-            set { m_maximumJumpDistance = value; OnPropertyChanged(); }
-        }
-
-        public float MaximumJumpHeight
-        {
-            get { return m_maximumJumpHeight; }
-            set { m_maximumJumpHeight = value; OnPropertyChanged(); }
-        }
-
-        public int MaximumJumpFlips
-        {
-            get { return m_maximumJumpFlips; }
-            set { m_maximumJumpFlips = value; OnPropertyChanged(); }
-        }
-
-        public int MaximumJumpSpins
-        {
-            get { return m_maximumJumpSpins; }
-            set { m_maximumJumpSpins = value; OnPropertyChanged(); }
-        }
-
-        public int BestStuntJump
-        {
-            get { return m_bestStuntJump; }
-            set { m_bestStuntJump = value; OnPropertyChanged(); }
-        }
-
-        public int NumberOfUniqueJumpsFound
-        {
-            get { return m_numberOfUniqueJumpsFound; }
-            set { m_numberOfUniqueJumpsFound = value; OnPropertyChanged(); }
-        }
-
-        public int TotalNumberOfUniqueJumps
-        {
-            get { return m_totalNumberOfUniqueJumps; }
-            set { m_totalNumberOfUniqueJumps = value; OnPropertyChanged(); }
-        }
-
-        public int MissionsGiven
-        {
-            get { return m_missionsGiven; }
-            set { m_missionsGiven = value; OnPropertyChanged(); }
-        }
-
-        public int PassengersDroppedOffWithTaxi
-        {
-            get { return m_passengersDroppedOffWithTaxi; }
-            set { m_passengersDroppedOffWithTaxi = value; OnPropertyChanged(); }
-        }
-
-        public int MoneyMadeWithTaxi
-        {
-            get { return m_moneyMadeWithTaxi; }
-            set { m_moneyMadeWithTaxi = value; OnPropertyChanged(); }
-        }
-
-        public bool IndustrialPassed
-        {
-            get { return m_industrialPassed; }
-            set { m_industrialPassed = value; OnPropertyChanged(); }
-        }
-
-        public bool CommercialPassed
-        {
-            get { return m_commercialPassed; }
-            set { m_commercialPassed = value; OnPropertyChanged(); }
-        }
-
-        public bool SuburbanPassed
-        {
-            get { return m_suburbanPassed; }
-            set { m_suburbanPassed = value; OnPropertyChanged(); }
-        }
-
-        public bool PamphletMissionPassed
-        {
-            get { return m_pamphletMissionPassed; }
-            set { m_pamphletMissionPassed = value; OnPropertyChanged(); }
-        }
-
-        public bool NoMoreHurricanes
-        {
-            get { return m_noMoreHurricanes; }
-            set { m_noMoreHurricanes = value; OnPropertyChanged(); }
-        }
-
-        public float DistanceTravelledOnFoot
-        {
-            get { return m_distanceTravelledOnFoot; }
-            set { m_distanceTravelledOnFoot = value; OnPropertyChanged(); }
-        }
-
-        public float DistanceTravelledByCar
-        {
-            get { return m_distanceTravelledByCar; }
-            set { m_distanceTravelledByCar = value; OnPropertyChanged(); }
-        }
-
-        public float DistanceTravelledByBike
-        {
-            get { return m_distanceTravelledByBike; }
-            set { m_distanceTravelledByBike = value; OnPropertyChanged(); }
-        }
-
-        public float DistanceTravelledByBoat
-        {
-            get { return m_distanceTravelledByBoat; }
-            set { m_distanceTravelledByBoat = value; OnPropertyChanged(); }
-        }
-
-        public float DistanceTravelledByGolfCart
-        {
-            get { return m_distanceTravelledByGolfCart; }
-            set { m_distanceTravelledByGolfCart = value; OnPropertyChanged(); }
-        }
-
-        public float DistanceTravelledByHelicopter
-        {
-            get { return m_distanceTravelledByHelicopter; }
-            set { m_distanceTravelledByHelicopter = value; OnPropertyChanged(); }
-        }
-
-        public float DistanceTravelledByPlane
-        {
-            get { return m_distanceTravelledByPlane; }
-            set { m_distanceTravelledByPlane = value; OnPropertyChanged(); }
-        }
-
-        public int LivesSavedWithAmbulance
-        {
-            get { return m_livesSavedWithAmbulance; }
-            set { m_livesSavedWithAmbulance = value; OnPropertyChanged(); }
-        }
-
-        public int CriminalsCaught
-        {
-            get { return m_criminalsCaught; }
-            set { m_criminalsCaught = value; OnPropertyChanged(); }
-        }
-
-        public int FiresExtinguished
-        {
-            get { return m_firesExtinguished; }
-            set { m_firesExtinguished = value; OnPropertyChanged(); }
-        }
-
-        public int HighestLevelVigilanteMission
-        {
-            get { return m_highestLevelVigilanteMission; }
-            set { m_highestLevelVigilanteMission = value; OnPropertyChanged(); }
-        }
-
-        public int HighestLevelAmbulanceMission
-        {
-            get { return m_highestLevelAmbulanceMission; }
-            set { m_highestLevelAmbulanceMission = value; OnPropertyChanged(); }
-        }
-
-        public int HighestLevelFireMission
-        {
-            get { return m_highestLevelFireMission; }
-            set { m_highestLevelFireMission = value; OnPropertyChanged(); }
-        }
-
-        public int PhotosTaken
-        {
-            get { return m_photosTaken; }
-            set { m_photosTaken = value; OnPropertyChanged(); }
-        }
-
-        public int NumberKillFrenziesPassed
-        {
-            get { return m_numberKillFrenziesPassed; }
-            set { m_numberKillFrenziesPassed = value; OnPropertyChanged(); }
-        }
-
-        public int TotalNumberKillFrenzies
-        {
-            get { return m_totalNumberKillFrenzies; }
-            set { m_totalNumberKillFrenzies = value; OnPropertyChanged(); }
-        }
-
-        public int TotalNumberMissions
-        {
-            get { return m_totalNumberMissions; }
-            set { m_totalNumberMissions = value; OnPropertyChanged(); }
-        }
-
-        public int FlightTime
-        {
-            get { return m_flightTime; }
-            set { m_flightTime = value; OnPropertyChanged(); }
-        }
-
-        public int TimesDrowned
-        {
-            get { return m_timesDrowned; }
-            set { m_timesDrowned = value; OnPropertyChanged(); }
-        }
-
-        public int SeagullsKilled
-        {
-            get { return m_seagullsKilled; }
-            set { m_seagullsKilled = value; OnPropertyChanged(); }
-        }
-
-        public float WeaponBudget
-        {
-            get { return m_weaponBudget; }
-            set { m_weaponBudget = value; OnPropertyChanged(); }
-        }
-
-        public float FashionBudget
-        {
-            get { return m_fashionBudget; }
-            set { m_fashionBudget = value; OnPropertyChanged(); }
-        }
-
-        public float LoanSharks
-        {
-            get { return m_loanSharks; }
-            set { m_loanSharks = value; OnPropertyChanged(); }
-        }
-
-        public float StoresKnockedOff
-        {
-            get { return m_storesKnockedOff; }
-            set { m_storesKnockedOff = value; OnPropertyChanged(); }
-        }
-
-        public float MovieStunts
-        {
-            get { return m_movieStunts; }
-            set { m_movieStunts = value; OnPropertyChanged(); }
-        }
-
-        public float Assassinations
-        {
-            get { return m_assassinations; }
-            set { m_assassinations = value; OnPropertyChanged(); }
-        }
-
-        public float PizzasDelivered
-        {
-            get { return m_pizzasDelivered; }
-            set { m_pizzasDelivered = value; OnPropertyChanged(); }
-        }
-
-        public float GarbagePickups
-        {
-            get { return m_garbagePickups; }
-            set { m_garbagePickups = value; OnPropertyChanged(); }
-        }
-
-        public float IceCreamSold
-        {
-            get { return m_iceCreamSold; }
-            set { m_iceCreamSold = value; OnPropertyChanged(); }
-        }
-
-        public float TopShootingRangeScore
-        {
-            get { return m_topShootingRangeScore; }
-            set { m_topShootingRangeScore = value; OnPropertyChanged(); }
-        }
-
-        public float ShootingRank
-        {
-            get { return m_shootingRank; }
-            set { m_shootingRank = value; OnPropertyChanged(); }
-        }
-
-        public int LongestWheelie
-        {
-            get { return m_longestWheelie; }
-            set { m_longestWheelie = value; OnPropertyChanged(); }
-        }
-
-        public int LongestStoppie
-        {
-            get { return m_longestStoppie; }
-            set { m_longestStoppie = value; OnPropertyChanged(); }
-        }
-
-        public int Longest2Wheel
-        {
-            get { return m_longest2Wheel; }
-            set { m_longest2Wheel = value; OnPropertyChanged(); }
-        }
-
-        public float LongestWheelieDist
-        {
-            get { return m_longestWheelieDist; }
-            set { m_longestWheelieDist = value; OnPropertyChanged(); }
-        }
-
-        public float LongestStoppieDist
-        {
-            get { return m_longestStoppieDist; }
-            set { m_longestStoppieDist = value; OnPropertyChanged(); }
-        }
-
-        public float Longest2WheelDist
-        {
-            get { return m_longest2WheelDist; }
-            set { m_longest2WheelDist = value; OnPropertyChanged(); }
-        }
-
-        public float LongestFacePlantDist
-        {
-            get { return m_longestFacePlantDist; }
-            set { m_longestFacePlantDist = value; OnPropertyChanged(); }
-        }
-
-        public float PropertyBudget
-        {
-            get { return m_propertyBudget; }
-            set { m_propertyBudget = value; OnPropertyChanged(); }
-        }
-
-        public float AutoPaintingBudget
-        {
-            get { return m_autoPaintingBudget; }
-            set { m_autoPaintingBudget = value; OnPropertyChanged(); }
-        }
-
-        public int PropertyDestroyed
-        {
-            get { return m_propertyDestroyed; }
-            set { m_propertyDestroyed = value; OnPropertyChanged(); }
-        }
-
-        public int NumPropertyOwned
-        {
-            get { return m_numPropertyOwned; }
-            set { m_numPropertyOwned = value; OnPropertyChanged(); }
-        }
-
-        public int BloodRingKills
-        {
-            get { return m_bloodRingKills; }
-            set { m_bloodRingKills = value; OnPropertyChanged(); }
-        }
-
-        public int BloodRingTime
-        {
-            get { return m_bloodRingTime; }
-            set { m_bloodRingTime = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<bool> PropertyOwned
-        {
-            get { return m_propertyOwned; }
-            set { m_propertyOwned = value; OnPropertyChanged(); }
-        }
-
-        public float HighestChaseValue
-        {
-            get { return m_highestChaseValue; }
-            set { m_highestChaseValue = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<int> FastestTimes
-        {
-            get { return m_fastestTimes; }
-            set { m_fastestTimes = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<int> HighestScores
-        {
-            get { return m_highestScores; }
-            set { m_highestScores = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<int> BestPositions
-        {
-            get { return m_bestPositions; }
-            set { m_bestPositions = value; OnPropertyChanged(); }
-        }
-
-        public int KillsSinceLastCheckpoint
-        {
-            get { return m_killsSinceLastCheckpoint; }
-            set { m_killsSinceLastCheckpoint = value; OnPropertyChanged(); }
-        }
-
-        public int TotalLegitimateKills
-        {
-            get { return m_totalLegitimateKills; }
-            set { m_totalLegitimateKills = value; OnPropertyChanged(); }
-        }
-
-        public string LastMissionPassedName
-        {
-            get { return m_lastMissionPassedName; }
-            set { m_lastMissionPassedName = value; OnPropertyChanged(); }
-        }
-
-        public int CheatedCount
-        {
-            get { return m_cheatedCount; }
-            set { m_cheatedCount = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<float> FavoriteRadioStationList
-        {
-            get { return m_favoriteRadioStationList; }
-            set { m_favoriteRadioStationList = value; OnPropertyChanged(); }
-        }
-
         public Stats()
         {
-            PedsKilledOfThisType = ArrayHelper.CreateArray<int>(NumPedTypes);
-            PropertyOwned = ArrayHelper.CreateArray<bool>(NumProperties);
-            FastestTimes = ArrayHelper.CreateArray<int>(NumFastestTimes);
-            HighestScores = ArrayHelper.CreateArray<int>(NumHighestScores);
-            BestPositions = ArrayHelper.CreateArray<int>(NumBestPositions);
-            FavoriteRadioStationList = ArrayHelper.CreateArray<float>(NumRadioStations);
-            LastMissionPassedName = "";
+            m_pedsKilledOfThisType = ArrayHelper.CreateArray<int>(NumPedTypes);
+            m_propertyOwned = ArrayHelper.CreateArray<bool>(NumProperties);
+            m_fastestTimes = ArrayHelper.CreateArray<int>(NumFastestTimes);
+            m_highestScores = ArrayHelper.CreateArray<int>(NumHighestScores);
+            m_bestPositions = ArrayHelper.CreateArray<int>(NumBestPositions);
+            m_favoriteRadioStationList = ArrayHelper.CreateArray<float>(NumRadioStations);
+            m_lastMissionPassedName = "";
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            PeopleKilledByPlayer = buf.ReadInt32();
-            PeopleKilledByOthers = buf.ReadInt32();
-            CarsExploded = buf.ReadInt32();
-            BoatsExploded = buf.ReadInt32();
-            TyresPopped = buf.ReadInt32();
-            RoundsFiredByPlayer = buf.ReadInt32();
-            PedsKilledOfThisType = buf.ReadArray<int>(NumPedTypes);
-            HelisDestroyed = buf.ReadInt32();
-            ProgressMade = buf.ReadFloat();
-            TotalProgressInGame = buf.ReadFloat();
-            KgsOfExplosivesUsed = buf.ReadInt32();
-            BulletsThatHit = buf.ReadInt32();
-            HeadsPopped = buf.ReadInt32();
-            WantedStarsAttained = buf.ReadInt32();
-            WantedStarsEvaded = buf.ReadInt32();
-            TimesArrested = buf.ReadInt32();
-            TimesDied = buf.ReadInt32();
-            DaysPassed = buf.ReadInt32();
-            SafeHouseVisits = buf.ReadInt32();
-            Sprayings = buf.ReadInt32();
-            MaximumJumpDistance = buf.ReadFloat();
-            MaximumJumpHeight = buf.ReadFloat();
-            MaximumJumpFlips = buf.ReadInt32();
-            MaximumJumpSpins = buf.ReadInt32();
-            BestStuntJump = buf.ReadInt32();
-            NumberOfUniqueJumpsFound = buf.ReadInt32();
-            TotalNumberOfUniqueJumps = buf.ReadInt32();
-            MissionsGiven = buf.ReadInt32();
-            PassengersDroppedOffWithTaxi = buf.ReadInt32();
-            MoneyMadeWithTaxi = buf.ReadInt32();
-            IndustrialPassed = buf.ReadBool(4);
-            CommercialPassed = buf.ReadBool(4);
-            SuburbanPassed = buf.ReadBool(4);
-            PamphletMissionPassed = buf.ReadBool(4);
-            NoMoreHurricanes = buf.ReadBool(4);
-            DistanceTravelledOnFoot = buf.ReadFloat();
-            DistanceTravelledByCar = buf.ReadFloat();
-            DistanceTravelledByBike = buf.ReadFloat();
-            DistanceTravelledByBoat = buf.ReadFloat();
-            DistanceTravelledByGolfCart = buf.ReadFloat();
-            DistanceTravelledByHelicopter = buf.ReadFloat();
-            DistanceTravelledByPlane = buf.ReadFloat();
-            LivesSavedWithAmbulance = buf.ReadInt32();
-            CriminalsCaught = buf.ReadInt32();
-            FiresExtinguished = buf.ReadInt32();
-            HighestLevelVigilanteMission = buf.ReadInt32();
-            HighestLevelAmbulanceMission = buf.ReadInt32();
-            HighestLevelFireMission = buf.ReadInt32();
-            PhotosTaken = buf.ReadInt32();
-            NumberKillFrenziesPassed = buf.ReadInt32();
-            TotalNumberKillFrenzies = buf.ReadInt32();
-            TotalNumberMissions = buf.ReadInt32();
-            FlightTime = buf.ReadInt32();
-            TimesDrowned = buf.ReadInt32();
-            SeagullsKilled = buf.ReadInt32();
-            WeaponBudget = buf.ReadFloat();
-            FashionBudget = buf.ReadFloat();
-            LoanSharks = buf.ReadFloat();
-            StoresKnockedOff = buf.ReadFloat();
-            MovieStunts = buf.ReadFloat();
-            Assassinations = buf.ReadFloat();
-            PizzasDelivered = buf.ReadFloat();
-            GarbagePickups = buf.ReadFloat();
-            IceCreamSold = buf.ReadFloat();
-            TopShootingRangeScore = buf.ReadFloat();
-            ShootingRank = buf.ReadFloat();
-            LongestWheelie = buf.ReadInt32();
-            LongestStoppie = buf.ReadInt32();
-            Longest2Wheel = buf.ReadInt32();
-            LongestWheelieDist = buf.ReadFloat();
-            LongestStoppieDist = buf.ReadFloat();
-            Longest2WheelDist = buf.ReadFloat();
-            PropertyBudget = buf.ReadFloat();
-            AutoPaintingBudget = buf.ReadFloat();
-            PropertyDestroyed = buf.ReadInt32();
-            NumPropertyOwned = buf.ReadInt32();
-            BloodRingKills = buf.ReadInt32();
-            BloodRingTime = buf.ReadInt32();
-            PropertyOwned = buf.ReadArray<bool>(NumProperties);
-            HighestChaseValue = buf.ReadFloat();
-            FastestTimes = buf.ReadArray<int>(NumFastestTimes);
-            HighestScores = buf.ReadArray<int>(NumHighestScores);
-            BestPositions = buf.ReadArray<int>(NumBestPositions);
-            KillsSinceLastCheckpoint = buf.ReadInt32();
-            TotalLegitimateKills = buf.ReadInt32();
-            LastMissionPassedName = buf.ReadChars(LastMissionPassedNameLength);
-            CheatedCount = buf.ReadInt32();
-            FavoriteRadioStationList = buf.ReadArray<float>(NumRadioStations);
+            m_peopleKilledByPlayer = buf.ReadInt32();
+            m_peopleKilledByOthers = buf.ReadInt32();
+            m_carsExploded = buf.ReadInt32();
+            m_boatsExploded = buf.ReadInt32();
+            m_tyresPopped = buf.ReadInt32();
+            m_roundsFiredByPlayer = buf.ReadInt32();
+            m_pedsKilledOfThisType = buf.ReadArray<int>(NumPedTypes);
+            m_helisDestroyed = buf.ReadInt32();
+            m_progressMade = buf.ReadFloat();
+            m_totalProgressInGame = buf.ReadFloat();
+            m_kgsOfExplosivesUsed = buf.ReadInt32();
+            m_bulletsThatHit = buf.ReadInt32();
+            m_headsPopped = buf.ReadInt32();
+            m_wantedStarsAttained = buf.ReadInt32();
+            m_wantedStarsEvaded = buf.ReadInt32();
+            m_timesArrested = buf.ReadInt32();
+            m_timesDied = buf.ReadInt32();
+            m_daysPassed = buf.ReadInt32();
+            m_safeHouseVisits = buf.ReadInt32();
+            m_sprayings = buf.ReadInt32();
+            m_maximumJumpDistance = buf.ReadFloat();
+            m_maximumJumpHeight = buf.ReadFloat();
+            m_maximumJumpFlips = buf.ReadInt32();
+            m_maximumJumpSpins = buf.ReadInt32();
+            m_bestStuntJump = buf.ReadInt32();
+            m_numberOfUniqueJumpsFound = buf.ReadInt32();
+            m_totalNumberOfUniqueJumps = buf.ReadInt32();
+            m_missionsGiven = buf.ReadInt32();
+            m_passengersDroppedOffWithTaxi = buf.ReadInt32();
+            m_moneyMadeWithTaxi = buf.ReadInt32();
+            m_industrialPassed = buf.ReadBool(4);
+            m_commercialPassed = buf.ReadBool(4);
+            m_suburbanPassed = buf.ReadBool(4);
+            m_pamphletMissionPassed = buf.ReadBool(4);
+            m_noMoreHurricanes = buf.ReadBool(4);
+            m_distanceTravelledOnFoot = buf.ReadFloat();
+            m_distanceTravelledByCar = buf.ReadFloat();
+            m_distanceTravelledByBike = buf.ReadFloat();
+            m_distanceTravelledByBoat = buf.ReadFloat();
+            m_distanceTravelledByGolfCart = buf.ReadFloat();
+            m_distanceTravelledByHelicopter = buf.ReadFloat();
+            m_distanceTravelledByPlane = buf.ReadFloat();
+            m_livesSavedWithAmbulance = buf.ReadInt32();
+            m_criminalsCaught = buf.ReadInt32();
+            m_firesExtinguished = buf.ReadInt32();
+            m_highestLevelVigilanteMission = buf.ReadInt32();
+            m_highestLevelAmbulanceMission = buf.ReadInt32();
+            m_highestLevelFireMission = buf.ReadInt32();
+            m_photosTaken = buf.ReadInt32();
+            m_numberKillFrenziesPassed = buf.ReadInt32();
+            m_totalNumberKillFrenzies = buf.ReadInt32();
+            m_totalNumberMissions = buf.ReadInt32();
+            m_flightTime = buf.ReadInt32();
+            m_timesDrowned = buf.ReadInt32();
+            m_seagullsKilled = buf.ReadInt32();
+            m_weaponBudget = buf.ReadFloat();
+            m_fashionBudget = buf.ReadFloat();
+            m_loanSharks = buf.ReadFloat();
+            m_storesKnockedOff = buf.ReadFloat();
+            m_movieStunts = buf.ReadFloat();
+            m_assassinations = buf.ReadFloat();
+            m_pizzasDelivered = buf.ReadFloat();
+            m_garbagePickups = buf.ReadFloat();
+            m_iceCreamSold = buf.ReadFloat();
+            m_topShootingRangeScore = buf.ReadFloat();
+            m_shootingRank = buf.ReadFloat();
+            m_longestWheelie = buf.ReadInt32();
+            m_longestStoppie = buf.ReadInt32();
+            m_longest2Wheel = buf.ReadInt32();
+            m_longestWheelieDist = buf.ReadFloat();
+            m_longestStoppieDist = buf.ReadFloat();
+            m_longest2WheelDist = buf.ReadFloat();
+            m_propertyBudget = buf.ReadFloat();
+            m_autoPaintingBudget = buf.ReadFloat();
+            m_propertyDestroyed = buf.ReadInt32();
+            m_numPropertyOwned = buf.ReadInt32();
+            m_bloodRingKills = buf.ReadInt32();
+            m_bloodRingTime = buf.ReadInt32();
+            m_propertyOwned = buf.ReadArray<bool>(NumProperties);
+            m_highestChaseValue = buf.ReadFloat();
+            m_fastestTimes = buf.ReadArray<int>(NumFastestTimes);
+            m_highestScores = buf.ReadArray<int>(NumHighestScores);
+            m_bestPositions = buf.ReadArray<int>(NumBestPositions);
+            m_killsSinceLastCheckpoint = buf.ReadInt32();
+            m_totalLegitimateKills = buf.ReadInt32();
+            m_lastMissionPassedName = buf.ReadChars(LastMissionPassedNameLength);
+            m_cheatedCount = buf.ReadInt32();
+            m_favoriteRadioStationList = buf.ReadArray<float>(NumRadioStations);
 
             Debug.Assert(buf.Offset == GetSize(prm));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            buf.Write(PeopleKilledByPlayer);
-            buf.Write(PeopleKilledByOthers);
-            buf.Write(CarsExploded);
-            buf.Write(BoatsExploded);
-            buf.Write(TyresPopped);
-            buf.Write(RoundsFiredByPlayer);
-            buf.Write(PedsKilledOfThisType, NumPedTypes);
-            buf.Write(HelisDestroyed);
-            buf.Write(ProgressMade);
-            buf.Write(TotalProgressInGame);
-            buf.Write(KgsOfExplosivesUsed);
-            buf.Write(BulletsThatHit);
-            buf.Write(HeadsPopped);
-            buf.Write(WantedStarsAttained);
-            buf.Write(WantedStarsEvaded);
-            buf.Write(TimesArrested);
-            buf.Write(TimesDied);
-            buf.Write(DaysPassed);
-            buf.Write(SafeHouseVisits);
-            buf.Write(Sprayings);
-            buf.Write(MaximumJumpDistance);
-            buf.Write(MaximumJumpHeight);
-            buf.Write(MaximumJumpFlips);
-            buf.Write(MaximumJumpSpins);
-            buf.Write(BestStuntJump);
-            buf.Write(NumberOfUniqueJumpsFound);
-            buf.Write(TotalNumberOfUniqueJumps);
-            buf.Write(MissionsGiven);
-            buf.Write(PassengersDroppedOffWithTaxi);
-            buf.Write(MoneyMadeWithTaxi);
-            buf.Write(IndustrialPassed, 4);
-            buf.Write(CommercialPassed, 4);
-            buf.Write(SuburbanPassed, 4);
-            buf.Write(PamphletMissionPassed, 4);
-            buf.Write(NoMoreHurricanes, 4);
-            buf.Write(DistanceTravelledOnFoot);
-            buf.Write(DistanceTravelledByCar);
-            buf.Write(DistanceTravelledByBike);
-            buf.Write(DistanceTravelledByBoat);
-            buf.Write(DistanceTravelledByGolfCart);
-            buf.Write(DistanceTravelledByHelicopter);
-            buf.Write(DistanceTravelledByPlane);
-            buf.Write(LivesSavedWithAmbulance);
-            buf.Write(CriminalsCaught);
-            buf.Write(FiresExtinguished);
-            buf.Write(HighestLevelVigilanteMission);
-            buf.Write(HighestLevelAmbulanceMission);
-            buf.Write(HighestLevelFireMission);
-            buf.Write(PhotosTaken);
-            buf.Write(NumberKillFrenziesPassed);
-            buf.Write(TotalNumberKillFrenzies);
-            buf.Write(TotalNumberMissions);
-            buf.Write(FlightTime);
-            buf.Write(TimesDrowned);
-            buf.Write(SeagullsKilled);
-            buf.Write(WeaponBudget);
-            buf.Write(FashionBudget);
-            buf.Write(LoanSharks);
-            buf.Write(StoresKnockedOff);
-            buf.Write(MovieStunts);
-            buf.Write(Assassinations);
-            buf.Write(PizzasDelivered);
-            buf.Write(GarbagePickups);
-            buf.Write(IceCreamSold);
-            buf.Write(TopShootingRangeScore);
-            buf.Write(ShootingRank);
-            buf.Write(LongestWheelie);
-            buf.Write(LongestStoppie);
-            buf.Write(Longest2Wheel);
-            buf.Write(LongestWheelieDist);
-            buf.Write(LongestStoppieDist);
-            buf.Write(Longest2WheelDist);
-            buf.Write(PropertyBudget);
-            buf.Write(AutoPaintingBudget);
-            buf.Write(PropertyDestroyed);
-            buf.Write(NumPropertyOwned);
-            buf.Write(BloodRingKills);
-            buf.Write(BloodRingTime);
-            buf.Write(PropertyOwned, NumProperties);
-            buf.Write(HighestChaseValue);
-            buf.Write(FastestTimes, NumFastestTimes);
-            buf.Write(HighestScores, NumHighestScores);
-            buf.Write(BestPositions, NumBestPositions);
-            buf.Write(KillsSinceLastCheckpoint);
-            buf.Write(TotalLegitimateKills);
-            buf.Write(LastMissionPassedName, LastMissionPassedNameLength);
-            buf.Write(CheatedCount);
-            buf.Write(FavoriteRadioStationList, NumRadioStations);
+            buf.Write(m_peopleKilledByPlayer);
+            buf.Write(m_peopleKilledByOthers);
+            buf.Write(m_carsExploded);
+            buf.Write(m_boatsExploded);
+            buf.Write(m_tyresPopped);
+            buf.Write(m_roundsFiredByPlayer);
+            buf.Write(m_pedsKilledOfThisType, NumPedTypes);
+            buf.Write(m_helisDestroyed);
+            buf.Write(m_progressMade);
+            buf.Write(m_totalProgressInGame);
+            buf.Write(m_kgsOfExplosivesUsed);
+            buf.Write(m_bulletsThatHit);
+            buf.Write(m_headsPopped);
+            buf.Write(m_wantedStarsAttained);
+            buf.Write(m_wantedStarsEvaded);
+            buf.Write(m_timesArrested);
+            buf.Write(m_timesDied);
+            buf.Write(m_daysPassed);
+            buf.Write(m_safeHouseVisits);
+            buf.Write(m_sprayings);
+            buf.Write(m_maximumJumpDistance);
+            buf.Write(m_maximumJumpHeight);
+            buf.Write(m_maximumJumpFlips);
+            buf.Write(m_maximumJumpSpins);
+            buf.Write(m_bestStuntJump);
+            buf.Write(m_numberOfUniqueJumpsFound);
+            buf.Write(m_totalNumberOfUniqueJumps);
+            buf.Write(m_missionsGiven);
+            buf.Write(m_passengersDroppedOffWithTaxi);
+            buf.Write(m_moneyMadeWithTaxi);
+            buf.Write(m_industrialPassed, 4);
+            buf.Write(m_commercialPassed, 4);
+            buf.Write(m_suburbanPassed, 4);
+            buf.Write(m_pamphletMissionPassed, 4);
+            buf.Write(m_noMoreHurricanes, 4);
+            buf.Write(m_distanceTravelledOnFoot);
+            buf.Write(m_distanceTravelledByCar);
+            buf.Write(m_distanceTravelledByBike);
+            buf.Write(m_distanceTravelledByBoat);
+            buf.Write(m_distanceTravelledByGolfCart);
+            buf.Write(m_distanceTravelledByHelicopter);
+            buf.Write(m_distanceTravelledByPlane);
+            buf.Write(m_livesSavedWithAmbulance);
+            buf.Write(m_criminalsCaught);
+            buf.Write(m_firesExtinguished);
+            buf.Write(m_highestLevelVigilanteMission);
+            buf.Write(m_highestLevelAmbulanceMission);
+            buf.Write(m_highestLevelFireMission);
+            buf.Write(m_photosTaken);
+            buf.Write(m_numberKillFrenziesPassed);
+            buf.Write(m_totalNumberKillFrenzies);
+            buf.Write(m_totalNumberMissions);
+            buf.Write(m_flightTime);
+            buf.Write(m_timesDrowned);
+            buf.Write(m_seagullsKilled);
+            buf.Write(m_weaponBudget);
+            buf.Write(m_fashionBudget);
+            buf.Write(m_loanSharks);
+            buf.Write(m_storesKnockedOff);
+            buf.Write(m_movieStunts);
+            buf.Write(m_assassinations);
+            buf.Write(m_pizzasDelivered);
+            buf.Write(m_garbagePickups);
+            buf.Write(m_iceCreamSold);
+            buf.Write(m_topShootingRangeScore);
+            buf.Write(m_shootingRank);
+            buf.Write(m_longestWheelie);
+            buf.Write(m_longestStoppie);
+            buf.Write(m_longest2Wheel);
+            buf.Write(m_longestWheelieDist);
+            buf.Write(m_longestStoppieDist);
+            buf.Write(m_longest2WheelDist);
+            buf.Write(m_propertyBudget);
+            buf.Write(m_autoPaintingBudget);
+            buf.Write(m_propertyDestroyed);
+            buf.Write(m_numPropertyOwned);
+            buf.Write(m_bloodRingKills);
+            buf.Write(m_bloodRingTime);
+            buf.Write(m_propertyOwned, NumProperties);
+            buf.Write(m_highestChaseValue);
+            buf.Write(m_fastestTimes, NumFastestTimes);
+            buf.Write(m_highestScores, NumHighestScores);
+            buf.Write(m_bestPositions, NumBestPositions);
+            buf.Write(m_killsSinceLastCheckpoint);
+            buf.Write(m_totalLegitimateKills);
+            buf.Write(m_lastMissionPassedName, LastMissionPassedNameLength);
+            buf.Write(m_cheatedCount);
+            buf.Write(m_favoriteRadioStationList, NumRadioStations);
 
             Debug.Assert(buf.Offset == GetSize(prm));
         }

@@ -11,19 +11,13 @@ namespace GTASaveData.GTA3
     {
         private ObservableArray<PathNode> m_pathNodes;
 
-        public ObservableArray<PathNode> PathNodes
-        {
-            get { return m_pathNodes; }
-            set { m_pathNodes = value; OnPropertyChanged(); }
-        }
-
         public PathData()
             : this(0)
         { }
 
         public PathData(int size)
         {
-            PathNodes = ArrayHelper.CreateArray<PathNode>((size / 2) * 8);
+            m_pathNodes = ArrayHelper.CreateArray<PathNode>((size / 2) * 8);
         }
 
         public static PathData Load(byte[] data)
@@ -41,14 +35,14 @@ namespace GTASaveData.GTA3
 
             Debug.Assert(n != 0);
 
-            for (int i = 0; i < PathNodes.Count; i++)
+            for (int i = 0; i < m_pathNodes.Count; i++)
             {
-                PathNodes[i].Disabled = ((data[i / 8] & (1 << i % 8)) != 0);
+                m_pathNodes[i].Disabled = ((data[i / 8] & (1 << i % 8)) != 0);
             }
 
-            for (int i = 0; i < PathNodes.Count; i++)
+            for (int i = 0; i < m_pathNodes.Count; i++)
             {
-                PathNodes[i].BetweenLevels = ((data[i / 8 + n] & (1 << i % 8)) != 0);
+                m_pathNodes[i].BetweenLevels = ((data[i / 8 + n] & (1 << i % 8)) != 0);
             }
 
             Debug.Assert(buf.Offset == data.Length);
@@ -60,7 +54,7 @@ namespace GTASaveData.GTA3
             byte[] data = new byte[size];
             int n = size / 2;
 
-            for (int i = 0; i < PathNodes.Count; i++)
+            for (int i = 0; i < m_pathNodes.Count; i++)
             {
                 if (PathNodes[i].Disabled)
                     data[i / 8] |= (byte) (1 << i % 8);
@@ -68,7 +62,7 @@ namespace GTASaveData.GTA3
                     data[i / 8] &= (byte) ~(1 << i % 8);
             }
 
-            for (int i = 0; i < PathNodes.Count; i++)
+            for (int i = 0; i < m_pathNodes.Count; i++)
             {
                 if (PathNodes[i].BetweenLevels)
                     data[i / 8 + n] |= (byte) (1 << i % 8);

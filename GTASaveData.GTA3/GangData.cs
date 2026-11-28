@@ -12,12 +12,6 @@ namespace GTASaveData.GTA3
 
         private ObservableArray<Gang> m_gangs;
 
-        public ObservableArray<Gang> Gangs
-        {
-            get { return m_gangs; }
-            set { m_gangs = value;OnPropertyChanged(); }
-        }
-
         public Gang GetGang(int gangIndex)
         {
             return this[gangIndex];
@@ -40,7 +34,7 @@ namespace GTASaveData.GTA3
 
         public GangData()
         {
-            Gangs = ArrayHelper.CreateArray<Gang>(MaxNumGangs);
+            m_gangs = ArrayHelper.CreateArray<Gang>(MaxNumGangs);
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
@@ -48,7 +42,7 @@ namespace GTASaveData.GTA3
             int size = SaveHelper.ReadBlockHeader(buf, out string tag);
             Debug.Assert(tag == "GNG");
 
-            Gangs = buf.ReadArray<Gang>(MaxNumGangs);
+            m_gangs = buf.ReadArray<Gang>(MaxNumGangs);
 
             Debug.Assert(buf.Offset == SizeOf<GangData>());
             Debug.Assert(size == SizeOf<GangData>() - SaveHelper.BlockHeaderSize);
@@ -57,7 +51,7 @@ namespace GTASaveData.GTA3
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
             SaveHelper.WriteBlockHeader(buf, "GNG", SizeOf<GangData>() - SaveHelper.BlockHeaderSize);
-            buf.Write(Gangs, MaxNumGangs);
+            buf.Write(m_gangs, MaxNumGangs);
 
             Debug.Assert(buf.Offset == SizeOf<GangData>());
         }

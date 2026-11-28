@@ -12,21 +12,15 @@ namespace GTASaveData.GTA3
     {
         private ObservableArray<ParticleObject> m_objects;
 
-        public ObservableArray<ParticleObject> Objects
-        {
-            get { return m_objects; }
-            set { m_objects = value; OnPropertyChanged(); }
-        }
-
         public ParticleData()
         {
-            Objects = new ObservableArray<ParticleObject>();
+            m_objects = new ObservableArray<ParticleObject>();
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             int numObjects = buf.ReadInt32();
-            Objects = buf.ReadArray<ParticleObject>(numObjects);
+            m_objects = buf.ReadArray<ParticleObject>(numObjects);
             buf.Skip(SizeOf<ParticleObject>(prm));
 
             Debug.Assert(buf.Offset == SizeOf(this, prm));
@@ -34,9 +28,9 @@ namespace GTASaveData.GTA3
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            int numObjects = Objects.Count;
+            int numObjects = m_objects.Count;
             buf.Write(numObjects);
-            buf.Write(Objects, numObjects);
+            buf.Write(m_objects, numObjects);
             buf.Skip(SizeOf<ParticleObject>(prm));  // game writes extra ParticleObject for some reason
 
             Debug.Assert(buf.Offset == SizeOf(this, prm));

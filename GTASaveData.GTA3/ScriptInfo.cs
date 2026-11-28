@@ -1,5 +1,6 @@
-using ICSharpCode.SharpZipLib.Zip.Compression;
 using System.Diagnostics;
+using System.IO;
+using System.IO.Compression;
 using System.Text;
 
 namespace GTASaveData.GTA3
@@ -38,8 +39,6 @@ namespace GTASaveData.GTA3
 
             do
             {
-                Inflater inflater = new Inflater();
-
                 long magic = compressed.ReadInt64();     // 9E2A83C1h
                 long maxBufSize = compressed.ReadInt64();
                 long compBufSize = compressed.ReadInt64();
@@ -54,11 +53,19 @@ namespace GTASaveData.GTA3
                 byte[] compBuf = compressed.ReadBytes((int) compBufSize);
                 byte[] outBuf = new byte[outBufSize];
 
-                inflater.SetInput(compBuf);
-                int size = inflater.Inflate(outBuf);
+                using (MemoryStream compressedStream = new MemoryStream(compBuf))
+                using (ZLibStream inflater = new ZLibStream(compressedStream, CompressionMode.Decompress))
+                {
+                    int size = 0;
+                    int read;
+                    while ((read = inflater.Read(outBuf, size, outBuf.Length - size)) > 0)
+                    {
+                        size += read;
+                    }
 
-                Debug.Assert(size == outBufSize);
-                expanded.Write(outBuf, 0, size);
+                    Debug.Assert(size == outBufSize);
+                    expanded.Write(outBuf, 0, size);
+                }
 
             } while (compressed.Position < compressed.Length);
 

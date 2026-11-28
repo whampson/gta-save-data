@@ -22,7 +22,7 @@
 
         protected override int GetSize(SerializationParams p)
         {
-            return WorkBuffer.Count;
+            return m_workBuffer.Count;
         }
     }
 }

@@ -15,43 +15,25 @@ namespace GTASaveData.GTA3
         private int m_numActivePhones;
         private ObservableArray<Phone> m_phones;
 
-        public int NumPhones
-        {
-            get { return m_numPhones; }
-            set { m_numPhones = value; OnPropertyChanged(); }
-        }
-
-        public int NumActivePhones
-        {
-            get { return m_numActivePhones; }
-            set { m_numActivePhones = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<Phone> Phones
-        {
-            get { return m_phones; }
-            set { m_phones = value; OnPropertyChanged(); }
-        }
-
         public PhoneData()
         {
-            Phones = ArrayHelper.CreateArray<Phone>(MaxNumPhones);
+            m_phones = ArrayHelper.CreateArray<Phone>(MaxNumPhones);
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            NumPhones = buf.ReadInt32();
-            NumActivePhones = buf.ReadInt32();
-            Phones = buf.ReadArray<Phone>(MaxNumPhones);
+            m_numPhones = buf.ReadInt32();
+            m_numActivePhones = buf.ReadInt32();
+            m_phones = buf.ReadArray<Phone>(MaxNumPhones);
 
             Debug.Assert(buf.Offset == SizeOf<PhoneData>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            buf.Write(NumPhones);
-            buf.Write(NumActivePhones);
-            buf.Write(Phones, MaxNumPhones);
+            buf.Write(m_numPhones);
+            buf.Write(m_numActivePhones);
+            buf.Write(m_phones, MaxNumPhones);
 
             Debug.Assert(buf.Offset == SizeOf<PhoneData>());
         }

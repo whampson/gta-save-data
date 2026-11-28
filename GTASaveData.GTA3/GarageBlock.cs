@@ -20,45 +20,22 @@ namespace GTASaveData.GTA3
         private const int JunkSize = 244;
         private const int JunkSizeDE = 756;
 
-        private int m_numGarages;
-        private bool m_bombsAreFree;
-        private bool m_respraysAreFree;
-        private int m_carsCollected;
-        private int m_bankVansCollected;
-        private int m_policeCarsCollected;
-        private CollectCars1Types m_carTypesCollected1;
-        private CollectCars2Types m_carTypesCollected2;
-        private CollectCar3Types m_carTypesCollected3;
-        private uint m_lastTimeHelpMessage;
-        private ObservableArray<StoredCar> m_carsInSafeHouse;
-        private ObservableArray<Garage> m_garages;
-
         /// <summary>
         /// The number of slots used in the <see cref="Garages"/> array.
         /// </summary>
-        public int NumGarages
-        {
-            get { return m_numGarages; }
-            set { m_numGarages = value; OnPropertyChanged(); }
-        }
+        private int m_numGarages;
 
         /// <summary>
         /// When set, bombs fitted to the player's vehicle at 8-Ball's Bomb Shop incur zero cost.
         /// </summary>
-        public bool FreeBombs
-        {
-            get { return m_bombsAreFree; }
-            set { m_bombsAreFree = value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("FreeBombs")]
+        private bool m_bombsAreFree;
 
         /// <summary>
         /// When set, Pay'n'Spray visits incur zero cost.
         /// </summary>
-        public bool FreeResprays
-        {
-            get { return m_respraysAreFree; }
-            set { m_respraysAreFree = value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("FreeResprays")]
+        private bool m_respraysAreFree;
 
         /// <summary>
         /// Unused variable meant to keep track of cars collected.
@@ -67,11 +44,7 @@ namespace GTASaveData.GTA3
         /// <remarks>
         /// This field is totally useless; it is not used at all by the game.
         /// </remarks>
-        public int CarsCollected
-        {
-            get { return m_carsCollected; }
-            set { m_carsCollected = value; OnPropertyChanged(); }
-        }
+        private int m_carsCollected;
 
         /// <summary>
         /// The number of Securicars collected.
@@ -81,11 +54,7 @@ namespace GTASaveData.GTA3
         /// <see cref="GarageType.CollectSpecificCars"/> and the <see cref="Garage.TargetModelIndex"/>
         /// is 118 (<c>MI_SECURICA</c>).
         /// </remarks>
-        public int BankVansCollected
-        {
-            get { return m_bankVansCollected; }
-            set { m_bankVansCollected = value; OnPropertyChanged(); }
-        }
+        private int m_bankVansCollected;
 
         /// <summary>
         /// The number of Police cars collected.
@@ -99,11 +68,7 @@ namespace GTASaveData.GTA3
         /// the functionality is still there, so it's possible to create one.
         /// </para>
         /// </remarks>
-        public int PoliceCarsCollected
-        {
-            get { return m_policeCarsCollected; }
-            set { m_policeCarsCollected = value; OnPropertyChanged(); }
-        }
+        private int m_policeCarsCollected;
 
         /// <summary>
         /// Collected car mask for <see cref="GarageType.CollectCars1"/>.
@@ -112,11 +77,7 @@ namespace GTASaveData.GTA3
         /// This is the list of cars collected for the Portland Import/Export
         /// garage in the vanilla game.
         /// </remarks>
-        public CollectCars1Types CarTypesCollected1
-        {
-            get { return m_carTypesCollected1; }
-            set { m_carTypesCollected1 = value; OnPropertyChanged(); }
-        }
+        private CollectCars1Types m_carTypesCollected1;
 
         /// <summary>
         /// Collected car mask for <see cref="GarageType.CollectCars2"/>.
@@ -125,11 +86,7 @@ namespace GTASaveData.GTA3
         /// This is the list of cars collected for the Shoreside Vale Import/Export
         /// garage in the vanilla game.
         /// </remarks>
-        public CollectCars2Types CarTypesCollected2
-        {
-            get { return m_carTypesCollected2; }
-            set { m_carTypesCollected2 = value; OnPropertyChanged(); }
-        }
+        private CollectCars2Types m_carTypesCollected2;
 
         /// <summary>
         /// Collected car mask for <see cref="GarageType.CollectCars3"/>.
@@ -139,11 +96,7 @@ namespace GTASaveData.GTA3
         /// Interestingly, all 16 vehicles needed are Landstalkers, but only one of them can be
         /// "collected" due to how the game's collection logic works.
         /// </remarks>
-        public CollectCar3Types CarTypesCollected3
-        {
-            get { return m_carTypesCollected3; }
-            set { m_carTypesCollected3 = value; OnPropertyChanged(); }
-        }
+        private CollectCar3Types m_carTypesCollected3;
 
         /// <summary>
         /// The last time the <c>GA_21</c> message was shown.
@@ -151,11 +104,7 @@ namespace GTASaveData.GTA3
         /// <remarks>
         /// <c>GA_21</c>: <i>You cannot store any more cars in this garage.</i>
         /// </remarks>
-        public uint LastTimeHelpMessage
-        {
-            get { return m_lastTimeHelpMessage; }
-            set { m_lastTimeHelpMessage = value; OnPropertyChanged(); }
-        }
+        private uint m_lastTimeHelpMessage;
 
         /// <summary>
         /// The list of cars stored in safehouse garages by the player.
@@ -170,11 +119,7 @@ namespace GTASaveData.GTA3
         /// and <see cref="CarsInSafeHouse3"/> to get a list of stored cars
         /// for each safehouse.
         /// </remarks>
-        public ObservableArray<StoredCar> CarsInSafeHouse
-        {
-            get { return m_carsInSafeHouse; }
-            set { m_carsInSafeHouse = value; OnPropertyChanged(); }
-        }
+        private ObservableArray<StoredCar> m_carsInSafeHouse;
 
         /// <summary>
         /// The list of garages in use by the game script.
@@ -183,11 +128,7 @@ namespace GTASaveData.GTA3
         /// The number of slots in use is controlled by <see cref="NumGarages"/>. The
         /// total size of the array is controlled by  <see cref="GTA3SaveParams.NumGarages"/>.
         /// </remarks>
-        public ObservableArray<Garage> Garages
-        {
-            get { return m_garages; }
-            set { m_garages = value; OnPropertyChanged(); }
-        }
+        private ObservableArray<Garage> m_garages;
 
         /// <summary>
         /// The list of cars stored in <see cref="GarageType.Hideout1"/>
@@ -245,8 +186,8 @@ namespace GTASaveData.GTA3
 
         public GarageBlock()
         {
-            CarsInSafeHouse = ArrayHelper.CreateArray<StoredCar>(NumStoredCars);
-            Garages = new ObservableArray<Garage>();
+            m_carsInSafeHouse = ArrayHelper.CreateArray<StoredCar>(NumStoredCars);
+            m_garages = new ObservableArray<Garage>();
         }
 
         /// <summary>
@@ -335,18 +276,18 @@ namespace GTASaveData.GTA3
         {
             GTA3SaveParams p = (GTA3SaveParams) prm;
 
-            NumGarages = buf.ReadInt32();
-            FreeBombs = buf.ReadBool(4);
-            FreeResprays = buf.ReadBool(4);
-            CarsCollected = buf.ReadInt32();
-            BankVansCollected = buf.ReadInt32();
-            PoliceCarsCollected = buf.ReadInt32();
-            CarTypesCollected1 = (CollectCars1Types) buf.ReadInt32();
-            CarTypesCollected2 = (CollectCars2Types) buf.ReadInt32();
-            CarTypesCollected3 = (CollectCar3Types) buf.ReadInt32();
-            LastTimeHelpMessage = buf.ReadUInt32();
-            CarsInSafeHouse = buf.ReadArray<StoredCar>(NumStoredCars);
-            Garages = buf.ReadArray<Garage>(p.NumGarages);
+            m_numGarages = buf.ReadInt32();
+            m_bombsAreFree = buf.ReadBool(4);
+            m_respraysAreFree = buf.ReadBool(4);
+            m_carsCollected = buf.ReadInt32();
+            m_bankVansCollected = buf.ReadInt32();
+            m_policeCarsCollected = buf.ReadInt32();
+            m_carTypesCollected1 = (CollectCars1Types) buf.ReadInt32();
+            m_carTypesCollected2 = (CollectCars2Types) buf.ReadInt32();
+            m_carTypesCollected3 = (CollectCar3Types) buf.ReadInt32();
+            m_lastTimeHelpMessage = buf.ReadUInt32();
+            m_carsInSafeHouse = buf.ReadArray<StoredCar>(NumStoredCars);
+            m_garages = buf.ReadArray<Garage>(p.NumGarages);
 
             // Game writes some garbage here due to incorrect size calculation
             buf.Skip((p.IsDE) ? JunkSizeDE : JunkSize);
@@ -358,18 +299,18 @@ namespace GTASaveData.GTA3
         {
             GTA3SaveParams p = (GTA3SaveParams) prm;
 
-            buf.Write(NumGarages);
-            buf.Write(FreeBombs, 4);
-            buf.Write(FreeResprays, 4);
-            buf.Write(CarsCollected);
-            buf.Write(BankVansCollected);
-            buf.Write(PoliceCarsCollected);
-            buf.Write((int) CarTypesCollected1);
-            buf.Write((int) CarTypesCollected2);
-            buf.Write((int) CarTypesCollected3);
-            buf.Write(LastTimeHelpMessage);
-            buf.Write(CarsInSafeHouse, NumStoredCars);
-            buf.Write(Garages, p.NumGarages);
+            buf.Write(m_numGarages);
+            buf.Write(m_bombsAreFree, 4);
+            buf.Write(m_respraysAreFree, 4);
+            buf.Write(m_carsCollected);
+            buf.Write(m_bankVansCollected);
+            buf.Write(m_policeCarsCollected);
+            buf.Write((int) m_carTypesCollected1);
+            buf.Write((int) m_carTypesCollected2);
+            buf.Write((int) m_carTypesCollected3);
+            buf.Write(m_lastTimeHelpMessage);
+            buf.Write(m_carsInSafeHouse, NumStoredCars);
+            buf.Write(m_garages, p.NumGarages);
 
             // Game writes some garbage here due to incorrect size calculation
             buf.Skip((p.IsDE) ? JunkSizeDE : JunkSize);

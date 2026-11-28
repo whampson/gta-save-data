@@ -19,113 +19,41 @@ namespace GTASaveData.LCS
 
         private const int ScriptDataSize = 0x6B8;
 
-        // Only the global variables are editable :(
-
+        [JsonConverter(typeof(IntArrayConverter))]
         private ObservableArray<int> m_globals;
+
         private int m_onAMissionFlag;
         private int m_lastMissionPassedTime;
         private ObservableArray<Collective> m_collectives;    // not used
         private int m_nextFreeCollectiveIndex;      // not used
+
+        [SaveDataPropertyName("BuildingSwaps")]
         private ObservableArray<BuildingSwap> m_buildingSwapArray;
+
+        [SaveDataPropertyName("InvisibilitySettings")]
         private ObservableArray<InvisibleObject> m_invisibilitySettingArray;
+
         private bool m_usingAMultiScriptFile;
         private bool m_playerHasMetDebbieHarry;
         private int m_mainScriptSize;
         private int m_largestMissionScriptSize;
         private short m_numberOfMissionScripts;
+
+        [SaveDataPropertyName("RunningScripts")]
         private ObservableArray<RunningScript> m_activeScripts;
-
-        [JsonConverter(typeof(IntArrayConverter))]
-        public ObservableArray<int> Globals
-        {
-            get { return m_globals; }
-            set { m_globals = value; OnPropertyChanged(); }
-        }
-
-        public int OnAMissionFlag
-        {
-            get { return m_onAMissionFlag; }
-            set { m_onAMissionFlag = value; OnPropertyChanged(); }
-        }
-
-        public int LastMissionPassedTime
-        {
-            get { return m_lastMissionPassedTime; }
-            set { m_lastMissionPassedTime = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<Collective> Collectives
-        {
-            get { return m_collectives; }
-            set { m_collectives = value; OnPropertyChanged(); }
-        }
-
-        public int NextFreeCollectiveIndex
-        {
-            get { return m_nextFreeCollectiveIndex; }
-            set { m_nextFreeCollectiveIndex = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<BuildingSwap> BuildingSwaps
-        {
-            get { return m_buildingSwapArray; }
-            set { m_buildingSwapArray = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<InvisibleObject> InvisibilitySettings
-        {
-            get { return m_invisibilitySettingArray; }
-            set { m_invisibilitySettingArray = value; OnPropertyChanged(); }
-        }
-
-        public bool UsingAMultiScriptFile
-        {
-            get { return m_usingAMultiScriptFile; }
-            set { m_usingAMultiScriptFile = value; OnPropertyChanged(); }
-        }
-
-        public bool PlayerHasMetDebbieHarry
-        {
-            get { return m_playerHasMetDebbieHarry; }
-            set { m_playerHasMetDebbieHarry = value; OnPropertyChanged(); }
-        }
-
-        public int MainScriptSize
-        {
-            get { return m_mainScriptSize; }
-            set { m_mainScriptSize = value; OnPropertyChanged(); }
-        }
-
-        public int LargestMissionScriptSize
-        {
-            get { return m_largestMissionScriptSize; }
-            set { m_largestMissionScriptSize = value; OnPropertyChanged(); }
-        }
-
-        public short NumberOfMissionScripts
-        {
-            get { return m_numberOfMissionScripts; }
-            set { m_numberOfMissionScripts = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<RunningScript> Threads
-        {
-            get { return m_activeScripts; }
-            set { m_activeScripts = value; OnPropertyChanged(); }
-        }
 
         public ScriptData()
         {
-            Globals = new ObservableArray<int>();
-            Collectives = ArrayHelper.CreateArray<Collective>(NumCollectives);
-            BuildingSwaps = ArrayHelper.CreateArray<BuildingSwap>(NumBuildingSwaps);
-            InvisibilitySettings = ArrayHelper.CreateArray<InvisibleObject>(NumInvisibilitySettings);
-            Threads = new ObservableArray<RunningScript>();
+            m_globals = new ObservableArray<int>();
+            m_collectives = ArrayHelper.CreateArray<Collective>(NumCollectives);
+            m_buildingSwapArray = ArrayHelper.CreateArray<BuildingSwap>(NumBuildingSwaps);
+            m_invisibilitySettingArray = ArrayHelper.CreateArray<InvisibleObject>(NumInvisibilitySettings);
+            m_activeScripts = new ObservableArray<RunningScript>();
         }
 
         public RunningScript GetThread(string name)
         {
-            return Threads.Where(x => x.Name == name).FirstOrDefault();
+            return RunningScripts.FirstOrDefault(x => x.Name == name);
         }
 
         public int GetGlobal(int index)
@@ -158,25 +86,25 @@ namespace GTASaveData.LCS
             Debug.Assert(tag == "SCR");
 
             int varSpace = buf.ReadInt32();
-            Globals = buf.ReadArray<int>(varSpace / sizeof(int));
+            m_globals = buf.ReadArray<int>(varSpace / sizeof(int));
             buf.Align4();
             int scriptDataSize = buf.ReadInt32();
             Debug.Assert(scriptDataSize == ScriptDataSize);
-            OnAMissionFlag = buf.ReadInt32();
-            LastMissionPassedTime = buf.ReadInt32();
-            Collectives = buf.ReadArray<Collective>(NumCollectives);
-            NextFreeCollectiveIndex = buf.ReadInt32();
-            BuildingSwaps = buf.ReadArray<BuildingSwap>(NumBuildingSwaps);
-            InvisibilitySettings = buf.ReadArray<InvisibleObject>(NumInvisibilitySettings);
-            UsingAMultiScriptFile = buf.ReadBool();
-            PlayerHasMetDebbieHarry = buf.ReadBool();
+            m_onAMissionFlag = buf.ReadInt32();
+            m_lastMissionPassedTime = buf.ReadInt32();
+            m_collectives = buf.ReadArray<Collective>(NumCollectives);
+            m_nextFreeCollectiveIndex = buf.ReadInt32();
+            m_buildingSwapArray = buf.ReadArray<BuildingSwap>(NumBuildingSwaps);
+            m_invisibilitySettingArray = buf.ReadArray<InvisibleObject>(NumInvisibilitySettings);
+            m_usingAMultiScriptFile = buf.ReadBool();
+            m_playerHasMetDebbieHarry = buf.ReadBool();
             buf.ReadUInt16();
-            MainScriptSize = buf.ReadInt32();
-            LargestMissionScriptSize = buf.ReadInt32();
-            NumberOfMissionScripts = buf.ReadInt16();
+            m_mainScriptSize = buf.ReadInt32();
+            m_largestMissionScriptSize = buf.ReadInt32();
+            m_numberOfMissionScripts = buf.ReadInt16();
             buf.ReadUInt16();
             int runningScripts = buf.ReadInt32();
-            Threads = buf.ReadArray<RunningScript>(runningScripts);
+            m_activeScripts = buf.ReadArray<RunningScript>(runningScripts);
 
             Debug.Assert(buf.Offset == size + SaveHelper.BlockHeaderSize);
             Debug.Assert(size == SizeOf(this, param) - SaveHelper.BlockHeaderSize);
@@ -187,35 +115,35 @@ namespace GTASaveData.LCS
             LCSSaveParams param = p as LCSSaveParams;
 
             int size = SizeOf(this, param);
-            SaveHelper.WriteBlockHeader(buf, "SCR", size - SaveHelper.BlockHeaderSize); // why subtract header size???
+            SaveHelper.WriteBlockHeader(buf, "SCR", size - SaveHelper.BlockHeaderSize);
 
-            buf.Write(Globals.Count * sizeof(int));
-            buf.Write(Globals);
+            buf.Write(m_globals.Count * sizeof(int));
+            buf.Write(m_globals);
             buf.Align4();
-            buf.Write(ScriptDataSize);      // wrong value in save, actually is +0x104
-            buf.Write(OnAMissionFlag);
-            buf.Write(LastMissionPassedTime);
-            buf.Write(Collectives, NumCollectives);
-            buf.Write(NextFreeCollectiveIndex);
-            buf.Write(BuildingSwaps, NumBuildingSwaps);
-            buf.Write(InvisibilitySettings, NumInvisibilitySettings);
-            buf.Write(UsingAMultiScriptFile);
-            buf.Write(PlayerHasMetDebbieHarry);
+            buf.Write(ScriptDataSize);      // wrong value in save, actual size is +0x104
+            buf.Write(m_onAMissionFlag);
+            buf.Write(m_lastMissionPassedTime);
+            buf.Write(m_collectives, NumCollectives);
+            buf.Write(m_nextFreeCollectiveIndex);
+            buf.Write(m_buildingSwapArray, NumBuildingSwaps);
+            buf.Write(m_invisibilitySettingArray, NumInvisibilitySettings);
+            buf.Write(m_usingAMultiScriptFile);
+            buf.Write(m_playerHasMetDebbieHarry);
             buf.Write((short) 0);
-            buf.Write(MainScriptSize);
-            buf.Write(LargestMissionScriptSize);
-            buf.Write(NumberOfMissionScripts);
+            buf.Write(m_mainScriptSize);
+            buf.Write(m_largestMissionScriptSize);
+            buf.Write(m_numberOfMissionScripts);
             buf.Write((short) 0);
-            buf.Write(Threads.Count);
-            buf.Write(Threads);
+            buf.Write(m_activeScripts.Count);
+            buf.Write(m_activeScripts);
 
             Debug.Assert(buf.Offset == size);
         }
 
         protected override int GetSize(SerializationParams p)
         {
-            return SizeOf<RunningScript>(p) * Threads.Count
-                + Globals.Count * sizeof(int)
+            return SizeOf<RunningScript>(p) * m_activeScripts.Count
+                + m_globals.Count * sizeof(int)
                 + ScriptDataSize + 0x104
                 + SaveHelper.BlockHeaderSize
                 + 3 * sizeof(int);

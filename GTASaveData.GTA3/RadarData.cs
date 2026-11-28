@@ -14,15 +14,9 @@ namespace GTASaveData.GTA3
 
         private ObservableArray<RadarBlip> m_radarBlips;
 
-        public ObservableArray<RadarBlip> RadarBlips
-        {
-            get { return m_radarBlips; }
-            set { m_radarBlips = value; OnPropertyChanged(); }
-        }
-
         public RadarData()
         {
-            RadarBlips = ArrayHelper.CreateArray<RadarBlip>(MaxNumRadarBlips);
+            m_radarBlips = ArrayHelper.CreateArray<RadarBlip>(MaxNumRadarBlips);
         }
 
         public void DisableBlip(int index)
@@ -32,7 +26,7 @@ namespace GTASaveData.GTA3
             RadarBlip b = RadarBlips[index];
             Debug.Assert(b.Index == index);
 
-            b.IsInUse = false;
+            b.InUse = false;
             b.Type = RadarBlipType.None;
             b.Display = RadarBlipDisplay.None;
             b.Sprite = RadarBlipSprite.None;
@@ -42,7 +36,7 @@ namespace GTASaveData.GTA3
         {
             int size = SaveHelper.ReadBlockHeader(buf, out string tag);
             Debug.Assert(tag == "RDR");
-            RadarBlips = buf.ReadArray<RadarBlip>(MaxNumRadarBlips);
+            m_radarBlips = buf.ReadArray<RadarBlip>(MaxNumRadarBlips);
 
             Debug.Assert(buf.Offset == size + SaveHelper.BlockHeaderSize);
             Debug.Assert(size == SizeOf<RadarData>() - SaveHelper.BlockHeaderSize);
@@ -51,7 +45,7 @@ namespace GTASaveData.GTA3
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
             SaveHelper.WriteBlockHeader(buf, "RDR", SizeOf<RadarData>() - SaveHelper.BlockHeaderSize);
-            buf.Write(RadarBlips, MaxNumRadarBlips);
+            buf.Write(m_radarBlips, MaxNumRadarBlips);
 
             Debug.Assert(buf.Offset == SizeOf<RadarData>());
         }

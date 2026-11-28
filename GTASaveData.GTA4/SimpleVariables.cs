@@ -41,7 +41,10 @@ namespace GTASaveData.GTA4
         private WeatherType m_oldWeatherType;
         private WeatherType m_newWeatherType;
         private WeatherType m_forcedWeatherType;
+
+        [SaveDataPropertyName("WeatherInterpolation")]
         private float m_weatherInterpolationValue;
+
         private int m_weatherTypeInList;
         private float m_rain;
         private int m_cameraCarZoomIndicator;
@@ -65,261 +68,9 @@ namespace GTASaveData.GTA4
         private int m_unknownA8h;
         private int m_unknownACh;
 
-        public int ClosestSafehouseIndex
-        {
-            get { return m_closestSafehouseIndex; }
-            set { m_closestSafehouseIndex = value; OnPropertyChanged(); }
-        }
-
-        public bool FadeInAfterLoad
-        {
-            get { return m_fadeInAfterLoad; }
-            set { m_fadeInAfterLoad = value; OnPropertyChanged(); }
-        }
-
-        public int Unknown04h
-        {
-            get { return m_unknown04h; }
-            set { m_unknown04h = value; OnPropertyChanged(); }
-        }
-
-        public int Unknown08h
-        {
-            get { return m_unknown08h; }
-            set { m_unknown08h = value; OnPropertyChanged(); }
-        }
-
-        public Vector3 CameraPosition
-        {
-            get { return m_cameraPosition; }
-            set { m_cameraPosition = value; OnPropertyChanged(); }
-        }
-
-        public int Unknown1Ch
-        {
-            get { return m_unknown1Ch; }
-            set { m_unknown1Ch = value; OnPropertyChanged(); }
-        }
-
-        public int MillisecondsPerGameMinute
-        {
-            get { return m_millisecondsPerGameMinute; }
-            set { m_millisecondsPerGameMinute = value; OnPropertyChanged(); }
-        }
-
-        public uint LastClockTick
-        {
-            get { return m_lastClockTick; }
-            set { m_lastClockTick = value; OnPropertyChanged(); }
-        }
-
-        public int GameClockMonths
-        {
-            get { return m_gameClockMonths; }
-            set { m_gameClockMonths = value; OnPropertyChanged(); }
-        }
-
-        public int GameClockDays
-        {
-            get { return m_gameClockDays; }
-            set { m_gameClockDays = value; OnPropertyChanged(); }
-        }
-
-        public int GameClockHours
-        {
-            get { return m_gameClockHours; }
-            set { m_gameClockHours = value; OnPropertyChanged(); }
-        }
-
-        public int GameClockMinutes
-        {
-            get { return m_gameClockMinutes; }
-            set { m_gameClockMinutes = value; OnPropertyChanged(); }
-        }
-
-        public int GameClockDayOfWeek
-        {
-            get { return m_gameClockDayOfWeek; }
-            set { m_gameClockDayOfWeek = value; OnPropertyChanged(); }
-        }
-
-        public bool HasPlayerCheated
-        {
-            get { return m_hasPlayerCheated; }
-            set { m_hasPlayerCheated = value; OnPropertyChanged(); }
-        }
-
-        public uint TimeInMilliseconds
-        {
-            get { return m_timeInMilliseconds; }
-            set { m_timeInMilliseconds = value; OnPropertyChanged(); }
-        }
-
-        public uint FrameCounter
-        {
-            get { return m_frameCounter; }
-            set { m_frameCounter = value; OnPropertyChanged(); }
-        }
-
-        public WeatherType OldWeatherType
-        {
-            get { return m_oldWeatherType; }
-            set { m_oldWeatherType = value; OnPropertyChanged(); }
-        }
-
-        public WeatherType NewWeatherType
-        {
-            get { return m_newWeatherType; }
-            set { m_newWeatherType = value; OnPropertyChanged(); }
-        }
-
-        public WeatherType ForcedWeatherType
-        {
-            get { return m_forcedWeatherType; }
-            set { m_forcedWeatherType = value; OnPropertyChanged(); }
-        }
-
-        public float WeatherInterpolation
-        {
-            get { return m_weatherInterpolationValue; }
-            set { m_weatherInterpolationValue = value; OnPropertyChanged(); }
-        }
-
-        public int WeatherTypeInList
-        {
-            get { return m_weatherTypeInList; }
-            set { m_weatherTypeInList = value; OnPropertyChanged(); }
-        }
-
-        public float Rain
-        {
-            get { return m_rain; }
-            set { m_rain = value; OnPropertyChanged(); }
-        }
-
-        public int CameraCarZoomIndicator
-        {
-            get { return m_cameraCarZoomIndicator; }
-            set { m_cameraCarZoomIndicator = value; OnPropertyChanged(); }
-        }
-
-        public int CameraPedZoomIndicator
-        {
-            get { return m_cameraPedZoomIndicator; }
-            set { m_cameraPedZoomIndicator = value; OnPropertyChanged(); }
-        }
-
-        public int CameraGunZoomIndicator
-        {
-            get { return m_cameraGunZoomIndicator; }
-            set { m_cameraGunZoomIndicator = value; OnPropertyChanged(); }
-        }
-
-        public int Unknown6Ch
-        {
-            get { return m_unknown6Ch; }
-            set { m_unknown6Ch = value; OnPropertyChanged(); }
-        }
-
-        public int Unknown70h
-        {
-            get { return m_unknown70h; }
-            set { m_unknown70h = value; OnPropertyChanged(); }
-        }
-
-        public int Unknown74h
-        {
-            get { return m_unknown74h; }
-            set { m_unknown74h = value; OnPropertyChanged(); }
-        }
-
-        public int Unknown78h
-        {
-            get { return m_unknown78h; }
-            set { m_unknown78h = value; OnPropertyChanged(); }
-        }
-
-        public int Unknown7Ch
-        {
-            get { return m_unknown7Ch; }
-            set { m_unknown7Ch = value; OnPropertyChanged(); }
-        }
-
-        public int MaximumWantedLevel
-        {
-            get { return m_maximumWantedLevel; }
-            set { m_maximumWantedLevel = value; OnPropertyChanged(); }
-        }
-
-        public int MaximumChaos
-        {
-            get { return m_maximumChaos; }
-            set { m_maximumChaos = value; OnPropertyChanged(); }
-        }
-
-        public int Unknown88h
-        {
-            get { return m_unknown88h; }
-            set { m_unknown88h = value; OnPropertyChanged(); }
-        }
-
-        public int Unknown8Ch
-        {
-            get { return m_unknown8Ch; }
-            set { m_unknown8Ch = value; OnPropertyChanged(); }
-        }
-
-        public byte Unknown90h
-        {
-            get { return m_unknown90h; }
-            set { m_unknown90h = value; OnPropertyChanged(); }
-        }
-
-        public int TargetMarkerHandle
-        {
-            get { return m_targetMarkerHandle; }
-            set { m_targetMarkerHandle = value; OnPropertyChanged(); }
-        }
-
-        public byte Unknown98h
-        {
-            get { return m_unknown98h; }
-            set { m_unknown98h = value; OnPropertyChanged(); }
-        }
-
-        public int Unknown9Ch
-        {
-            get { return m_unknown9Ch; }
-            set { m_unknown9Ch = value; OnPropertyChanged(); }
-        }
-
-        public int UnknownA0h
-        {
-            get { return m_unknownA0h; }
-            set { m_unknownA0h = value; OnPropertyChanged(); }
-        }
-
-        public int UnknownA4h
-        {
-            get { return m_unknownA4h; }
-            set { m_unknownA4h = value; OnPropertyChanged(); }
-        }
-
-        public int UnknownA8h
-        {
-            get { return m_unknownA8h; }
-            set { m_unknownA8h = value; OnPropertyChanged(); }
-        }
-
-        public int UnknownACh
-        {
-            get { return m_unknownACh; }
-            set { m_unknownACh = value; OnPropertyChanged(); }
-        }
-
         public SimpleVariables()
         {
-            CameraPosition = new Vector3();
+            m_cameraPosition = new Vector3();
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
@@ -327,52 +78,52 @@ namespace GTASaveData.GTA4
             BlockHeader head = ReadBlockHeader(buf);
             buf.Mark();
 
-            ClosestSafehouseIndex = buf.ReadInt32();
-            FadeInAfterLoad = buf.ReadBool();
+            m_closestSafehouseIndex = buf.ReadInt32();
+            m_fadeInAfterLoad = buf.ReadBool();
             _ = buf.Skip(3);
-            Unknown04h = buf.ReadInt32();
-            Unknown08h = buf.ReadInt32();
-            CameraPosition = buf.ReadStruct<Vector3>();
-            Unknown1Ch = buf.ReadInt32();
-            MillisecondsPerGameMinute = buf.ReadInt32();
-            LastClockTick = buf.ReadUInt32();
-            GameClockMonths = buf.ReadInt32();
-            GameClockDays = buf.ReadInt32();
-            GameClockHours = buf.ReadInt32();
-            GameClockMinutes = buf.ReadInt32();
-            GameClockDayOfWeek = buf.ReadInt32();
-            HasPlayerCheated = buf.ReadBool();
+            m_unknown04h = buf.ReadInt32();
+            m_unknown08h = buf.ReadInt32();
+            m_cameraPosition = buf.ReadStruct<Vector3>();
+            m_unknown1Ch = buf.ReadInt32();
+            m_millisecondsPerGameMinute = buf.ReadInt32();
+            m_lastClockTick = buf.ReadUInt32();
+            m_gameClockMonths = buf.ReadInt32();
+            m_gameClockDays = buf.ReadInt32();
+            m_gameClockHours = buf.ReadInt32();
+            m_gameClockMinutes = buf.ReadInt32();
+            m_gameClockDayOfWeek = buf.ReadInt32();
+            m_hasPlayerCheated = buf.ReadBool();
             _ = buf.Skip(3);
-            TimeInMilliseconds = buf.ReadUInt32();
-            FrameCounter = buf.ReadUInt32();
-            OldWeatherType = (WeatherType) buf.ReadInt32();
-            NewWeatherType = (WeatherType) buf.ReadInt32();
-            ForcedWeatherType = (WeatherType) buf.ReadInt32();
-            WeatherInterpolation = buf.ReadFloat();
-            WeatherTypeInList = buf.ReadInt32();
-            Rain = buf.ReadFloat();
-            CameraCarZoomIndicator = buf.ReadInt32();
-            CameraPedZoomIndicator = buf.ReadInt32();
-            CameraGunZoomIndicator = buf.ReadInt32();
-            Unknown6Ch = buf.ReadInt32();
-            Unknown70h = buf.ReadInt32();
-            Unknown74h = buf.ReadInt32();
-            Unknown78h = buf.ReadInt32();
-            Unknown7Ch = buf.ReadInt32();
-            MaximumWantedLevel = buf.ReadInt32();
-            MaximumChaos = buf.ReadInt32();
-            Unknown88h = buf.ReadInt32();
-            Unknown8Ch = buf.ReadInt32();
-            Unknown90h = buf.ReadByte();
+            m_timeInMilliseconds = buf.ReadUInt32();
+            m_frameCounter = buf.ReadUInt32();
+            m_oldWeatherType = (WeatherType) buf.ReadInt32();
+            m_newWeatherType = (WeatherType) buf.ReadInt32();
+            m_forcedWeatherType = (WeatherType) buf.ReadInt32();
+            m_weatherInterpolationValue = buf.ReadFloat();
+            m_weatherTypeInList = buf.ReadInt32();
+            m_rain = buf.ReadFloat();
+            m_cameraCarZoomIndicator = buf.ReadInt32();
+            m_cameraPedZoomIndicator = buf.ReadInt32();
+            m_cameraGunZoomIndicator = buf.ReadInt32();
+            m_unknown6Ch = buf.ReadInt32();
+            m_unknown70h = buf.ReadInt32();
+            m_unknown74h = buf.ReadInt32();
+            m_unknown78h = buf.ReadInt32();
+            m_unknown7Ch = buf.ReadInt32();
+            m_maximumWantedLevel = buf.ReadInt32();
+            m_maximumChaos = buf.ReadInt32();
+            m_unknown88h = buf.ReadInt32();
+            m_unknown8Ch = buf.ReadInt32();
+            m_unknown90h = buf.ReadByte();
             buf.Skip(3);
-            TargetMarkerHandle = buf.ReadInt32();
-            Unknown98h = buf.ReadByte();
+            m_targetMarkerHandle = buf.ReadInt32();
+            m_unknown98h = buf.ReadByte();
             buf.Skip(3);
-            Unknown9Ch = buf.ReadInt32();
-            UnknownA0h = buf.ReadInt32();
-            UnknownA4h = buf.ReadInt32();
-            UnknownA8h = buf.ReadInt32();
-            UnknownACh = buf.ReadInt32();
+            m_unknown9Ch = buf.ReadInt32();
+            m_unknownA0h = buf.ReadInt32();
+            m_unknownA4h = buf.ReadInt32();
+            m_unknownA8h = buf.ReadInt32();
+            m_unknownACh = buf.ReadInt32();
 
             Debug.Assert(buf.Offset == SizeOf<SimpleVariables>());
         }
@@ -381,50 +132,50 @@ namespace GTASaveData.GTA4
         {
             base.WriteData(buf, prm);
 
-            buf.Write(ClosestSafehouseIndex);
-            buf.Write(FadeInAfterLoad);
-            buf.Write(Unknown04h);
-            buf.Write(Unknown08h);
-            buf.Write(CameraPosition.X);
-            buf.Write(CameraPosition.Y);
-            buf.Write(CameraPosition.Z);
-            buf.Write(Unknown1Ch);
-            buf.Write(MillisecondsPerGameMinute);
-            buf.Write(LastClockTick);
-            buf.Write(GameClockMonths);
-            buf.Write(GameClockDays);
-            buf.Write(GameClockHours);
-            buf.Write(GameClockMinutes);
-            buf.Write(GameClockDayOfWeek);
-            buf.Write(HasPlayerCheated);
-            buf.Write(TimeInMilliseconds);
-            buf.Write(FrameCounter);
-            buf.Write((int) OldWeatherType);
-            buf.Write((int) NewWeatherType);
-            buf.Write((int) ForcedWeatherType);
-            buf.Write(WeatherInterpolation);
-            buf.Write(WeatherTypeInList);
-            buf.Write(Rain);
-            buf.Write(CameraCarZoomIndicator);
-            buf.Write(CameraPedZoomIndicator);
-            buf.Write(CameraGunZoomIndicator);
-            buf.Write(Unknown6Ch);
-            buf.Write(Unknown70h);
-            buf.Write(Unknown74h);
-            buf.Write(Unknown78h);
-            buf.Write(Unknown7Ch);
-            buf.Write(MaximumWantedLevel);
-            buf.Write(MaximumChaos);
-            buf.Write(Unknown88h);
-            buf.Write(Unknown8Ch);
-            buf.Write(Unknown90h);
-            buf.Write(TargetMarkerHandle);
-            buf.Write(Unknown98h);
-            buf.Write(Unknown9Ch);
-            buf.Write(UnknownA0h);
-            buf.Write(UnknownA4h);
-            buf.Write(UnknownA8h);
-            buf.Write(UnknownACh);
+            buf.Write(m_closestSafehouseIndex);
+            buf.Write(m_fadeInAfterLoad);
+            buf.Write(m_unknown04h);
+            buf.Write(m_unknown08h);
+            buf.Write(m_cameraPosition.X);
+            buf.Write(m_cameraPosition.Y);
+            buf.Write(m_cameraPosition.Z);
+            buf.Write(m_unknown1Ch);
+            buf.Write(m_millisecondsPerGameMinute);
+            buf.Write(m_lastClockTick);
+            buf.Write(m_gameClockMonths);
+            buf.Write(m_gameClockDays);
+            buf.Write(m_gameClockHours);
+            buf.Write(m_gameClockMinutes);
+            buf.Write(m_gameClockDayOfWeek);
+            buf.Write(m_hasPlayerCheated);
+            buf.Write(m_timeInMilliseconds);
+            buf.Write(m_frameCounter);
+            buf.Write((int) m_oldWeatherType);
+            buf.Write((int) m_newWeatherType);
+            buf.Write((int) m_forcedWeatherType);
+            buf.Write(m_weatherInterpolationValue);
+            buf.Write(m_weatherTypeInList);
+            buf.Write(m_rain);
+            buf.Write(m_cameraCarZoomIndicator);
+            buf.Write(m_cameraPedZoomIndicator);
+            buf.Write(m_cameraGunZoomIndicator);
+            buf.Write(m_unknown6Ch);
+            buf.Write(m_unknown70h);
+            buf.Write(m_unknown74h);
+            buf.Write(m_unknown78h);
+            buf.Write(m_unknown7Ch);
+            buf.Write(m_maximumWantedLevel);
+            buf.Write(m_maximumChaos);
+            buf.Write(m_unknown88h);
+            buf.Write(m_unknown8Ch);
+            buf.Write(m_unknown90h);
+            buf.Write(m_targetMarkerHandle);
+            buf.Write(m_unknown98h);
+            buf.Write(m_unknown9Ch);
+            buf.Write(m_unknownA0h);
+            buf.Write(m_unknownA4h);
+            buf.Write(m_unknownA8h);
+            buf.Write(m_unknownACh);
 
             Debug.Assert(buf.Offset == SizeOf<SimpleVariables>());
         }

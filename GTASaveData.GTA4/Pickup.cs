@@ -74,186 +74,60 @@ namespace GTASaveData.GTA4
         private int m_unknown4Ch;
         private int m_unknown50h;
 
-        public int Index
-        {
-            get { return m_index; }
-            set { m_index = value; OnPropertyChanged(); }
-        }
-
-        public int Unknown04h
-        {
-            get { return m_unknown04h; }
-            set { m_unknown04h = value; OnPropertyChanged(); }
-        }
-
-        public int Unknown08h
-        {
-            get { return m_unknown08h; }
-            set { m_unknown08h = value; OnPropertyChanged(); }
-        }
-
-        public int Amount
-        {
-            get { return m_amount; }
-            set { m_amount = value; OnPropertyChanged(); }
-        }
-
-        public int Unknown10h
-        {
-            get { return m_unknown10h; }
-            set { m_unknown10h = value; OnPropertyChanged(); }
-        }
-
-        public int Unknown14h
-        {
-            get { return m_unknown14h; }
-            set { m_unknown14h = value; OnPropertyChanged(); }
-        }
-
-        public int Blip
-        {
-            get { return blip; }
-            set { blip = value; OnPropertyChanged(); }
-        }
-
-        public uint Timer
-        {
-            get { return timer; }
-            set { timer = value; OnPropertyChanged(); }
-        }
-
-        public Vector3 Position
-        {
-            get { return m_position; }
-            set { m_position = value; OnPropertyChanged(); }
-        }
-
-        public int Unknown2Ch
-        {
-            get { return m_unknown2Ch; }
-            set { m_unknown2Ch = value; OnPropertyChanged(); }
-        }
-
-        public int Unknown30h
-        {
-            get { return m_unknown30h; }
-            set { m_unknown30h = value; OnPropertyChanged(); }
-        }
-
-        public Vector3 Unknown34h
-        {
-            get { return m_unknown34h; }
-            set { m_unknown34h = value; OnPropertyChanged(); }
-        }
-
-        public int Unknown40h
-        {
-            get { return m_unknown40h; }
-            set { m_unknown40h = value; OnPropertyChanged(); }
-        }
-
-        public ObjectType ObjectId
-        {
-            get { return m_objectId; }
-            set { m_objectId = value; OnPropertyChanged(); }
-        }
-
-        public short RefNum
-        {
-            get { return m_refNum; }
-            set { m_refNum = value; OnPropertyChanged(); }
-        }
-
-        public PickupType PickupType
-        {
-            get { return m_pickupType; }
-            set { m_pickupType = value; OnPropertyChanged(); }
-        }
-
-        public byte Flags
-        {
-            get { return m_flags; }
-            set { m_flags = value; OnPropertyChanged(); }
-        }
-
-        public byte Flags2
-        {
-            get { return m_flags2; }
-            set { m_flags2 = value; OnPropertyChanged(); }
-        }
-
-        public byte Unknown4Bh
-        {
-            get { return m_unknown4Bh; }
-            set { m_unknown4Bh = value; OnPropertyChanged(); }
-        }
-
-        public int Unknown4Ch
-        {
-            get { return m_unknown4Ch; }
-            set { m_unknown4Ch = value; OnPropertyChanged(); }
-        }
-
-        public int Unknown50h
-        {
-            get { return m_unknown50h; }
-            set { m_unknown50h = value; OnPropertyChanged(); }
-        }
-
         public Pickup()
         { }
 
         protected override void ReadData(DataBuffer buf, SerializationParams p)
         {
-            Index = buf.ReadInt32();
-            Unknown04h = buf.ReadInt32();
-            Unknown08h = buf.ReadInt32();
-            Amount = buf.ReadInt32();
-            Unknown10h = buf.ReadInt32();
-            Unknown14h = buf.ReadInt32();
-            Blip = buf.ReadStruct<int>();
-            Timer = buf.ReadUInt32();
-            Position = buf.ReadStruct<Vector3>();
-            Unknown2Ch = buf.ReadInt32();
-            Unknown30h = buf.ReadInt32();
-            Unknown34h = buf.ReadStruct<Vector3>();
-            Unknown40h = buf.ReadInt32();
-            ObjectId = buf.ReadStruct<ObjectType>();
-            RefNum = buf.ReadInt16();
-            PickupType = buf.ReadStruct<PickupType>();
-            Flags = buf.ReadByte();
-            Flags2 = buf.ReadByte();
-            Unknown4Bh = buf.ReadByte();
-            Unknown4Ch = buf.ReadInt32();
-            Unknown50h = buf.ReadInt32();
+            m_index = buf.ReadInt32();
+            m_unknown04h = buf.ReadInt32();
+            m_unknown08h = buf.ReadInt32();
+            m_amount = buf.ReadInt32();
+            m_unknown10h = buf.ReadInt32();
+            m_unknown14h = buf.ReadInt32();
+            blip = buf.ReadStruct<int>();
+            timer = buf.ReadUInt32();
+            m_position = buf.ReadStruct<Vector3>();
+            m_unknown2Ch = buf.ReadInt32();
+            m_unknown30h = buf.ReadInt32();
+            m_unknown34h = buf.ReadStruct<Vector3>();
+            m_unknown40h = buf.ReadInt32();
+            m_objectId = buf.ReadStruct<ObjectType>();
+            m_refNum = buf.ReadInt16();
+            m_pickupType = buf.ReadStruct<PickupType>();
+            m_flags = buf.ReadByte();
+            m_flags2 = buf.ReadByte();
+            m_unknown4Bh = buf.ReadByte();
+            m_unknown4Ch = buf.ReadInt32();
+            m_unknown50h = buf.ReadInt32();
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams p)
         {
-            buf.Write(Index);
-            buf.Write(Unknown04h);
-            buf.Write(Unknown08h);
-            buf.Write(Amount);
-            buf.Write(Unknown10h);
-            buf.Write(Unknown14h);
-            buf.Write(Blip);
-            buf.Write(Timer);
-            buf.Write(Position);
-            buf.Write(Position.X);
-            buf.Write(Position.Y);
-            buf.Write(Position.Z);
-            buf.Write(Unknown2Ch);
-            buf.Write(Unknown30h);
-            buf.Write(Unknown34h);
-            buf.Write(Unknown40h);
-            buf.Write(ObjectId);
-            buf.Write(RefNum);
-            buf.Write(PickupType);
-            buf.Write(Flags);
-            buf.Write(Flags2);
-            buf.Write(Unknown4Bh);
-            buf.Write(Unknown4Ch);
-            buf.Write(Unknown50h);
+            buf.Write(m_index);
+            buf.Write(m_unknown04h);
+            buf.Write(m_unknown08h);
+            buf.Write(m_amount);
+            buf.Write(m_unknown10h);
+            buf.Write(m_unknown14h);
+            buf.Write(blip);
+            buf.Write(timer);
+            buf.Write(m_position);
+            buf.Write(m_position.X);
+            buf.Write(m_position.Y);
+            buf.Write(m_position.Z);
+            buf.Write(m_unknown2Ch);
+            buf.Write(m_unknown30h);
+            buf.Write(m_unknown34h);
+            buf.Write(m_unknown40h);
+            buf.Write(m_objectId);
+            buf.Write(m_refNum);
+            buf.Write(m_pickupType);
+            buf.Write(m_flags);
+            buf.Write(m_flags2);
+            buf.Write(m_unknown4Bh);
+            buf.Write(m_unknown4Ch);
+            buf.Write(m_unknown50h);
         }
 
         protected override int GetSize(SerializationParams p)

@@ -11,43 +11,9 @@ namespace GTASaveData.GTA3
         private int m_ammoInClip;
         private int m_ammoTotal;
         private uint m_timer;
+
+        [SaveDataPropertyName("AddRotOffset")]
         private bool m_unknown;
-
-        public WeaponType Type
-        {
-            get { return m_type; }
-            set { m_type = value; OnPropertyChanged(); }
-        }
-
-        public WeaponState State
-        {
-            get { return m_state; }
-            set { m_state = value; OnPropertyChanged(); }
-        }
-
-        public int AmmoInClip
-        {
-            get { return m_ammoInClip; }
-            set { m_ammoInClip = value; OnPropertyChanged(); }
-        }
-
-        public int AmmoTotal
-        {
-            get { return m_ammoTotal; }
-            set { m_ammoTotal = value; OnPropertyChanged(); }
-        }
-
-        public uint Timer
-        {
-            get { return m_timer; }
-            set { m_timer = value; OnPropertyChanged(); }
-        }
-
-        public bool AddRotOffset
-        {
-            get { return m_unknown; }
-            set { m_unknown = value; OnPropertyChanged(); }
-        }
 
         public Weapon()
         { }
@@ -56,14 +22,14 @@ namespace GTASaveData.GTA3
         {
             GTA3SaveParams p = (GTA3SaveParams) prm;
 
-            Type = (WeaponType) buf.ReadInt32();
-            State = (WeaponState) buf.ReadInt32();
-            AmmoInClip = buf.ReadInt32();
-            AmmoTotal = buf.ReadInt32();
-            Timer = buf.ReadUInt32();
+            m_type = (WeaponType) buf.ReadInt32();
+            m_state = (WeaponState) buf.ReadInt32();
+            m_ammoInClip = buf.ReadInt32();
+            m_ammoTotal = buf.ReadInt32();
+            m_timer = buf.ReadUInt32();
             if (!p.IsPS2)
             {
-                AddRotOffset = buf.ReadBool();
+                m_unknown = buf.ReadBool();
                 buf.ReadBytes(3);
             }
 
@@ -74,14 +40,14 @@ namespace GTASaveData.GTA3
         {
             GTA3SaveParams p = (GTA3SaveParams) prm;
 
-            buf.Write((uint) Type);
-            buf.Write((uint) State);
-            buf.Write(AmmoInClip);
-            buf.Write(AmmoTotal);
-            buf.Write(Timer);
+            buf.Write((uint) m_type);
+            buf.Write((uint) m_state);
+            buf.Write(m_ammoInClip);
+            buf.Write(m_ammoTotal);
+            buf.Write(m_timer);
             if (!p.IsPS2)
             {
-                buf.Write(AddRotOffset);
+                buf.Write(m_unknown);
                 buf.Write(new byte[3]);
             }
 

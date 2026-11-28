@@ -15,54 +15,6 @@ namespace GTASaveData.GTA3
         private PedTypeFlags m_threats;
         private PedTypeFlags m_avoids;
 
-        public PedTypeFlags Flag
-        {
-            get { return m_flag; }
-            set { m_flag = value; OnPropertyChanged(); }
-        }
-
-        public float Unknown0
-        {
-            get { return m_unknown0; }
-            set { m_unknown0 = value; OnPropertyChanged(); }
-        }
-
-        public float Unknown1
-        {
-            get { return m_unknown1; }
-            set { m_unknown1 = value; OnPropertyChanged(); }
-        }
-
-        public float Unknown2
-        {
-            get { return m_unknown2; }
-            set { m_unknown2 = value; OnPropertyChanged(); }
-        }
-
-        public float Unknown3
-        {
-            get { return m_unknown3; }
-            set { m_unknown3 = value; OnPropertyChanged(); }
-        }
-
-        public float Unknown4
-        {
-            get { return m_unknown4; }
-            set { m_unknown4 = value; OnPropertyChanged(); }
-        }
-
-        public PedTypeFlags Threats
-        {
-            get { return m_threats; }
-            set { m_threats = value; OnPropertyChanged(); }
-        }
-
-        public PedTypeFlags Avoids
-        {
-            get { return m_avoids; }
-            set { m_avoids = value; OnPropertyChanged(); }
-        }
-
         public bool IsGang
         {
             get { return Flag >= PedTypeFlags.Gang1 && Flag <= PedTypeFlags.Gang9; }
@@ -73,28 +25,28 @@ namespace GTASaveData.GTA3
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            Flag = (PedTypeFlags) buf.ReadInt32();
-            Unknown0 = buf.ReadFloat();
-            Unknown1 = buf.ReadFloat();
-            Unknown2 = buf.ReadFloat();
-            Unknown3 = buf.ReadFloat();
-            Unknown4 = buf.ReadFloat();
-            Threats = (PedTypeFlags) buf.ReadInt32();
-            Avoids = (PedTypeFlags) buf.ReadInt32();
+            m_flag = (PedTypeFlags) buf.ReadInt32();
+            m_unknown0 = buf.ReadFloat();
+            m_unknown1 = buf.ReadFloat();
+            m_unknown2 = buf.ReadFloat();
+            m_unknown3 = buf.ReadFloat();
+            m_unknown4 = buf.ReadFloat();
+            m_threats = (PedTypeFlags) buf.ReadInt32();
+            m_avoids = (PedTypeFlags) buf.ReadInt32();
 
             Debug.Assert(buf.Offset == SizeOf<PedType>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            buf.Write((int) Flag);
-            buf.Write(Unknown0);
-            buf.Write(Unknown1);
-            buf.Write(Unknown2);
-            buf.Write(Unknown3);
-            buf.Write(Unknown4);
-            buf.Write((int) Threats);
-            buf.Write((int) Avoids);
+            buf.Write((int) m_flag);
+            buf.Write(m_unknown0);
+            buf.Write(m_unknown1);
+            buf.Write(m_unknown2);
+            buf.Write(m_unknown3);
+            buf.Write(m_unknown4);
+            buf.Write((int) m_threats);
+            buf.Write((int) m_avoids);
 
             Debug.Assert(buf.Offset == SizeOf<PedType>());
         }

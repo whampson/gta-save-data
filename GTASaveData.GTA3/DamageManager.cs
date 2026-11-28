@@ -20,56 +20,14 @@ namespace GTASaveData.GTA3
         private ObservableArray<PanelStatus> m_panels;
         private int m_field24h;
 
-        public float WheelDamageEffect
-        {
-            get { return m_wheelDamageEffect; }
-            set { m_wheelDamageEffect = value; OnPropertyChanged(); }
-        }
-
-        public byte Engine
-        {
-            get { return m_engine; }
-            set { m_engine = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<WheelStatus> Wheels
-        {
-            get { return m_wheels; }
-            set { m_wheels = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<DoorStatus> Doors
-        {
-            get { return m_doors; }
-            set { m_doors = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<LightStatus> Lights
-        {
-            get { return m_lights; }
-            set { m_lights = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<PanelStatus> Panels
-        {
-            get { return m_panels; }
-            set { m_panels = value; OnPropertyChanged(); }
-        }
-
-        public int Field24h
-        {
-            get { return m_field24h; }
-            set { m_field24h = value; OnPropertyChanged(); }
-        }
-
         public DamageManager()
         {
-            WheelDamageEffect = 0.75f;
-            Wheels = ArrayHelper.CreateArray<WheelStatus>(NumWheels);
-            Doors = ArrayHelper.CreateArray<DoorStatus>(NumDoors);
-            Lights = ArrayHelper.CreateArray<LightStatus>(NumLights);
-            Panels = ArrayHelper.CreateArray<PanelStatus>(NumPanels);
-            Field24h = 1;
+            m_wheelDamageEffect = 0.75f;
+            m_wheels = ArrayHelper.CreateArray<WheelStatus>(NumWheels);
+            m_doors = ArrayHelper.CreateArray<DoorStatus>(NumDoors);
+            m_lights = ArrayHelper.CreateArray<LightStatus>(NumLights);
+            m_panels = ArrayHelper.CreateArray<PanelStatus>(NumPanels);
+            m_field24h = 1;
         }
 
         public WheelStatus GetWheelStatus(Wheel wheel)
@@ -114,26 +72,26 @@ namespace GTASaveData.GTA3
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            WheelDamageEffect = buf.ReadFloat();
-            Engine = buf.ReadByte();
-            Wheels = buf.ReadArray<WheelStatus>(NumWheels);
-            Doors = buf.ReadArray<DoorStatus>(NumDoors);
+            m_wheelDamageEffect = buf.ReadFloat();
+            m_engine = buf.ReadByte();
+            m_wheels = buf.ReadArray<WheelStatus>(NumWheels);
+            m_doors = buf.ReadArray<DoorStatus>(NumDoors);
             buf.Skip(1);
             int lightStatus = buf.ReadInt32();
             int panelStatus = buf.ReadInt32();
-            Field24h = buf.ReadInt32();
+            m_field24h = buf.ReadInt32();
 
-            Lights.Clear();
+            m_lights.Clear();
             for (int i = 0; i < NumLights; i++)
             {
-                Lights.Add((LightStatus) (lightStatus & 0x3));
+                m_lights.Add((LightStatus) (lightStatus & 0x3));
                 lightStatus >>= 2;
             }
 
-            Panels.Clear();
+            m_panels.Clear();
             for (int i = 0; i < NumPanels; i++)
             {
-                Panels.Add((PanelStatus) (panelStatus & 0xF));
+                m_panels.Add((PanelStatus) (panelStatus & 0xF));
                 panelStatus >>= 4;
             }
 
@@ -147,22 +105,22 @@ namespace GTASaveData.GTA3
 
             for (int i = 0; i < NumLights; i++)
             {
-                lightStatus |= (((int) Lights[i]) & 0x3) << (i * 2);
+                lightStatus |= (((int) m_lights[i]) & 0x3) << (i * 2);
             }
 
             for (int i = 0; i < NumPanels; i++)
             {
-                panelStatus |= (((int) Panels[i]) & 0xF) << (i * 4);
+                panelStatus |= (((int) m_panels[i]) & 0xF) << (i * 4);
             }
 
-            buf.Write(WheelDamageEffect);
-            buf.Write(Engine);
-            buf.Write(Wheels, NumWheels);
-            buf.Write(Doors, NumDoors);
+            buf.Write(m_wheelDamageEffect);
+            buf.Write(m_engine);
+            buf.Write(m_wheels, NumWheels);
+            buf.Write(m_doors, NumDoors);
             buf.Skip(1);
             buf.Write(lightStatus);
             buf.Write(panelStatus);
-            buf.Write(Field24h);
+            buf.Write(m_field24h);
 
             Debug.Assert(buf.Offset == SizeOf<DamageManager>());
         }

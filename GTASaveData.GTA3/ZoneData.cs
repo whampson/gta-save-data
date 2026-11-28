@@ -15,7 +15,10 @@ namespace GTASaveData.GTA3
 
         private int m_currentZoneIndex;
         private Level m_currentLevel;
+
+        [Obsolete("Not used by the game.")]
         private short m_findIndex;      // useless field
+
         private ObservableArray<Zone> m_zones;
         private ObservableArray<ZoneInfo> m_zoneInfo;
         private short m_numberOfZones;
@@ -25,79 +28,12 @@ namespace GTASaveData.GTA3
         private short m_numberOfMapZones;
         private short m_numberOfAudioZones;
 
-        public int CurrentZoneIndex
-        {
-            get { return m_currentZoneIndex; }
-            set { m_currentZoneIndex = value; OnPropertyChanged(); }
-        }
-
-        public Level CurrentLevel
-        {
-            get { return m_currentLevel; }
-            set { m_currentLevel = value; OnPropertyChanged(); }
-        }
-
-        [Obsolete("Not used by the game.")]
-        public short FindIndex
-        {
-            get { return m_findIndex; }
-            set { m_findIndex = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<Zone> Zones
-        {
-            get { return m_zones; }
-            set { m_zones = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<ZoneInfo> ZoneInfo
-        {
-            get { return m_zoneInfo; }
-            set { m_zoneInfo = value; OnPropertyChanged(); }
-        }
-
-        public short NumberOfZones
-        {
-            get { return m_numberOfZones; }
-            set { m_numberOfZones = value; OnPropertyChanged(); }
-        }
-
-        public short NumberOfZoneInfos
-        {
-            get { return m_numberOfZoneInfos; }
-            set { m_numberOfZoneInfos = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<Zone> MapZones
-        {
-            get { return m_mapZones; }
-            set { m_mapZones = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<short> AudioZones
-        {
-            get { return m_audioZones; }
-            set { m_audioZones = value; OnPropertyChanged(); }
-        }
-
-        public short NumberOfMapZones
-        {
-            get { return m_numberOfMapZones; }
-            set { m_numberOfMapZones = value; OnPropertyChanged(); }
-        }
-
-        public short NumberOfAudioZones
-        {
-            get { return m_numberOfAudioZones; }
-            set { m_numberOfAudioZones = value; OnPropertyChanged(); }
-        }
-
         public ZoneData()
         {
-            Zones = ArrayHelper.CreateArray<Zone>(MaxNumZones);
-            ZoneInfo = ArrayHelper.CreateArray<ZoneInfo>(MaxNumZoneInfos);
-            MapZones = ArrayHelper.CreateArray<Zone>(MaxNumMapZones);
-            AudioZones = ArrayHelper.CreateArray<short>(MaxNumAudioZones);
+            m_zones = ArrayHelper.CreateArray<Zone>(MaxNumZones);
+            m_zoneInfo = ArrayHelper.CreateArray<ZoneInfo>(MaxNumZoneInfos);
+            m_mapZones = ArrayHelper.CreateArray<Zone>(MaxNumMapZones);
+            m_audioZones = ArrayHelper.CreateArray<short>(MaxNumAudioZones);
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
@@ -105,18 +41,18 @@ namespace GTASaveData.GTA3
             int size = SaveHelper.ReadBlockHeader(buf, out string tag);
             Debug.Assert(tag == "ZNS");
 
-            CurrentZoneIndex = buf.ReadInt32();
-            CurrentLevel = (Level) buf.ReadInt32();
-            FindIndex = buf.ReadInt16();
+            m_currentZoneIndex = buf.ReadInt32();
+            m_currentLevel = (Level) buf.ReadInt32();
+            m_findIndex = buf.ReadInt16();
             buf.ReadInt16();
-            Zones = buf.ReadArray<Zone>(MaxNumZones);
-            ZoneInfo = buf.ReadArray<ZoneInfo>(MaxNumZoneInfos);
-            NumberOfZones = buf.ReadInt16();
-            NumberOfZoneInfos = buf.ReadInt16();
-            MapZones = buf.ReadArray<Zone>(MaxNumMapZones);
-            AudioZones = buf.ReadArray<short>(MaxNumAudioZones);
-            NumberOfMapZones = buf.ReadInt16();
-            NumberOfAudioZones = buf.ReadInt16();
+            m_zones = buf.ReadArray<Zone>(MaxNumZones);
+            m_zoneInfo = buf.ReadArray<ZoneInfo>(MaxNumZoneInfos);
+            m_numberOfZones = buf.ReadInt16();
+            m_numberOfZoneInfos = buf.ReadInt16();
+            m_mapZones = buf.ReadArray<Zone>(MaxNumMapZones);
+            m_audioZones = buf.ReadArray<short>(MaxNumAudioZones);
+            m_numberOfMapZones = buf.ReadInt16();
+            m_numberOfAudioZones = buf.ReadInt16();
 
             Debug.Assert(buf.Offset == size + SaveHelper.BlockHeaderSize);
             Debug.Assert(size == SizeOf<ZoneData>() - SaveHelper.BlockHeaderSize);
@@ -126,18 +62,18 @@ namespace GTASaveData.GTA3
         {
             SaveHelper.WriteBlockHeader(buf, "ZNS", SizeOf<ZoneData>() - SaveHelper.BlockHeaderSize);
 
-            buf.Write(CurrentZoneIndex);
-            buf.Write((int) CurrentLevel);
-            buf.Write(FindIndex);
+            buf.Write(m_currentZoneIndex);
+            buf.Write((int) m_currentLevel);
+            buf.Write(m_findIndex);
             buf.Write((short) 0);
-            buf.Write(Zones, MaxNumZones);
-            buf.Write(ZoneInfo, MaxNumZoneInfos);
-            buf.Write(NumberOfZones);
-            buf.Write(NumberOfZoneInfos);
-            buf.Write(MapZones, MaxNumMapZones);
-            buf.Write(AudioZones, MaxNumAudioZones);
-            buf.Write(NumberOfMapZones);
-            buf.Write(NumberOfAudioZones);
+            buf.Write(m_zones, MaxNumZones);
+            buf.Write(m_zoneInfo, MaxNumZoneInfos);
+            buf.Write(m_numberOfZones);
+            buf.Write(m_numberOfZoneInfos);
+            buf.Write(m_mapZones, MaxNumMapZones);
+            buf.Write(m_audioZones, MaxNumAudioZones);
+            buf.Write(m_numberOfMapZones);
+            buf.Write(m_numberOfAudioZones);
 
             Debug.Assert(buf.Offset == SizeOf<ZoneData>());
         }

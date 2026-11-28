@@ -28,100 +28,22 @@ namespace GTASaveData.VC
         private int m_maxChaosLevel;
         private string m_modelName;
 
-        public PedTypeId Type
-        {
-            get { return m_type; }
-            set { m_type = value; OnPropertyChanged(); }
-        }
-
-        public short ModelIndex
-        {
-            get { return m_modelIndex; }
-            set { m_modelIndex = value; OnPropertyChanged(); }
-        }
-
-        public int Handle
-        {
-            get { return m_handle; }
-            set { m_handle = value; OnPropertyChanged(); }
-        }
-
-        public Vector3 Position
-        {
-            get { return m_position; }
-            set { m_position = value; OnPropertyChanged(); }
-        }
-
-        public CharCreatedBy CreatedBy
-        {
-            get { return m_createdBy; }
-            set { m_createdBy = value; OnPropertyChanged(); }
-        }
-
-        public float Health
-        {
-            get { return m_health; }
-            set { m_health = value; OnPropertyChanged(); }
-        }
-
-        public float Armor
-        {
-            get { return m_armor; }
-            set { m_armor = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<Weapon> Weapons
-        {
-            get { return m_weapons; }
-            set { m_weapons = value; OnPropertyChanged(); }
-        }
-
-        public float MaxStamina
-        {
-            get { return m_maxStamina; }
-            set { m_maxStamina = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<int> TargetableObjects
-        {
-            get { return m_targetableObjects; }
-            set { m_targetableObjects = value; OnPropertyChanged(); }
-        }
-
-        public int MaxWantedLevel
-        {
-            get { return m_maxWantedLevel; }
-            set { m_maxWantedLevel = value; OnPropertyChanged(); }
-        }
-
-        public int MaxChaosLevel
-        {
-            get { return m_maxChaosLevel; }
-            set { m_maxChaosLevel = value; OnPropertyChanged(); }
-        }
-
-        public string ModelName
-        {
-            get { return m_modelName; }
-            set { m_modelName = value; OnPropertyChanged(); }
-        }
-
         public PlayerPed()
             : this(0, (1 << 8) & 1)
         { }
 
         public PlayerPed(short model, int handle)
         {
-            ModelIndex = model;
-            Handle = handle;
-            Type = PedTypeId.Player1;
-            CreatedBy = CharCreatedBy.Mission;
-            ModelName = "player";
-            Health = 100;
-            MaxStamina = 150;
-            Weapons = ArrayHelper.CreateArray<Weapon>(NumWeapons);
-            TargetableObjects = ArrayHelper.CreateArray<int>(NumTargetableObjects);
-            Position = new Vector3();
+            m_modelIndex = model;
+            m_handle = handle;
+            m_type = PedTypeId.Player1;
+            m_createdBy = CharCreatedBy.Mission;
+            m_modelName = "player";
+            m_health = 100;
+            m_maxStamina = 150;
+            m_weapons = ArrayHelper.CreateArray<Weapon>(NumWeapons);
+            m_targetableObjects = ArrayHelper.CreateArray<int>(NumTargetableObjects);
+            m_position = new Vector3();
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
@@ -132,24 +54,24 @@ namespace GTASaveData.VC
 
             // CPed
             buf.Skip(52);
-            Position = buf.ReadStruct<Vector3>();
+            m_position = buf.ReadStruct<Vector3>();
             if (p.IsiOS) buf.Skip(283);
             else buf.Skip(288);
-            CreatedBy = (CharCreatedBy) buf.ReadByte();
+            m_createdBy = (CharCreatedBy) buf.ReadByte();
             if (p.IsiOS) buf.Skip(496);
             else buf.Skip(499);
-            Health = buf.ReadFloat();
-            Armor = buf.ReadFloat();
+            m_health = buf.ReadFloat();
+            m_armor = buf.ReadFloat();
             buf.Skip(172);
-            Weapons = buf.ReadArray<Weapon>(NumWeapons);
+            m_weapons = buf.ReadArray<Weapon>(NumWeapons);
             buf.Skip(252);
 
             // CPlayerPed
             buf.Skip(16);
-            MaxStamina = buf.ReadFloat();
+            m_maxStamina = buf.ReadFloat();
             buf.Skip(28);
             int numTargetableObjects = (p.IsMobile) ? NumTargetableObjectsMobile : NumTargetableObjects;
-            TargetableObjects = buf.ReadArray<int>(numTargetableObjects);
+            m_targetableObjects = buf.ReadArray<int>(numTargetableObjects);
             buf.Skip(164);
 
             Debug.Assert(buf.Offset == SizeOf<PlayerPed>(prm));
@@ -161,24 +83,24 @@ namespace GTASaveData.VC
 
             // CPed
             buf.Skip(52);
-            buf.Write(Position);
+            buf.Write(m_position);
             if (p.IsiOS) buf.Skip(283);
             else buf.Skip(288);
-            buf.Write((byte) CreatedBy);
+            buf.Write((byte) m_createdBy);
             if (p.IsiOS) buf.Skip(496);
             else buf.Skip(499);
-            buf.Write(Health);
-            buf.Write(Armor);
+            buf.Write(m_health);
+            buf.Write(m_armor);
             buf.Skip(172);
-            buf.Write(Weapons, NumWeapons);
+            buf.Write(m_weapons, NumWeapons);
             buf.Skip(252);
 
             // CPlayerPed
             buf.Skip(16);
-            buf.Write(MaxStamina);
+            buf.Write(m_maxStamina);
             buf.Skip(28);
             int numTargetableObjects = (p.IsMobile) ? NumTargetableObjectsMobile : NumTargetableObjects;
-            buf.Write(TargetableObjects, numTargetableObjects);
+            buf.Write(m_targetableObjects, numTargetableObjects);
             buf.Skip(164);
 
             Debug.Assert(buf.Offset == SizeOf<PlayerPed>(prm));

@@ -69,7 +69,7 @@ namespace GTASaveData.GTA3.Tests
             Assert.Equal(x0, x1);
 
             // Prove that deep copy actually happened
-            x0.RunningScripts[0].IP = 6969;
+            x0.RunningScripts[0].ProgramCounter = 6969;
             Assert.NotEqual(x0.RunningScripts[0], x1.RunningScripts[0]);
         }
 

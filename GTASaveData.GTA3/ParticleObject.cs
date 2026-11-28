@@ -10,16 +10,26 @@ namespace GTASaveData.GTA3
     public partial class ParticleObject : SaveDataObject
     {
         private Vector3 m_position;
+
+        [Obsolete("Value overridden by the game.")]
         private uint m_nextParticleObjectPointer;
+
+        [Obsolete("Value overridden by the game.")]
         private uint m_prevParticleObjectPointer;
+
+        [Obsolete("Value overridden by the game.")]
         private uint m_particlePointer;
+
         private uint m_timer;
         private ParticleObjectType m_type;
         private ParticleType m_particleType;
         private byte m_numEffectCycles;
         private byte m_skipFrames;
         private ushort m_frameCounter;
+
+        [Obsolete("Value overridden by the game.")]
         private ParticleObjectState m_state;
+
         private Vector3 m_target;
         private float m_spread;
         private float m_size;
@@ -28,122 +38,10 @@ namespace GTASaveData.GTA3
         private sbyte m_creationChance;
         private int m_unknown;
 
-        public Vector3 Position
-        {
-            get { return m_position; }
-            set { m_position = value; OnPropertyChanged(); }
-        }
-
-        [Obsolete("Value overridden by the game.")]
-        public uint NextParticleObjectPointer
-        {
-            get { return m_nextParticleObjectPointer; }
-            set { m_nextParticleObjectPointer = value; OnPropertyChanged(); }
-        }
-
-        [Obsolete("Value overridden by the game.")]
-        public uint PrevParticleObjectPointer
-        {
-            get { return m_prevParticleObjectPointer; }
-            set { m_prevParticleObjectPointer = value; OnPropertyChanged(); }
-        }
-
-        [Obsolete("Value overridden by the game.")]
-        public uint ParticlePointer
-        {
-            get { return m_particlePointer; }
-            set { m_particlePointer = value; OnPropertyChanged(); }
-        }
-
-        public uint Timer
-        {
-            get { return m_timer; }
-            set { m_timer = value; OnPropertyChanged(); }
-        }
-
-        public ParticleObjectType Type
-        {
-            get { return m_type; }
-            set { m_type = value; OnPropertyChanged(); }
-        }
-
-        public ParticleType ParticleType
-        {
-            get { return m_particleType; }
-            set { m_particleType = value; OnPropertyChanged(); }
-        }
-
-        public byte NumEffectCycles
-        {
-            get { return m_numEffectCycles; }
-            set { m_numEffectCycles = value; OnPropertyChanged(); }
-        }
-
-        public byte SkipFrames
-        {
-            get { return m_skipFrames; }
-            set { m_skipFrames = value; OnPropertyChanged(); }
-        }
-
-        public ushort FrameCounter
-        {
-            get { return m_frameCounter; }
-            set { m_frameCounter = value; OnPropertyChanged(); }
-        }
-
-        [Obsolete("Value overridden by the game.")]
-        public ParticleObjectState State
-        {
-            get { return m_state; }
-            set { m_state = value; OnPropertyChanged(); }
-        }
-
-        public Vector3 Target
-        {
-            get { return m_target; }
-            set { m_target = value; OnPropertyChanged(); }
-        }
-
-        public float Spread
-        {
-            get { return m_spread; }
-            set { m_spread = value; OnPropertyChanged(); }
-        }
-
-        public float Size
-        {
-            get { return m_size; }
-            set { m_size = value; OnPropertyChanged(); }
-        }
-
-        public uint Color
-        {
-            get { return m_color; }
-            set { m_color = value; OnPropertyChanged(); }
-        }
-
-        public bool DestroyWhenFar
-        {
-            get { return m_destroyWhenFar; }
-            set { m_destroyWhenFar = value; OnPropertyChanged(); }
-        }
-
-        public sbyte CreationChance
-        {
-            get { return m_creationChance; }
-            set { m_creationChance = value; OnPropertyChanged(); }
-        }
-
-        public int Unknown
-        {
-            get { return m_unknown; }
-            set { m_unknown = value; OnPropertyChanged(); }
-        }
-
         public ParticleObject()
         {
-            Position = new Vector3();
-            Target = new Vector3();
+            m_position = new Vector3();
+            m_target = new Vector3();
         }
 
         public Color GetColor()
@@ -170,29 +68,29 @@ namespace GTASaveData.GTA3
 
             if (!p.IsPS2) buf.Skip(4);
             buf.Skip(48);
-            Position = buf.ReadStruct<Vector3>();
+            m_position = buf.ReadStruct<Vector3>();
             buf.Skip(4);
             if (!p.IsPS2JP) buf.Skip(8);
             if (p.IsPS2 && !p.IsPS2JP) buf.Skip(24);
-            NextParticleObjectPointer = buf.ReadUInt32();
-            PrevParticleObjectPointer = buf.ReadUInt32();
-            ParticlePointer = buf.ReadUInt32();
-            Timer = buf.ReadUInt32();
-            Type = (ParticleObjectType) buf.ReadInt32();
-            ParticleType = (ParticleType) buf.ReadInt32();
-            NumEffectCycles = buf.ReadByte();
-            SkipFrames = buf.ReadByte();
+            m_nextParticleObjectPointer = buf.ReadUInt32();
+            m_prevParticleObjectPointer = buf.ReadUInt32();
+            m_particlePointer = buf.ReadUInt32();
+            m_timer = buf.ReadUInt32();
+            m_type = (ParticleObjectType) buf.ReadInt32();
+            m_particleType = (ParticleType) buf.ReadInt32();
+            m_numEffectCycles = buf.ReadByte();
+            m_skipFrames = buf.ReadByte();
             buf.Align4();
-            FrameCounter = buf.ReadUInt16();
-            State = (ParticleObjectState) buf.ReadInt16();
-            Target = buf.ReadStruct<Vector3>();
-            Spread = buf.ReadFloat();
-            Size = buf.ReadFloat();
-            Color = buf.ReadUInt32();
-            DestroyWhenFar = buf.ReadBool();
-            CreationChance = buf.ReadSByte();
+            m_frameCounter = buf.ReadUInt16();
+            m_state = (ParticleObjectState) buf.ReadInt16();
+            m_target = buf.ReadStruct<Vector3>();
+            m_spread = buf.ReadFloat();
+            m_size = buf.ReadFloat();
+            m_color = buf.ReadUInt32();
+            m_destroyWhenFar = buf.ReadBool();
+            m_creationChance = buf.ReadSByte();
             buf.Align4();
-            if (p.IsPS2) Unknown = buf.ReadInt32();
+            if (p.IsPS2) m_unknown = buf.ReadInt32();
 
             Debug.Assert(buf.Offset == SizeOf<ParticleObject>(prm));
         }
@@ -203,29 +101,29 @@ namespace GTASaveData.GTA3
 
             if (!p.IsPS2) buf.Skip(4);
             buf.Skip(48);
-            buf.Write(Position);
+            buf.Write(m_position);
             buf.Skip(4);
             if (!p.IsPS2JP) buf.Skip(8);
             if (p.IsPS2 && !p.IsPS2JP) buf.Skip(24);
-            buf.Write(NextParticleObjectPointer);
-            buf.Write(PrevParticleObjectPointer);
-            buf.Write(ParticlePointer);
-            buf.Write(Timer);
-            buf.Write((int) Type);
-            buf.Write((int) ParticleType);
-            buf.Write(NumEffectCycles);
-            buf.Write(SkipFrames);
+            buf.Write(m_nextParticleObjectPointer);
+            buf.Write(m_prevParticleObjectPointer);
+            buf.Write(m_particlePointer);
+            buf.Write(m_timer);
+            buf.Write((int) m_type);
+            buf.Write((int) m_particleType);
+            buf.Write(m_numEffectCycles);
+            buf.Write(m_skipFrames);
             buf.Align4();
-            buf.Write(FrameCounter);
-            buf.Write((short) State);
-            buf.Write(Target);
-            buf.Write(Spread);
-            buf.Write(Size);
-            buf.Write(Color);
-            buf.Write(DestroyWhenFar);
-            buf.Write(CreationChance);
+            buf.Write(m_frameCounter);
+            buf.Write((short) m_state);
+            buf.Write(m_target);
+            buf.Write(m_spread);
+            buf.Write(m_size);
+            buf.Write(m_color);
+            buf.Write(m_destroyWhenFar);
+            buf.Write(m_creationChance);
             buf.Align4();
-            if (p.IsPS2) buf.Write(Unknown);
+            if (p.IsPS2) buf.Write(m_unknown);
 
             Debug.Assert(buf.Offset == SizeOf<ParticleObject>(prm));
         }

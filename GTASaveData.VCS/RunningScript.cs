@@ -15,140 +15,54 @@ namespace GTASaveData.VCS
         public const int MaxStackDepth = 16;
         public const int NumLocalVariables = 103;       // hmmm... 103 is a weird number
 
+        [SaveDataPropertyName("NextScriptPointer")]
         private uint m_pNextScript;
+
+        [SaveDataPropertyName("PrevScriptPointer")]
         private uint m_pPrevScript;
+
         private int m_id;
+
+        [SaveDataPropertyName("Field10h")]
         private int m_unknown10h;
+
+        [SaveDataPropertyName("InstructionPointer")]
         private int m_ip;
+
         private ObservableArray<int> m_stack;
         private short m_stackPointer;
-        private ObservableArray<int> m_localVariables;
-        private uint m_timerA;
-        private uint m_timerB;
-        private int m_unknown1FCh;
-        private uint m_wakeTime;
-        private int m_unknown204h;
-        private int m_unknown208h;
-        private byte m_unknown20Ch;
-        private byte m_unknown20Dh;
-        private byte m_unknown20Eh;
-        private string m_name;
-        private byte m_unknown217h;
-
-        public uint NextScriptPointer
-        {
-            get { return m_pNextScript; }
-            set { m_pNextScript = value; OnPropertyChanged(); }
-        }
-
-        public uint PrevScriptPointer
-        {
-            get { return m_pPrevScript; }
-            set { m_pPrevScript = value; OnPropertyChanged(); }
-        }
-
-        public int Id
-        {
-            get { return m_id; }
-            set { m_id = value; OnPropertyChanged(); }
-        }
-
-        public int Field10h
-        {
-            get { return m_unknown10h; }
-            set { m_unknown10h = value; OnPropertyChanged(); }
-        }
-
-        public int InstructionPointer
-        {
-            get { return m_ip; }
-            set { m_ip = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<int> Stack
-        {
-            get { return m_stack; }
-            set { m_stack = value; OnPropertyChanged(); }
-        }
-
-        public short StackPointer
-        {
-            get { return m_stackPointer; }
-            set { m_stackPointer = value; OnPropertyChanged(); }
-        }
 
         [JsonConverter(typeof(IntArrayConverter))]
-        public ObservableArray<int> Locals
-        {
-            get { return m_localVariables; }
-            set { m_localVariables = value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("Locals")]
+        private ObservableArray<int> m_localVariables;
 
-        public uint TimerA
-        {
-            get { return m_timerA; }
-            set { m_timerA = value; OnPropertyChanged(); }
-        }
+        private uint m_timerA;
+        private uint m_timerB;
 
-        public uint TimerB
-        {
-            get { return m_timerB; }
-            set { m_timerB = value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("Field1FCh")]
+        private int m_unknown1FCh;
 
-        public int Field1FCh
-        {
-            get { return m_unknown1FCh; }
-            set { m_unknown1FCh = value; OnPropertyChanged(); }
-        }
+        private uint m_wakeTime;
 
-        public uint WakeTime
-        {
-            get { return m_wakeTime; }
-            set { m_wakeTime = value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("Field204h")]
+        private int m_unknown204h;
 
-        public int Field204h
-        {
-            get { return m_unknown204h; }
-            set { m_unknown204h = value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("Field208h")]
+        private int m_unknown208h;
 
-        public int Field208h
-        {
-            get { return m_unknown208h; }
-            set { m_unknown208h = value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("Field20Ch")]
+        private byte m_unknown20Ch;
 
-        public byte Field20Ch
-        {
-            get { return m_unknown20Ch; }
-            set { m_unknown20Ch = value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("Field20Dh")]
+        private byte m_unknown20Dh;
 
-        public byte Field20Dh
-        {
-            get { return m_unknown20Dh; }
-            set { m_unknown20Dh = value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("Field20Eh")]
+        private byte m_unknown20Eh;
 
-        public byte Field20Eh
-        {
-            get { return m_unknown20Eh; }
-            set { m_unknown20Eh = value; OnPropertyChanged(); }
-        }
+        private string m_name;
 
-        public string Name
-        {
-            get { return m_name; }
-            set { m_name = value; OnPropertyChanged(); }
-        }
-
-        public byte Field217h
-        {
-            get { return m_unknown217h; }
-            set { m_unknown217h = value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("Field217h")]
+        private byte m_unknown217h;
 
         public RunningScript()
         {
@@ -195,52 +109,52 @@ namespace GTASaveData.VCS
 
         protected override void ReadData(DataBuffer buf, SerializationParams p)
         {
-            NextScriptPointer = buf.ReadUInt32();
-            PrevScriptPointer = buf.ReadUInt32();
-            Id = buf.ReadInt32();
-            Field10h = buf.ReadInt32();
-            InstructionPointer = buf.ReadInt32();
-            Stack = buf.ReadArray<int>(MaxStackDepth);
-            StackPointer = buf.ReadInt16();
+            m_pNextScript = buf.ReadUInt32();
+            m_pPrevScript = buf.ReadUInt32();
+            m_id = buf.ReadInt32();
+            m_unknown10h = buf.ReadInt32();
+            m_ip = buf.ReadInt32();
+            m_stack = buf.ReadArray<int>(MaxStackDepth);
+            m_stackPointer = buf.ReadInt16();
             buf.Skip(2);
-            Locals = buf.ReadArray<int>(NumLocalVariables);
-            TimerA = buf.ReadUInt32();
-            TimerB = buf.ReadUInt32();
-            Field1FCh = buf.ReadInt32();
-            WakeTime = buf.ReadUInt32();
-            Field204h = buf.ReadInt32();
-            Field208h = buf.ReadInt32();
-            Field20Ch = buf.ReadByte();
-            Field20Dh = buf.ReadByte();
-            Field20Eh = buf.ReadByte();
-            Name = buf.ReadChars(MaxNameLength);
-            Field217h = buf.ReadByte();
+            m_localVariables = buf.ReadArray<int>(NumLocalVariables);
+            m_timerA = buf.ReadUInt32();
+            m_timerB = buf.ReadUInt32();
+            m_unknown1FCh = buf.ReadInt32();
+            m_wakeTime = buf.ReadUInt32();
+            m_unknown204h = buf.ReadInt32();
+            m_unknown208h = buf.ReadInt32();
+            m_unknown20Ch = buf.ReadByte();
+            m_unknown20Dh = buf.ReadByte();
+            m_unknown20Eh = buf.ReadByte();
+            m_name = buf.ReadChars(MaxNameLength);
+            m_unknown217h = buf.ReadByte();
 
             Debug.Assert(buf.Offset == GetSize(p));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams p)
         {
-            buf.Write(NextScriptPointer);
-            buf.Write(PrevScriptPointer);
-            buf.Write(Id);
-            buf.Write(Field10h);
-            buf.Write(InstructionPointer);
-            buf.Write(Stack, MaxStackDepth);
-            buf.Write(StackPointer);
+            buf.Write(m_pNextScript);
+            buf.Write(m_pPrevScript);
+            buf.Write(m_id);
+            buf.Write(m_unknown10h);
+            buf.Write(m_ip);
+            buf.Write(m_stack, MaxStackDepth);
+            buf.Write(m_stackPointer);
             buf.Skip(2);
-            buf.Write(Locals, NumLocalVariables);
-            buf.Write(TimerA);
-            buf.Write(TimerB);
-            buf.Write(Field1FCh);
-            buf.Write(WakeTime);
-            buf.Write(Field204h);
-            buf.Write(Field208h);
-            buf.Write(Field20Ch);
-            buf.Write(Field20Dh);
-            buf.Write(Field20Eh);
-            buf.Write(Name, MaxNameLength);
-            buf.Write(Field217h);
+            buf.Write(m_localVariables, NumLocalVariables);
+            buf.Write(m_timerA);
+            buf.Write(m_timerB);
+            buf.Write(m_unknown1FCh);
+            buf.Write(m_wakeTime);
+            buf.Write(m_unknown204h);
+            buf.Write(m_unknown208h);
+            buf.Write(m_unknown20Ch);
+            buf.Write(m_unknown20Dh);
+            buf.Write(m_unknown20Eh);
+            buf.Write(m_name, MaxNameLength);
+            buf.Write(m_unknown217h);
 
             Debug.Assert(buf.Offset == GetSize(p));
         }

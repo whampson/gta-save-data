@@ -38,226 +38,46 @@ namespace GTASaveData.GTA3
         private bool m_wasMilitaryCrane;
         private bool m_isTop;       // model is cranetopa or cranetopb
 
-        public uint Handle
-        {
-            get { return m_handle; }
-            set { m_handle = value; OnPropertyChanged(); }
-        }
-
-        public uint HookHandle
-        {
-            get { return m_hookHandle; }
-            set { m_hookHandle = value; OnPropertyChanged(); }
-        }
-
-        public int AudioHandle
-        {
-            get { return m_audioHandle; }
-            set { m_audioHandle = value; OnPropertyChanged(); }
-        }
-
-        public float PickupX1
-        {
-            get { return m_pickupX1; }
-            set { m_pickupX1 = value; OnPropertyChanged(); }
-        }
-
-        public float PickupX2
-        {
-            get { return m_pickupX2; }
-            set { m_pickupX2 = value; OnPropertyChanged(); }
-        }
-
-        public float PickupY1
-        {
-            get { return m_pickupY1; }
-            set { m_pickupY1 = value; OnPropertyChanged(); }
-        }
-
-        public float PickupY2
-        {
-            get { return m_pickupY2; }
-            set { m_pickupY2 = value; OnPropertyChanged(); }
-        }
-
-        public Vector3 DropoffTarget
-        {
-            get { return m_dropoffTarget; }
-            set { m_dropoffTarget = value; OnPropertyChanged(); }
-        }
-
-        public float DropoffHeading
-        {
-            get { return m_dropoffHeading; }
-            set { m_dropoffHeading = value; OnPropertyChanged(); }
-        }
-
-        public float PickupAngle
-        {
-            get { return m_pickupAngle; }
-            set { m_pickupAngle = value; OnPropertyChanged(); }
-        }
-
-        public float DropoffAngle
-        {
-            get { return m_dropoffAngle; }
-            set { m_dropoffAngle = value; OnPropertyChanged(); }
-        }
-
-        public float PickupDistance
-        {
-            get { return m_pickupDistance; }
-            set { m_pickupDistance = value; OnPropertyChanged(); }
-        }
-
-        public float DropoffDistance
-        {
-            get { return m_dropoffDistance; }
-            set { m_dropoffDistance = value; OnPropertyChanged(); }
-        }
-
-        public float PickupHeight
-        {
-            get { return m_pickupHeight; }
-            set { m_pickupHeight = value; OnPropertyChanged(); }
-        }
-
-        public float DropoffHeight
-        {
-            get { return m_dropoffHeight; }
-            set { m_dropoffHeight = value; OnPropertyChanged(); }
-        }
-
-        public float HookAngle
-        {
-            get { return m_hookAngle; }
-            set { m_hookAngle = value; OnPropertyChanged(); }
-        }
-
-        public float HookDistance
-        {
-            get { return m_hookDistance; }
-            set { m_hookDistance = value; OnPropertyChanged(); }
-        }
-
-        public float HookHeight
-        {
-            get { return m_hookHeight; }
-            set { m_hookHeight = value; OnPropertyChanged(); }
-        }
-
-        public Vector3 HookInitialPosition
-        {
-            get { return m_hookInitialPosition; }
-            set { m_hookInitialPosition = value; OnPropertyChanged(); }
-        }
-
-        public Vector3 HookCurrentPosition
-        {
-            get { return m_hookCurrentPosition; }
-            set { m_hookCurrentPosition = value; OnPropertyChanged(); }
-        }
-
-        public Vector2 HookVelocity
-        {
-            get { return m_hookVelocity; }
-            set { m_hookVelocity = value; OnPropertyChanged(); }
-        }
-
-        public uint VehiclePickedUpHandle
-        {
-            get { return m_vehiclePickedUpHandle; }
-            set { m_vehiclePickedUpHandle = value; OnPropertyChanged(); }
-        }
-
-        public uint TimeForNextCheck
-        {
-            get { return m_timeForNextCheck; }
-            set { m_timeForNextCheck = value; OnPropertyChanged(); }
-        }
-
-        public CraneStatus Status
-        {
-            get { return m_status; }
-            set { m_status = value; OnPropertyChanged(); }
-        }
-
-        public CraneState State
-        {
-            get { return m_state; }
-            set { m_state = value; OnPropertyChanged(); }
-        }
-
-        public byte VehiclesCollected
-        {
-            get { return m_vehiclesCollected; }
-            set { m_vehiclesCollected = value; OnPropertyChanged(); }
-        }
-
-        public bool IsCrusher
-        {
-            get { return m_isCrusher; }
-            set { m_isCrusher = value; OnPropertyChanged(); }
-        }
-
-        public bool IsMilitaryCrane
-        {
-            get { return m_isMilitaryCrane; }
-            set { m_isMilitaryCrane = value; OnPropertyChanged(); }
-        }
-
-        public bool WasMilitaryCrane
-        {
-            get { return m_wasMilitaryCrane; }
-            set { m_wasMilitaryCrane = value; OnPropertyChanged(); }
-        }
-
-        public bool IsTop
-        {
-            get { return m_isTop; }
-            set { m_isTop = value; OnPropertyChanged(); }
-        }
-
         public Crane()
         {
-            DropoffTarget = new Vector3();
-            HookInitialPosition = new Vector3();
-            HookCurrentPosition = new Vector3();
-            HookVelocity = new Vector2();
+            m_dropoffTarget = new Vector3();
+            m_hookInitialPosition = new Vector3();
+            m_hookCurrentPosition = new Vector3();
+            m_hookVelocity = new Vector2();
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            Handle = buf.ReadUInt32();
-            HookHandle = buf.ReadUInt32();
-            AudioHandle = buf.ReadInt32();
-            PickupX1 = buf.ReadFloat();
-            PickupX2 = buf.ReadFloat();
-            PickupY1 = buf.ReadFloat();
-            PickupY2 = buf.ReadFloat();
-            DropoffTarget = buf.ReadStruct<Vector3>();
-            DropoffHeading = buf.ReadFloat();
-            PickupAngle = buf.ReadFloat();
-            DropoffAngle = buf.ReadFloat();
-            PickupDistance = buf.ReadFloat();
-            DropoffDistance = buf.ReadFloat();
-            PickupHeight = buf.ReadFloat();
-            DropoffHeight = buf.ReadFloat();
-            HookAngle = buf.ReadFloat();
-            HookDistance = buf.ReadFloat();
-            HookHeight = buf.ReadFloat();
-            HookInitialPosition = buf.ReadStruct<Vector3>();
-            HookCurrentPosition = buf.ReadStruct<Vector3>();
-            HookVelocity = buf.ReadStruct<Vector2>();
-            VehiclePickedUpHandle = buf.ReadUInt32();
-            TimeForNextCheck = buf.ReadUInt32();
-            Status = (CraneStatus) buf.ReadByte();
-            State = (CraneState) buf.ReadByte();
-            VehiclesCollected = buf.ReadByte();
-            IsCrusher = buf.ReadBool();
-            IsMilitaryCrane = buf.ReadBool();
-            WasMilitaryCrane = buf.ReadBool();
-            IsTop = buf.ReadBool();
+            m_handle = buf.ReadUInt32();
+            m_hookHandle = buf.ReadUInt32();
+            m_audioHandle = buf.ReadInt32();
+            m_pickupX1 = buf.ReadFloat();
+            m_pickupX2 = buf.ReadFloat();
+            m_pickupY1 = buf.ReadFloat();
+            m_pickupY2 = buf.ReadFloat();
+            m_dropoffTarget = buf.ReadStruct<Vector3>();
+            m_dropoffHeading = buf.ReadFloat();
+            m_pickupAngle = buf.ReadFloat();
+            m_dropoffAngle = buf.ReadFloat();
+            m_pickupDistance = buf.ReadFloat();
+            m_dropoffDistance = buf.ReadFloat();
+            m_pickupHeight = buf.ReadFloat();
+            m_dropoffHeight = buf.ReadFloat();
+            m_hookAngle = buf.ReadFloat();
+            m_hookDistance = buf.ReadFloat();
+            m_hookHeight = buf.ReadFloat();
+            m_hookInitialPosition = buf.ReadStruct<Vector3>();
+            m_hookCurrentPosition = buf.ReadStruct<Vector3>();
+            m_hookVelocity = buf.ReadStruct<Vector2>();
+            m_vehiclePickedUpHandle = buf.ReadUInt32();
+            m_timeForNextCheck = buf.ReadUInt32();
+            m_status = (CraneStatus) buf.ReadByte();
+            m_state = (CraneState) buf.ReadByte();
+            m_vehiclesCollected = buf.ReadByte();
+            m_isCrusher = buf.ReadBool();
+            m_isMilitaryCrane = buf.ReadBool();
+            m_wasMilitaryCrane = buf.ReadBool();
+            m_isTop = buf.ReadBool();
             buf.Skip(1);
 
             Debug.Assert(buf.Offset == SizeOf<Crane>());
@@ -265,36 +85,36 @@ namespace GTASaveData.GTA3
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            buf.Write(Handle);
-            buf.Write(HookHandle);
-            buf.Write(AudioHandle);
-            buf.Write(PickupX1);
-            buf.Write(PickupX2);
-            buf.Write(PickupY1);
-            buf.Write(PickupY2);
-            buf.Write(DropoffTarget);
-            buf.Write(DropoffHeading);
-            buf.Write(PickupAngle);
-            buf.Write(DropoffAngle);
-            buf.Write(PickupDistance);
-            buf.Write(DropoffDistance);
-            buf.Write(PickupHeight);
-            buf.Write(DropoffHeight);
-            buf.Write(HookAngle);
-            buf.Write(HookDistance);
-            buf.Write(HookHeight);
-            buf.Write(HookInitialPosition);
-            buf.Write(HookCurrentPosition);
-            buf.Write(HookVelocity);
-            buf.Write(VehiclePickedUpHandle);
-            buf.Write(TimeForNextCheck);
-            buf.Write((byte) Status);
-            buf.Write((byte) State);
-            buf.Write(VehiclesCollected);
-            buf.Write(IsCrusher);
-            buf.Write(IsMilitaryCrane);
-            buf.Write(WasMilitaryCrane);
-            buf.Write(IsTop);
+            buf.Write(m_handle);
+            buf.Write(m_hookHandle);
+            buf.Write(m_audioHandle);
+            buf.Write(m_pickupX1);
+            buf.Write(m_pickupX2);
+            buf.Write(m_pickupY1);
+            buf.Write(m_pickupY2);
+            buf.Write(m_dropoffTarget);
+            buf.Write(m_dropoffHeading);
+            buf.Write(m_pickupAngle);
+            buf.Write(m_dropoffAngle);
+            buf.Write(m_pickupDistance);
+            buf.Write(m_dropoffDistance);
+            buf.Write(m_pickupHeight);
+            buf.Write(m_dropoffHeight);
+            buf.Write(m_hookAngle);
+            buf.Write(m_hookDistance);
+            buf.Write(m_hookHeight);
+            buf.Write(m_hookInitialPosition);
+            buf.Write(m_hookCurrentPosition);
+            buf.Write(m_hookVelocity);
+            buf.Write(m_vehiclePickedUpHandle);
+            buf.Write(m_timeForNextCheck);
+            buf.Write((byte) m_status);
+            buf.Write((byte) m_state);
+            buf.Write(m_vehiclesCollected);
+            buf.Write(m_isCrusher);
+            buf.Write(m_isMilitaryCrane);
+            buf.Write(m_wasMilitaryCrane);
+            buf.Write(m_isTop);
             buf.Skip(1);
 
             Debug.Assert(buf.Offset == SizeOf<Crane>());

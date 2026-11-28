@@ -11,89 +11,44 @@ namespace GTASaveData.GTA3
         private bool m_hasBeenPickedUp;
         private ushort m_value;
         private uint m_objectIndex;
+
+        [SaveDataPropertyName("RegenerationTime")]
         private uint m_timer;
+
         private short m_modelIndex;
         private short m_poolIndex;
         private Vector3 m_position;
 
-        public PickupType Type
-        {
-            get { return m_type; }
-            set { m_type = value; OnPropertyChanged(); }
-        }
-
-        public bool HasBeenPickedUp
-        {
-            get { return m_hasBeenPickedUp; }
-            set { m_hasBeenPickedUp = value; OnPropertyChanged(); }
-        }
-
-        public ushort Value
-        {
-            get { return m_value; }
-            set { m_value = value; OnPropertyChanged(); }
-        }
-
-        public uint ObjectIndex
-        {
-            get { return m_objectIndex; }
-            set { m_objectIndex = value; OnPropertyChanged(); }
-        }
-
-        public uint RegenerationTime
-        {
-            get { return m_timer; }
-            set { m_timer = value; OnPropertyChanged(); }
-        }
-
-        public short ModelIndex
-        {
-            get { return m_modelIndex; }
-            set { m_modelIndex = value; OnPropertyChanged(); }
-        }
-
-        public short PoolIndex
-        {
-            get { return m_poolIndex; }
-            set { m_poolIndex = value; OnPropertyChanged(); }
-        }
-
-        public Vector3 Position
-        {
-            get { return m_position; }
-            set { m_position = value; OnPropertyChanged(); }
-        }
-
         public Pickup()
         {
-            PoolIndex = 1;
-            Position = new Vector3();
+            m_poolIndex = 1;
+            m_position = new Vector3();
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            Type = (PickupType) buf.ReadByte();
-            HasBeenPickedUp = buf.ReadBool();
-            Value = buf.ReadUInt16();
-            ObjectIndex = buf.ReadUInt32();
-            RegenerationTime = buf.ReadUInt32();
-            ModelIndex = buf.ReadInt16();
-            PoolIndex = buf.ReadInt16();
-            Position = buf.ReadStruct<Vector3>();
+            m_type = (PickupType) buf.ReadByte();
+            m_hasBeenPickedUp = buf.ReadBool();
+            m_value = buf.ReadUInt16();
+            m_objectIndex = buf.ReadUInt32();
+            m_timer = buf.ReadUInt32();
+            m_modelIndex = buf.ReadInt16();
+            m_poolIndex = buf.ReadInt16();
+            m_position = buf.ReadStruct<Vector3>();
 
             Debug.Assert(buf.Offset == SizeOf<Pickup>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            buf.Write((byte) Type);
-            buf.Write(HasBeenPickedUp);
-            buf.Write(Value);
-            buf.Write(ObjectIndex);
-            buf.Write(RegenerationTime);
-            buf.Write(ModelIndex);
-            buf.Write(PoolIndex);
-            buf.Write(Position);
+            buf.Write((byte) m_type);
+            buf.Write(m_hasBeenPickedUp);
+            buf.Write(m_value);
+            buf.Write(m_objectIndex);
+            buf.Write(m_timer);
+            buf.Write(m_modelIndex);
+            buf.Write(m_poolIndex);
+            buf.Write(m_position);
 
             Debug.Assert(buf.Offset == SizeOf<Pickup>());
         }

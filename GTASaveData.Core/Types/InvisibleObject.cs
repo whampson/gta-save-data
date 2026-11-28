@@ -6,27 +6,16 @@ namespace GTASaveData.Types
     [SaveData]
     public partial class InvisibleObject : SaveDataObject
     {
-        private EntityClassType m_type;
-        private int m_handle;
-
         /// <summary>
         /// Entity class type. Controls which entity pool the <see cref="InvisibleObject"/>
         /// goes into when the game is loaded.
         /// </summary>
-        public EntityClassType Type
-        {
-            get { return m_type; }
-            set { m_type = value; OnPropertyChanged(); }
-        }
+        private EntityClassType m_type;
 
         /// <summary>
         /// Entity handle; pool index + 1.
         /// </summary>
-        public int Handle
-        {
-            get { return m_handle; }
-            set { m_handle = value; OnPropertyChanged(); }
-        }
+        private int m_handle;
 
         public InvisibleObject()
         { }
@@ -50,14 +39,14 @@ namespace GTASaveData.Types
 
         protected override void ReadData(DataBuffer buf, SerializationParams p)
         {
-            Type = (EntityClassType) buf.ReadInt32();
-            Handle = buf.ReadInt32();
+            m_type = (EntityClassType) buf.ReadInt32();
+            m_handle = buf.ReadInt32();
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams p)
         {
-            buf.Write((int) Type);
-            buf.Write(Handle);
+            buf.Write((int) m_type);
+            buf.Write(m_handle);
         }
 
         protected override int GetSize(SerializationParams p)

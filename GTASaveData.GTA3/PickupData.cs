@@ -12,50 +12,37 @@ namespace GTASaveData.GTA3
         public const int MaxNumPickups = 336;
         public const int MaxNumCollectedPickups = 20;
 
+        [SaveDataPropertyName("Pickups")]
         private ObservableArray<Pickup> m_pickUps;
+
+        [SaveDataPropertyName("LastCollectedIndex")]
         private short m_collectedPickupIndex;
+
+        [SaveDataPropertyName("PickupsCollected")]
         private ObservableArray<int> m_pickUpsCollected;
-
-        public ObservableArray<Pickup> Pickups
-        {
-            get { return m_pickUps; }
-            set { m_pickUps = value; OnPropertyChanged(); }
-        }
-
-        public short LastCollectedIndex
-        {
-            get { return m_collectedPickupIndex; }
-            set { m_collectedPickupIndex = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<int> PickupsCollected
-        {
-            get { return m_pickUpsCollected; }
-            set { m_pickUpsCollected = value; OnPropertyChanged(); }
-        }
 
         public PickupData()
         {
-            Pickups = ArrayHelper.CreateArray<Pickup>(MaxNumPickups);
-            PickupsCollected = ArrayHelper.CreateArray<int>(MaxNumCollectedPickups);
+            m_pickUps = ArrayHelper.CreateArray<Pickup>(MaxNumPickups);
+            m_pickUpsCollected = ArrayHelper.CreateArray<int>(MaxNumCollectedPickups);
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            Pickups = buf.ReadArray<Pickup>(MaxNumPickups);
-            LastCollectedIndex = buf.ReadInt16();
+            m_pickUps = buf.ReadArray<Pickup>(MaxNumPickups);
+            m_collectedPickupIndex = buf.ReadInt16();
             buf.ReadInt16();
-            PickupsCollected = buf.ReadArray<int>(MaxNumCollectedPickups);
+            m_pickUpsCollected = buf.ReadArray<int>(MaxNumCollectedPickups);
 
             Debug.Assert(buf.Offset == SizeOf<PickupData>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            buf.Write(Pickups, MaxNumPickups);
-            buf.Write(LastCollectedIndex);
+            buf.Write(m_pickUps, MaxNumPickups);
+            buf.Write(m_collectedPickupIndex);
             buf.Write((short) 0);
-            buf.Write(PickupsCollected, MaxNumCollectedPickups);
+            buf.Write(m_pickUpsCollected, MaxNumCollectedPickups);
 
             Debug.Assert(buf.Offset == SizeOf<PickupData>());
         }

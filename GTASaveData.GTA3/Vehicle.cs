@@ -41,168 +41,6 @@ namespace GTASaveData.GTA3
             private set { m_type = value; OnPropertyChanged(); }
         }
 
-        public short ModelIndex
-        {
-            get { return m_modelIndex; }
-            set { m_modelIndex = value; OnPropertyChanged(); }
-        }
-
-        public int Handle
-        {
-            get { return m_handle; }
-            set { m_handle = value; OnPropertyChanged(); }
-        }
-
-        public AutoPilot AutoPilot
-        {
-            get { return m_autoPilot; }
-            set { m_autoPilot = value; OnPropertyChanged(); }
-        }
-
-        public byte Color1
-        {
-            get { return m_color1; }
-            set { m_color1 = value; OnPropertyChanged(); }
-        }
-
-        public byte Color2
-        {
-            get { return m_color2; }
-            set { m_color2 = value; OnPropertyChanged(); }
-        }
-
-        public short AlarmState
-        {
-            get { return m_alarmState; }
-            set { m_alarmState = value; OnPropertyChanged(); }
-        }
-
-        public byte MaxNumPassengers
-        {
-            get { return m_maxNumPassengers; }
-            set { m_maxNumPassengers = value; OnPropertyChanged(); }
-        }
-
-        public float Field1D0h
-        {
-            get { return m_field1D0h; }
-            set { m_field1D0h = value; OnPropertyChanged(); }
-        }
-
-        public float Field1D4h
-        {
-            get { return m_field1D4h; }
-            set { m_field1D4h = value; OnPropertyChanged(); }
-        }
-
-        public float Field1D8h
-        {
-            get { return m_field1D8h; }
-            set { m_field1D8h = value; OnPropertyChanged(); }
-        }
-
-        public float Field1DCh
-        {
-            get { return m_field1DCh; }
-            set { m_field1DCh = value; OnPropertyChanged(); }
-        }
-
-        public float SteerAngle
-        {
-            get { return m_steerAngle; }
-            set { m_steerAngle = value; OnPropertyChanged(); }
-        }
-
-        public float GasPedal
-        {
-            get { return m_gasPedal; }
-            set { m_gasPedal = value; OnPropertyChanged(); }
-        }
-
-        public float BrakePedal
-        {
-            get { return m_brakePedal; }
-            set { m_brakePedal = value; OnPropertyChanged(); }
-        }
-
-        public VehicleCreatedBy CreatedBy
-        {
-            get { return m_createdBy; }
-            set { m_createdBy = value; OnPropertyChanged(); }
-        }
-
-        public bool IsLawEnforcer
-        {
-            get { return m_isLawEnforcer; }
-            set { m_isLawEnforcer = value; OnPropertyChanged(); }
-        }
-
-        public bool IsLockedByScript
-        {
-            get { return m_isLockedByScript; }
-            set { m_isLockedByScript = value; OnPropertyChanged(); }
-        }
-
-        public bool IsEngineOn
-        {
-            get { return m_isEngineOn; }
-            set { m_isEngineOn = value; OnPropertyChanged(); }
-        }
-
-        public bool IsHandbrakeOn
-        {
-            get { return m_isHandbrakeOn; }
-            set { m_isHandbrakeOn = value; OnPropertyChanged(); }
-        }
-
-        public bool LightsOn
-        {
-            get { return m_lightsOn; }
-            set { m_lightsOn = value; OnPropertyChanged(); }
-        }
-
-        public bool HasFreebies
-        {
-            get { return m_hasFreebies; }
-            set { m_hasFreebies = value; OnPropertyChanged(); }
-        }
-
-        public float Health
-        {
-            get { return m_health; }
-            set { m_health = value; OnPropertyChanged(); }
-        }
-
-        public byte CurrentGear
-        {
-            get { return m_currentGear; }
-            set { m_currentGear = value; OnPropertyChanged(); }
-        }
-
-        public float ChangeGearTime
-        {
-            get { return m_changeGearTime; }
-            set { m_changeGearTime = value; OnPropertyChanged(); }
-        }
-
-        public uint TimeOfDeath
-        {
-            get { return m_timeOfDeath; }
-            set { m_timeOfDeath = value; OnPropertyChanged(); }
-        }
-
-        public short BombTimer
-        {
-            get { return m_bombTimer; }
-            set { m_bombTimer = value; OnPropertyChanged(); }
-        }
-
-        public CarLock DoorLock
-        {
-            get { return m_doorLock; }
-            set { m_doorLock = value; OnPropertyChanged(); }
-        }
-
         public static Vehicle Create(int model, VehicleType type = VehicleType.Car)
         {
             switch (type)
@@ -224,15 +62,15 @@ namespace GTASaveData.GTA3
         public Vehicle(VehicleType type, short model, int handle)
             : base()
         {
-            Type = type;
-            ModelIndex = model;
-            Handle = handle;
+            m_type = type;
+            m_modelIndex = model;
+            m_handle = handle;
             EntityType = EntityType.Vehicle;
             EntityFlags |= EntityFlags.UsesCollision | EntityFlags.UseCollisionRecords | EntityFlags.IsInSafePosition;
-            Health = 1000;
-            IsEngineOn = true;
-            HasFreebies = true;
-            AutoPilot = new AutoPilot();
+            m_health = 1000;
+            m_isEngineOn = true;
+            m_hasFreebies = true;
+            m_autoPilot = new AutoPilot();
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
@@ -249,41 +87,41 @@ namespace GTASaveData.GTA3
             if (p.IsiOS) buf.Skip(1);
             if (p.IsPS2) buf.Skip(236);
             else buf.Skip(212);
-            AutoPilot = buf.ReadObject<AutoPilot>();
-            Color1 = buf.ReadByte();
-            Color2 = buf.ReadByte();
+            m_autoPilot = buf.ReadObject<AutoPilot>();
+            m_color1 = buf.ReadByte();
+            m_color2 = buf.ReadByte();
             buf.Skip(2);
-            AlarmState = buf.ReadInt16();
+            m_alarmState = buf.ReadInt16();
             buf.Skip(42);
-            MaxNumPassengers = buf.ReadByte();
+            m_maxNumPassengers = buf.ReadByte();
             buf.Skip(3);
-            Field1D0h = buf.ReadFloat();
-            Field1D4h = buf.ReadFloat();
-            Field1D8h = buf.ReadFloat();
-            Field1DCh = buf.ReadFloat();
+            m_field1D0h = buf.ReadFloat();
+            m_field1D4h = buf.ReadFloat();
+            m_field1D8h = buf.ReadFloat();
+            m_field1DCh = buf.ReadFloat();
             buf.Skip(8);
-            SteerAngle = buf.ReadFloat();
-            GasPedal = buf.ReadFloat();
-            BrakePedal = buf.ReadFloat();
-            CreatedBy = (VehicleCreatedBy) buf.ReadByte();
+            m_steerAngle = buf.ReadFloat();
+            m_gasPedal = buf.ReadFloat();
+            m_brakePedal = buf.ReadFloat();
+            m_createdBy = (VehicleCreatedBy) buf.ReadByte();
             byte flags = buf.ReadByte();
-            IsLawEnforcer = (flags & 0x01) != 0;
-            IsLockedByScript = (flags & 0x08) != 0;
-            IsEngineOn = (flags & 0x10) != 0;
-            IsHandbrakeOn = (flags & 0x20) != 0;
-            LightsOn = (flags & 0x40) != 0;
-            HasFreebies = (flags & 0x80) != 0;
+            m_isLawEnforcer = (flags & 0x01) != 0;
+            m_isLockedByScript = (flags & 0x08) != 0;
+            m_isEngineOn = (flags & 0x10) != 0;
+            m_isHandbrakeOn = (flags & 0x20) != 0;
+            m_lightsOn = (flags & 0x40) != 0;
+            m_hasFreebies = (flags & 0x80) != 0;
             buf.Skip(10);
-            Health = buf.ReadFloat();
-            CurrentGear = buf.ReadByte();
+            m_health = buf.ReadFloat();
+            m_currentGear = buf.ReadByte();
             buf.Skip(3);
-            ChangeGearTime = buf.ReadFloat();
+            m_changeGearTime = buf.ReadFloat();
             buf.Skip(4);
-            TimeOfDeath = buf.ReadUInt32();
+            m_timeOfDeath = buf.ReadUInt32();
             buf.Skip(2);
-            BombTimer = buf.ReadInt16();
+            m_bombTimer = buf.ReadInt16();
             buf.Skip(12);
-            DoorLock = (CarLock) buf.ReadInt32();
+            m_doorLock = (CarLock) buf.ReadInt32();
             if (p.IsPS2) buf.Skip(156);
             else buf.Skip(96);
         }
@@ -302,23 +140,23 @@ namespace GTASaveData.GTA3
             if (p.IsiOS) buf.Skip(1);
             if (p.IsPS2) buf.Skip(236);
             else buf.Skip(212);
-            buf.Write(AutoPilot);
-            buf.Write(Color1);
-            buf.Write(Color2);
+            buf.Write(m_autoPilot);
+            buf.Write(m_color1);
+            buf.Write(m_color2);
             buf.Skip(2);
-            buf.Write(AlarmState);
+            buf.Write(m_alarmState);
             buf.Skip(42);
-            buf.Write(MaxNumPassengers);
+            buf.Write(m_maxNumPassengers);
             buf.Skip(3);
-            buf.Write(Field1D0h);
-            buf.Write(Field1D4h);
-            buf.Write(Field1D8h);
-            buf.Write(Field1DCh);
+            buf.Write(m_field1D0h);
+            buf.Write(m_field1D4h);
+            buf.Write(m_field1D8h);
+            buf.Write(m_field1DCh);
             buf.Skip(8);
-            buf.Write(SteerAngle);
-            buf.Write(GasPedal);
-            buf.Write(BrakePedal);
-            buf.Write((byte) CreatedBy);
+            buf.Write(m_steerAngle);
+            buf.Write(m_gasPedal);
+            buf.Write(m_brakePedal);
+            buf.Write((byte) m_createdBy);
             byte flags = 0;
             if (IsLawEnforcer) flags |= 0x01;
             if (IsLockedByScript) flags |= 0x08;
@@ -328,16 +166,16 @@ namespace GTASaveData.GTA3
             if (HasFreebies) flags |= 0x80;
             buf.Write(flags);
             buf.Skip(10);
-            buf.Write(Health);
-            buf.Write(CurrentGear);
+            buf.Write(m_health);
+            buf.Write(m_currentGear);
             buf.Skip(3);
-            buf.Write(ChangeGearTime);
+            buf.Write(m_changeGearTime);
             buf.Skip(4);
-            buf.Write(TimeOfDeath);
+            buf.Write(m_timeOfDeath);
             buf.Skip(2);
-            buf.Write(BombTimer);
+            buf.Write(m_bombTimer);
             buf.Skip(12);
-            buf.Write((int) DoorLock);
+            buf.Write((int) m_doorLock);
             if (p.IsPS2) buf.Skip(156);
             else buf.Skip(96);
         }

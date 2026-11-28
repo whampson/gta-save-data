@@ -10,15 +10,10 @@ namespace GTASaveData.GTA3
         public const int NumPedTypes = 23;
 
         private ObservableArray<PedType> m_pedTypes;
-        public ObservableArray<PedType> PedTypes
-        {
-            get { return m_pedTypes; }
-            set { m_pedTypes = value; OnPropertyChanged(); }
-        }
 
         public PedTypeData()
         {
-            PedTypes = ArrayHelper.CreateArray<PedType>(NumPedTypes);
+            m_pedTypes = ArrayHelper.CreateArray<PedType>(NumPedTypes);
         }
 
         public PedType GetPedInfo(PedTypeId type)
@@ -109,7 +104,7 @@ namespace GTASaveData.GTA3
             int size = SaveHelper.ReadBlockHeader(buf, out string tag);
             Debug.Assert(tag == "PTP");
 
-            PedTypes = buf.ReadArray<PedType>(NumPedTypes);
+            m_pedTypes = buf.ReadArray<PedType>(NumPedTypes);
 
             Debug.Assert(buf.Offset == SizeOf<PedTypeData>());
             Debug.Assert(size == SizeOf<PedTypeData>() - SaveHelper.BlockHeaderSize);
@@ -119,7 +114,7 @@ namespace GTASaveData.GTA3
         {
             SaveHelper.WriteBlockHeader(buf, "PTP", SizeOf<PedTypeData>() - SaveHelper.BlockHeaderSize);
 
-            buf.Write(PedTypes, NumPedTypes);
+            buf.Write(m_pedTypes, NumPedTypes);
 
             Debug.Assert(buf.Offset == SizeOf<PedTypeData>());
         }

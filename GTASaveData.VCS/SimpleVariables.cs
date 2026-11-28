@@ -11,7 +11,10 @@ namespace GTASaveData.VCS
     {
         private int m_currentLevel;
         private int m_currentArea;
+
+        [SaveDataPropertyName("Language")]
         private int m_prefsLanguage;
+
         private int m_millisecondsPerGameMinute;
         private uint m_lastClockTick;
         private byte m_gameClockHours;
@@ -34,19 +37,44 @@ namespace GTASaveData.VCS
         private int m_extraColor;
         private bool m_isExtraColorOn;
         private float m_extraColorInterpolation;
+
+        [SaveDataPropertyName("Brightness")]
         private int m_prefsBrightness;
+
+        [SaveDataPropertyName("DisplayHud")]
         private bool m_prefsDisplayHud;
+
+        [SaveDataPropertyName("ShowSubtitles")]
         private bool m_prefsShowSubtitles;
+
+        [SaveDataPropertyName("RadarMode")]
         private RadarMode m_prefsRadarMode;
+
         private bool m_blurOn;  // PSP color filter
+
+        [SaveDataPropertyName("UseWideScreen")]
         private bool m_prefsUseWideScreen;
+
+        [SaveDataPropertyName("MusicVolume")]
         private int m_prefsMusicVolume;
+
+        [SaveDataPropertyName("SfxVolume")]
         private int m_prefsSfxVolume;
+
+        [SaveDataPropertyName("RadioStation")]
         private RadioStation m_prefsRadioStation;
+
+        [SaveDataPropertyName("StereoOutput")]
         private bool m_prefsStereoMono;
+
         private short m_padMode;
+
+        [SaveDataPropertyName("InvertLook")]
         private bool m_prefsInvertLook;
+
+        [SaveDataPropertyName("UseVibration")]
         private bool m_prefsUseVibration;
+
         private bool m_swapNippleAndDPad;
         private bool m_hasPlayerCheated;
         private bool m_allTaxisHaveNitro;
@@ -63,323 +91,11 @@ namespace GTASaveData.VCS
         private byte m_unknownD8hPS2;
         private byte m_unknownD9hPS2;
 
-        public int CurrentLevel
-        {
-            get { return m_currentLevel; }
-            set { m_currentLevel = value; OnPropertyChanged(); }
-        }
-
-        public int CurrentArea
-        {
-            get { return m_currentArea; }
-            set { m_currentArea = value; OnPropertyChanged(); }
-        }
-
-        public int Language
-        {
-            get { return m_prefsLanguage; }
-            set { m_prefsLanguage = value; OnPropertyChanged(); }
-        }
-
-        public int MillisecondsPerGameMinute
-        {
-            get { return m_millisecondsPerGameMinute; }
-            set { m_millisecondsPerGameMinute = value; OnPropertyChanged(); }
-        }
-
-        public uint LastClockTick
-        {
-            get { return m_lastClockTick; }
-            set { m_lastClockTick = value; OnPropertyChanged(); }
-        }
-
-        public byte GameClockHours
-        {
-            get { return m_gameClockHours; }
-            set { m_gameClockHours = value; OnPropertyChanged(); }
-        }
-
-        public byte GameClockMinutes
-        {
-            get { return m_gameClockMinutes; }
-            set { m_gameClockMinutes = value; OnPropertyChanged(); }
-        }
-
-        public short GameClockSeconds
-        {
-            get { return m_gameClockSeconds; }
-            set { m_gameClockSeconds = value; OnPropertyChanged(); }
-        }
-
-        public uint TimeInMilliseconds
-        {
-            get { return m_timeInMilliseconds; }
-            set { m_timeInMilliseconds = value; OnPropertyChanged(); }
-        }
-
-        public float TimeScale
-        {
-            get { return m_timeScale; }
-            set { m_timeScale = value; OnPropertyChanged(); }
-        }
-
-        public float TimeStep
-        {
-            get { return m_timeStep; }
-            set { m_timeStep = value; OnPropertyChanged(); }
-        }
-
-        public float TimeStepNonClipped
-        {
-            get { return m_timeStepNonClipped; }
-            set { m_timeStepNonClipped = value; OnPropertyChanged(); }
-        }
-
-        public float FramesPerUpdate
-        {
-            get { return m_framesPerUpdate; }
-            set { m_framesPerUpdate = value; OnPropertyChanged(); }
-        }
-
-        public uint FrameCounter
-        {
-            get { return m_frameCounter; }
-            set { m_frameCounter = value; OnPropertyChanged(); }
-        }
-
-        public WeatherType OldWeatherType
-        {
-            get { return m_oldWeatherType; }
-            set { m_oldWeatherType = value; OnPropertyChanged(); }
-        }
-
-        public WeatherType NewWeatherType
-        {
-            get { return m_newWeatherType; }
-            set { m_newWeatherType = value; OnPropertyChanged(); }
-        }
-
-        public WeatherType ForcedWeatherType
-        {
-            get { return m_forcedWeatherType; }
-            set { m_forcedWeatherType = value; OnPropertyChanged(); }
-        }
-
-        public int WeatherTypeInList
-        {
-            get { return m_weatherTypeInList; }
-            set { m_weatherTypeInList = value; OnPropertyChanged(); }
-        }
-
-        public float WeatherInterpolationValue
-        {
-            get { return m_weatherInterpolationValue; }
-            set { m_weatherInterpolationValue = value; OnPropertyChanged(); }
-        }
-
-        public Vector3 CameraPosition
-        {
-            get { return m_cameraPosition; }
-            set { m_cameraPosition = value; OnPropertyChanged(); }
-        }
-
-        public float CameraModeInCar
-        {
-            get { return m_cameraModeInCar; }
-            set { m_cameraModeInCar = value; OnPropertyChanged(); }
-        }
-
-        public float CameraModeOnFoot
-        {
-            get { return m_cameraModeOnFoot; }
-            set { m_cameraModeOnFoot = value; OnPropertyChanged(); }
-        }
-
-        public int ExtraColor
-        {
-            get { return m_extraColor; }
-            set { m_extraColor = value; OnPropertyChanged(); }
-        }
-
-        public bool IsExtraColorOn
-        {
-            get { return m_isExtraColorOn; }
-            set { m_isExtraColorOn = value; OnPropertyChanged(); }
-        }
-
-        public float ExtraColorInterpolation
-        {
-            get { return m_extraColorInterpolation; }
-            set { m_extraColorInterpolation = value; OnPropertyChanged(); }
-        }
-
-        public int Brightness
-        {
-            get { return m_prefsBrightness; }
-            set { m_prefsBrightness = value; OnPropertyChanged(); }
-        }
-
-        public bool DisplayHud
-        {
-            get { return m_prefsDisplayHud; }
-            set { m_prefsDisplayHud = value; OnPropertyChanged(); }
-        }
-
-        public bool ShowSubtitles
-        {
-            get { return m_prefsShowSubtitles; }
-            set { m_prefsShowSubtitles = value; OnPropertyChanged(); }
-        }
-
-        public RadarMode RadarMode
-        {
-            get { return m_prefsRadarMode; }
-            set { m_prefsRadarMode = value; OnPropertyChanged(); }
-        }
-
-        public bool BlurOn
-        {
-            get { return m_blurOn; }
-            set { m_blurOn = value; OnPropertyChanged(); }
-        }
-
-        public bool UseWideScreen
-        {
-            get { return m_prefsUseWideScreen; }
-            set { m_prefsUseWideScreen = value; OnPropertyChanged(); }
-        }
-
-        public int MusicVolume
-        {
-            get { return m_prefsMusicVolume; }
-            set { m_prefsMusicVolume = value; OnPropertyChanged(); }
-        }
-
-        public int SfxVolume
-        {
-            get { return m_prefsSfxVolume; }
-            set { m_prefsSfxVolume = value; OnPropertyChanged(); }
-        }
-
-        public RadioStation RadioStation
-        {
-            get { return m_prefsRadioStation; }
-            set { m_prefsRadioStation = value; OnPropertyChanged(); }
-        }
-
-        public bool StereoOutput
-        {
-            get { return m_prefsStereoMono; }
-            set { m_prefsStereoMono = value; OnPropertyChanged(); }
-        }
-
-        public short PadMode
-        {
-            get { return m_padMode; }
-            set { m_padMode = value; OnPropertyChanged(); }
-        }
-
-        public bool InvertLook
-        {
-            get { return m_prefsInvertLook; }
-            set { m_prefsInvertLook = value; OnPropertyChanged(); }
-        }
-
-        public bool UseVibration
-        {
-            get { return m_prefsUseVibration; }
-            set { m_prefsUseVibration = value; OnPropertyChanged(); }
-        }
-
-        public bool SwapNippleAndDPad
-        {
-            get { return m_swapNippleAndDPad; }
-            set { m_swapNippleAndDPad = value; OnPropertyChanged(); }
-        }
-
-        public bool HasPlayerCheated
-        {
-            get { return m_hasPlayerCheated; }
-            set { m_hasPlayerCheated = value; OnPropertyChanged(); }
-        }
-
-        public bool AllTaxisHaveNitro
-        {
-            get { return m_allTaxisHaveNitro; }
-            set { m_allTaxisHaveNitro = value; OnPropertyChanged(); }
-        }
-
-        public bool TargetIsOn
-        {
-            get { return m_targetIsOn; }
-            set { m_targetIsOn = value; OnPropertyChanged(); }
-        }
-
-        public Vector2 TargetPosition
-        {
-            get { return m_targetPosition; }
-            set { m_targetPosition = value; OnPropertyChanged(); }
-        }
-
-        public Vector3 PlayerPosition
-        {
-            get { return m_playerPosition; }
-            set { m_playerPosition = value; OnPropertyChanged(); }
-        }
-
-        public bool TrailsOn
-        {
-            get { return m_trailsOn; }
-            set { m_trailsOn = value; OnPropertyChanged(); }
-        }
-
-        public Date TimeStamp
-        {
-            get { return m_timeStamp; }
-            set { m_timeStamp = value; OnPropertyChanged(); }
-        }
-
-        public int Unknown78hPS2
-        {
-            get { return m_unknown78hPS2; }
-            set { m_unknown78hPS2 = value; OnPropertyChanged(); }
-        }
-
-        public int Unknown7ChPS2
-        {
-            get { return m_unknown7ChPS2; }
-            set { m_unknown7ChPS2 = value; OnPropertyChanged(); }
-        }
-
-        public int Unknown90hPS2
-        {
-            get { return m_unknown90hPS2; }
-            set { m_unknown90hPS2 = value; OnPropertyChanged(); }
-        }
-
-        public int UnknownB8hPSP
-        {
-            get { return m_unknownB8hPSP; }
-            set { m_unknownB8hPSP = value; OnPropertyChanged(); }
-        }
-
-        public byte UnknownD8hPS2
-        {
-            get { return m_unknownD8hPS2; }
-            set { m_unknownD8hPS2 = value; OnPropertyChanged(); }
-        }
-
-        public byte UnknownD9hPS2
-        {
-            get { return m_unknownD9hPS2; }
-            set { m_unknownD9hPS2 = value; OnPropertyChanged(); }
-        }
-
         public SimpleVariables()
         {
-            TimeStamp = Date.MinValue;
-            TargetPosition = new Vector2();
-            PlayerPosition = new Vector3();
+            m_timeStamp = Date.MinValue;
+            m_targetPosition = new Vector2();
+            m_playerPosition = new Vector3();
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams p)
@@ -387,87 +103,87 @@ namespace GTASaveData.VCS
             VCSSaveParams param = p as VCSSaveParams;
 
             buf.Skip(8); // unused
-            CurrentLevel = buf.ReadInt32();
-            CurrentArea = buf.ReadInt32();
-            Language = buf.ReadInt32();
-            MillisecondsPerGameMinute = buf.ReadInt32();
-            LastClockTick = buf.ReadUInt32();
-            GameClockHours = buf.ReadByte();
-            GameClockMinutes = buf.ReadByte();
-            GameClockSeconds = buf.ReadInt16();
-            TimeInMilliseconds = buf.ReadUInt32();
-            TimeScale = buf.ReadFloat();
-            TimeStep = buf.ReadFloat();
-            TimeStepNonClipped = buf.ReadFloat();
-            FramesPerUpdate = buf.ReadFloat();
-            FrameCounter = buf.ReadUInt32();
-            OldWeatherType = (WeatherType) buf.ReadInt16();
-            NewWeatherType = (WeatherType) buf.ReadInt16();
-            ForcedWeatherType = (WeatherType) buf.ReadInt16();
+            m_currentLevel = buf.ReadInt32();
+            m_currentArea = buf.ReadInt32();
+            m_prefsLanguage = buf.ReadInt32();
+            m_millisecondsPerGameMinute = buf.ReadInt32();
+            m_lastClockTick = buf.ReadUInt32();
+            m_gameClockHours = buf.ReadByte();
+            m_gameClockMinutes = buf.ReadByte();
+            m_gameClockSeconds = buf.ReadInt16();
+            m_timeInMilliseconds = buf.ReadUInt32();
+            m_timeScale = buf.ReadFloat();
+            m_timeStep = buf.ReadFloat();
+            m_timeStepNonClipped = buf.ReadFloat();
+            m_framesPerUpdate = buf.ReadFloat();
+            m_frameCounter = buf.ReadUInt32();
+            m_oldWeatherType = (WeatherType) buf.ReadInt16();
+            m_newWeatherType = (WeatherType) buf.ReadInt16();
+            m_forcedWeatherType = (WeatherType) buf.ReadInt16();
             buf.Skip(2);
-            WeatherTypeInList = buf.ReadInt32();
-            WeatherInterpolationValue = buf.ReadFloat();
-            CameraPosition = buf.ReadStruct<Vector3>();
-            CameraModeInCar = buf.ReadFloat();
-            CameraModeOnFoot = buf.ReadFloat();
-            ExtraColor = buf.ReadInt32();       // for interiors, I think
-            IsExtraColorOn = buf.ReadBool(4);
-            ExtraColorInterpolation = buf.ReadFloat();
-            Brightness = buf.ReadInt32();
-            DisplayHud = buf.ReadBool();
-            ShowSubtitles = buf.ReadBool();
+            m_weatherTypeInList = buf.ReadInt32();
+            m_weatherInterpolationValue = buf.ReadFloat();
+            m_cameraPosition = buf.ReadStruct<Vector3>();
+            m_cameraModeInCar = buf.ReadFloat();
+            m_cameraModeOnFoot = buf.ReadFloat();
+            m_extraColor = buf.ReadInt32();       // for interiors, I think
+            m_isExtraColorOn = buf.ReadBool(4);
+            m_extraColorInterpolation = buf.ReadFloat();
+            m_prefsBrightness = buf.ReadInt32();
+            m_prefsDisplayHud = buf.ReadBool();
+            m_prefsShowSubtitles = buf.ReadBool();
             buf.Skip(2);
-            RadarMode = (RadarMode) buf.ReadInt32();
+            m_prefsRadarMode = (RadarMode) buf.ReadInt32();
             if (param.IsPS2)
             {
-                BlurOn = buf.ReadBool(4);
-                Unknown78hPS2 = buf.ReadInt32();    // possibly unused setting
-                Unknown7ChPS2 = buf.ReadInt32();    // possibly unused setting
-                UseWideScreen = buf.ReadBool(4);
-                MusicVolume = buf.ReadInt32();
-                SfxVolume = buf.ReadInt32();
-                RadioStation = (RadioStation) buf.ReadByte();
-                StereoOutput = buf.ReadBool();
+                m_blurOn = buf.ReadBool(4);
+                m_unknown78hPS2 = buf.ReadInt32();    // possibly unused setting
+                m_unknown7ChPS2 = buf.ReadInt32();    // possibly unused setting
+                m_prefsUseWideScreen = buf.ReadBool(4);
+                m_prefsMusicVolume = buf.ReadInt32();
+                m_prefsSfxVolume = buf.ReadInt32();
+                m_prefsRadioStation = (RadioStation) buf.ReadByte();
+                m_prefsStereoMono = buf.ReadBool();
                 buf.Skip(2);
-                Unknown90hPS2 = buf.ReadInt32();
+                m_unknown90hPS2 = buf.ReadInt32();
                 buf.Skip(9 * 4);    // unused
-                PadMode = buf.ReadInt16();
+                m_padMode = buf.ReadInt16();
                 buf.Skip(2);
-                InvertLook = !buf.ReadBool(4);  // negated
-                UseVibration = buf.ReadBool();
+                m_prefsInvertLook = !buf.ReadBool(4);  // negated
+                m_prefsUseVibration = buf.ReadBool();
                 buf.Skip(3);
-                HasPlayerCheated = buf.ReadBool(4);
-                AllTaxisHaveNitro = buf.ReadBool(4);
-                TargetIsOn = buf.ReadBool();
+                m_hasPlayerCheated = buf.ReadBool(4);
+                m_allTaxisHaveNitro = buf.ReadBool(4);
+                m_targetIsOn = buf.ReadBool();
                 buf.Skip(3);
-                TargetPosition = buf.ReadStruct<Vector2>();
-                UnknownD8hPS2 = buf.ReadByte();
-                UnknownD9hPS2 = buf.ReadByte();
+                m_targetPosition = buf.ReadStruct<Vector2>();
+                m_unknownD8hPS2 = buf.ReadByte();
+                m_unknownD9hPS2 = buf.ReadByte();
                 buf.Skip(2);
-                PlayerPosition = buf.ReadStruct<Vector3>();
-                TrailsOn = buf.ReadBool(4);
-                TimeStamp = buf.ReadStruct<Date>();
+                m_playerPosition = buf.ReadStruct<Vector3>();
+                m_trailsOn = buf.ReadBool(4);
+                m_timeStamp = buf.ReadStruct<Date>();
             }
             else if (param.IsPSP)
             {
-                BlurOn = buf.ReadBool();
+                m_blurOn = buf.ReadBool();
                 buf.Skip(3);
-                MusicVolume = buf.ReadInt32();
-                SfxVolume = buf.ReadInt32();
-                RadioStation = (RadioStation) buf.ReadByte();
-                StereoOutput = buf.ReadBool();
+                m_prefsMusicVolume = buf.ReadInt32();
+                m_prefsSfxVolume = buf.ReadInt32();
+                m_prefsRadioStation = (RadioStation) buf.ReadByte();
+                m_prefsStereoMono = buf.ReadBool();
                 buf.Skip(2);
                 buf.Skip(9 * 4);    // unused
-                PadMode = buf.ReadInt16();
-                InvertLook = !buf.ReadBool();  // negated
-                SwapNippleAndDPad = buf.ReadBool();
-                HasPlayerCheated = buf.ReadBool();
-                AllTaxisHaveNitro = buf.ReadBool();
-                TargetIsOn = buf.ReadBool();
+                m_padMode = buf.ReadInt16();
+                m_prefsInvertLook = !buf.ReadBool();  // negated
+                m_swapNippleAndDPad = buf.ReadBool();
+                m_hasPlayerCheated = buf.ReadBool();
+                m_allTaxisHaveNitro = buf.ReadBool();
+                m_targetIsOn = buf.ReadBool();
                 buf.Skip(1);
-                TargetPosition = buf.ReadStruct<Vector2>();
-                UnknownB8hPSP = buf.ReadInt32();
-                PlayerPosition = buf.ReadStruct<Vector3>();
+                m_targetPosition = buf.ReadStruct<Vector2>();
+                m_unknownB8hPSP = buf.ReadInt32();
+                m_playerPosition = buf.ReadStruct<Vector3>();
             }
 
             Debug.Assert(buf.Offset == GetSize(param));
@@ -479,87 +195,87 @@ namespace GTASaveData.VCS
 
             buf.Skip(4);    // unused
             buf.Write(3);   // always 3
-            buf.Write(CurrentLevel);
-            buf.Write(CurrentArea);
-            buf.Write(Language);
-            buf.Write(MillisecondsPerGameMinute);
-            buf.Write(LastClockTick);
-            buf.Write(GameClockHours);
-            buf.Write(GameClockMinutes);
-            buf.Write(GameClockSeconds);
-            buf.Write(TimeInMilliseconds);
-            buf.Write(TimeScale);
-            buf.Write(TimeStep);
-            buf.Write(TimeStepNonClipped);
-            buf.Write(FramesPerUpdate);
-            buf.Write(FrameCounter);
-            buf.Write((short) OldWeatherType);
-            buf.Write((short) NewWeatherType);
-            buf.Write((short) ForcedWeatherType);
+            buf.Write(m_currentLevel);
+            buf.Write(m_currentArea);
+            buf.Write(m_prefsLanguage);
+            buf.Write(m_millisecondsPerGameMinute);
+            buf.Write(m_lastClockTick);
+            buf.Write(m_gameClockHours);
+            buf.Write(m_gameClockMinutes);
+            buf.Write(m_gameClockSeconds);
+            buf.Write(m_timeInMilliseconds);
+            buf.Write(m_timeScale);
+            buf.Write(m_timeStep);
+            buf.Write(m_timeStepNonClipped);
+            buf.Write(m_framesPerUpdate);
+            buf.Write(m_frameCounter);
+            buf.Write((short) m_oldWeatherType);
+            buf.Write((short) m_newWeatherType);
+            buf.Write((short) m_forcedWeatherType);
             buf.Skip(2);
-            buf.Write(WeatherTypeInList);
-            buf.Write(WeatherInterpolationValue);
-            buf.Write(CameraPosition);
-            buf.Write(CameraModeInCar);
-            buf.Write(CameraModeOnFoot);
-            buf.Write(ExtraColor);
-            buf.Write(IsExtraColorOn, 4);
-            buf.Write(ExtraColorInterpolation);
-            buf.Write(Brightness);
-            buf.Write(DisplayHud);
-            buf.Write(ShowSubtitles);
+            buf.Write(m_weatherTypeInList);
+            buf.Write(m_weatherInterpolationValue);
+            buf.Write(m_cameraPosition);
+            buf.Write(m_cameraModeInCar);
+            buf.Write(m_cameraModeOnFoot);
+            buf.Write(m_extraColor);
+            buf.Write(m_isExtraColorOn, 4);
+            buf.Write(m_extraColorInterpolation);
+            buf.Write(m_prefsBrightness);
+            buf.Write(m_prefsDisplayHud);
+            buf.Write(m_prefsShowSubtitles);
             buf.Skip(2);
-            buf.Write((int) RadarMode);
+            buf.Write((int) m_prefsRadarMode);
             if (param.IsPS2)
             {
-                buf.Write(BlurOn, 4);
-                buf.Write(Unknown78hPS2);
-                buf.Write(Unknown7ChPS2);
-                buf.Write(UseWideScreen, 4);
-                buf.Write(MusicVolume);
-                buf.Write(SfxVolume);
-                buf.Write((byte) RadioStation);
-                buf.Write(StereoOutput);
+                buf.Write(m_blurOn, 4);
+                buf.Write(m_unknown78hPS2);
+                buf.Write(m_unknown7ChPS2);
+                buf.Write(m_prefsUseWideScreen, 4);
+                buf.Write(m_prefsMusicVolume);
+                buf.Write(m_prefsSfxVolume);
+                buf.Write((byte) m_prefsRadioStation);
+                buf.Write(m_prefsStereoMono);
                 buf.Skip(2);
-                buf.Write(Unknown90hPS2);
+                buf.Write(m_unknown90hPS2);
                 buf.Skip(9 * 4);            // unused
-                buf.Write(PadMode);
+                buf.Write(m_padMode);
                 buf.Skip(2);
-                buf.Write(!InvertLook, 4);  // negated
-                buf.Write(UseVibration);
+                buf.Write(!m_prefsInvertLook, 4);  // negated
+                buf.Write(m_prefsUseVibration);
                 buf.Skip(3);
-                buf.Write(HasPlayerCheated, 4);
-                buf.Write(AllTaxisHaveNitro, 4);
-                buf.Write(TargetIsOn);
+                buf.Write(m_hasPlayerCheated, 4);
+                buf.Write(m_allTaxisHaveNitro, 4);
+                buf.Write(m_targetIsOn);
                 buf.Skip(3);
-                buf.Write(TargetPosition);
-                buf.Write(UnknownD8hPS2);
-                buf.Write(UnknownD9hPS2);
+                buf.Write(m_targetPosition);
+                buf.Write(m_unknownD8hPS2);
+                buf.Write(m_unknownD9hPS2);
                 buf.Skip(2);
-                buf.Write(PlayerPosition);
-                buf.Write(TrailsOn, 4);
-                buf.Write(TimeStamp);
+                buf.Write(m_playerPosition);
+                buf.Write(m_trailsOn, 4);
+                buf.Write(m_timeStamp);
             }
             else if (param.IsPSP)
             {
-                buf.Write(BlurOn);
+                buf.Write(m_blurOn);
                 buf.Skip(3);
-                buf.Write(MusicVolume);
-                buf.Write(SfxVolume);
-                buf.Write((byte) RadioStation);
-                buf.Write(StereoOutput);
+                buf.Write(m_prefsMusicVolume);
+                buf.Write(m_prefsSfxVolume);
+                buf.Write((byte) m_prefsRadioStation);
+                buf.Write(m_prefsStereoMono);
                 buf.Skip(2);
                 buf.Skip(9 * 4);    // unused
-                buf.Write(PadMode);
-                buf.Write(!InvertLook); // negated
-                buf.Write(SwapNippleAndDPad);
-                buf.Write(HasPlayerCheated);
-                buf.Write(AllTaxisHaveNitro);
-                buf.Write(TargetIsOn);
+                buf.Write(m_padMode);
+                buf.Write(!m_prefsInvertLook); // negated
+                buf.Write(m_swapNippleAndDPad);
+                buf.Write(m_hasPlayerCheated);
+                buf.Write(m_allTaxisHaveNitro);
+                buf.Write(m_targetIsOn);
                 buf.Skip(1);
-                buf.Write(TargetPosition);
-                buf.Write(UnknownB8hPSP);
-                buf.Write(PlayerPosition);
+                buf.Write(m_targetPosition);
+                buf.Write(m_unknownB8hPSP);
+                buf.Write(m_playerPosition);
             }
 
             Debug.Assert(buf.Offset == GetSize(param));

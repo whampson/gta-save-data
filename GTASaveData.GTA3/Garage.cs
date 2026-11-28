@@ -14,50 +14,10 @@ namespace GTASaveData.GTA3
     [SaveData]
     public partial class Garage : SaveDataObject
     {
-        private GarageType m_type;
-        private GarageState m_state;
-        private bool m_field02h;    // not used by game
-        private bool m_closingWithoutTargetCar;
-        private bool m_deactivated;
-        private bool m_resprayHappened;
-        private int m_targetModelIndex;
-        private uint m_pDoor1;      // zeroed on load
-        private uint m_pDoor2;      // zeroed on load
-        private byte m_door1Handle;
-        private byte m_door2Handle;
-        private bool m_isDoor1Dummy;
-        private bool m_isDoor2Dummy;
-        private bool m_recreateDoorOnNextRefresh;   // set to true on load
-        private bool m_rotatedDoor;
-        private bool m_cameraFollowsPlayer;
-        private float m_x1;
-        private float m_x2;
-        private float m_y1;
-        private float m_y2;
-        private float m_z1;
-        private float m_z2;
-        private float m_doorOpenOffset;
-        private float m_doorOpenMax;
-        private float m_door1X;
-        private float m_door1Y;
-        private float m_door2X;
-        private float m_door2Y;
-        private float m_door1Z;
-        private float m_door2Z;
-        private uint m_timeToStartAction;
-        private byte m_collectedCarsState;
-        private uint m_pTargetCar;  // zeroed on load
-        private int m_field96h; // not used by game
-        private StoredCar m_storedCar; // not used by game
-
         /// <summary>
         /// The garage type.
         /// </summary>
-        public GarageType Type
-        {
-            get { return m_type; }
-            set { m_type = value; OnPropertyChanged(); }
-        }
+        private GarageType m_type;
 
         /// <summary>
         /// The current garage state.
@@ -66,29 +26,17 @@ namespace GTASaveData.GTA3
         /// Is almost always <see cref="GarageState.Opened"/> or <see cref="GarageState.FullyClosed"/>
         /// in a saved game.
         /// </remarks>
-        public GarageState State
-        {
-            get { return m_state; }
-            set { m_state = value; OnPropertyChanged(); }
-        }
+        private GarageState m_state;
 
         /// <summary>
         /// An unused field. Does nothing in-game.
         /// </summary>
-        public bool Field02h
-        {
-            get { return m_field02h; }
-            set { m_field02h = value; OnPropertyChanged(); }
-        }
+        private bool m_field02h;    // not used by game
 
         /// <summary>
         /// Name is self-explanatory. Pretty much useless in a save file.
         /// </summary>
-        public bool ClosingWithoutTargetCar
-        {
-            get { return m_closingWithoutTargetCar; }
-            set { m_closingWithoutTargetCar = value; OnPropertyChanged(); }
-        }
+        private bool m_closingWithoutTargetCar;
 
         /// <summary>
         /// Gets or sets whether this garage is deactivated.
@@ -96,20 +44,12 @@ namespace GTASaveData.GTA3
         /// <remarks>
         /// Garages must be activated in order to be used.
         /// </remarks>
-        public bool Deactivated
-        {
-            get { return m_deactivated; }
-            set { m_deactivated = value; OnPropertyChanged(); }
-        }
+        private bool m_deactivated;
 
         /// <summary>
         /// Name is self-explanatory. Pretty much useless in a save file.
         /// </summary>
-        public bool ResprayHappened
-        {
-            get { return m_resprayHappened; }
-            set { m_resprayHappened = value; OnPropertyChanged(); }
-        }
+        private bool m_resprayHappened;
 
         /// <summary>
         /// Gets or sets the vehicle model that this garage should accept.
@@ -117,11 +57,7 @@ namespace GTASaveData.GTA3
         /// <remarks>
         /// Only used for <see cref="GarageType.CollectSpecificCars"/>.
         /// </remarks>
-        public int TargetModelIndex
-        {
-            get { return m_targetModelIndex; }
-            set { m_targetModelIndex = value; OnPropertyChanged(); }
-        }
+        private int m_targetModelIndex;
 
         /// <summary>
         /// The pointer of the <c>CEntity</c> object used for door #1.
@@ -129,11 +65,8 @@ namespace GTASaveData.GTA3
         /// <remarks>
         /// This value is zeroed when the game loads, making it useless in save files.
         /// </remarks>
-        public uint Door1Pointer
-        {
-            get { return m_pDoor1; }
-            set { m_pDoor1 = value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("Door1Pointer")]
+        private uint m_pDoor1;      // zeroed on load
 
         /// <summary>
         /// The pointer of the <c>CEntity</c> object used for door #2.
@@ -141,264 +74,164 @@ namespace GTASaveData.GTA3
         /// <remarks>
         /// This value is zeroed when the game loads, making it useless in save files.
         /// </remarks>
-        public uint Door2Pointer
-        {
-            get { return m_pDoor2; }
-            set { m_pDoor2 = value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("Door2Pointer")]
+        private uint m_pDoor2;      // zeroed on load
 
         /// <summary>
         /// Pool index for the <c>CEntity</c> object for door #1.
         /// Pretty much useless in a save file.
         /// </summary>
-        public byte Door1Handle
-        {
-            get { return m_door1Handle; }
-            set { m_door1Handle = value; OnPropertyChanged(); }
-        }
+        private byte m_door1Handle;
 
         /// <summary>
         /// Pool index for the <c>CEntity</c> object for door #1.
         /// Pretty much useless in a save file.
         /// </summary>
-        public byte Door2Handle
-        {
-            get { return m_door2Handle; }
-            set { m_door2Handle = value; OnPropertyChanged(); }
-        }
+        private byte m_door2Handle;
 
         /// <summary>
         /// Indicates whether the <c>CEntity</c> object for door #1 is stored
         /// in the object pool or dummy pool. Pretty much useless in a save file.
         /// </summary>
-        public bool Door1IsDummy
-        {
-            get { return m_isDoor1Dummy; }
-            set { m_isDoor1Dummy = value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("Door1IsDummy")]
+        private bool m_isDoor1Dummy;
 
         /// <summary>
         /// Indicates whether the <c>CEntity</c> object for door #2 is stored
         /// in the object pool or dummy pool. Pretty much useless in a save file.
         /// </summary>
-        public bool Door2IsDummy
-        {
-            get { return m_isDoor2Dummy; }
-            set { m_isDoor2Dummy = value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("Door2IsDummy")]
+        private bool m_isDoor2Dummy;
 
         /// <summary>
         /// Useless field, set to <c>true</c> when the game loads.
         /// </summary>
-        public bool RecreateDoorOnNextRefresh
-        {
-            get { return m_recreateDoorOnNextRefresh; }
-            set { m_recreateDoorOnNextRefresh = value; OnPropertyChanged(); }
-        }
+        private bool m_recreateDoorOnNextRefresh;   // set to true on load
 
         /// <summary>
         /// Indicates whether this garage has a rotating door.
         /// </summary>
         /// <seealso cref="SetDoorToRotate(bool)"/>.
-        public bool RotatingDoor
-        {
-            get { return m_rotatedDoor; }
-            set { m_rotatedDoor = value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("RotatingDoor")]
+        private bool m_rotatedDoor;
 
         /// <summary>
         /// Indicates whether the camera should stay attached to the player
         /// when the player enters the garage.
         /// </summary>
-        public bool CameraFollowsPlayer
-        {
-            get { return m_cameraFollowsPlayer; }
-            set { m_cameraFollowsPlayer = value; OnPropertyChanged(); }
-        }
+        private bool m_cameraFollowsPlayer;
 
         /// <summary>
         /// Minor X-coordinate of garage cube.
         /// </summary>
         /// <seealso cref="GetPositionMinor"/>
-        public float X1
-        {
-            get { return m_x1; }
-            set { m_x1 = value; OnPropertyChanged(); }
-        }
+        private float m_x1;
 
         /// <summary>
         /// Major X-coordinate of garage cube.
         /// </summary>
         /// <seealso cref="GetPositionMajor"/>
-        public float X2
-        {
-            get { return m_x2; }
-            set { m_x2 = value; OnPropertyChanged(); }
-        }
+        private float m_x2;
 
         /// <summary>
         /// Minor Y-coordinate of garage cube.
         /// </summary>
         /// <seealso cref="GetPositionMinor"/>
-        public float Y1
-        {
-            get { return m_y1; }
-            set { m_y1 = value; OnPropertyChanged(); }
-        }
+        private float m_y1;
 
         /// <summary>
         /// Major Y-coordinate of garage cube.
         /// </summary>
         /// <seealso cref="GetPositionMajor"/>
-        public float Y2
-        {
-            get { return m_y2; }
-            set { m_y2 = value; OnPropertyChanged(); }
-        }
+        private float m_y2;
 
         /// <summary>
         /// Minor Z-coordinate of garage cube.
         /// </summary>
         /// <seealso cref="GetPositionMinor"/>
-        public float Z1
-        {
-            get { return m_z1; }
-            set { m_z1 = value; OnPropertyChanged(); }
-        }
+        private float m_z1;
 
         /// <summary>
         /// Major Z-coordinate of garage cube.
         /// </summary>
         /// <seealso cref="GetPositionMajor"/>
-        public float Z2
-        {
-            get { return m_z2; }
-            set { m_z2 = value; OnPropertyChanged(); }
-        }
+        private float m_z2;
 
         /// <summary>
         /// Current door-open position.
         /// </summary>
-        public float DoorPosition
-        {
-            get { return m_doorOpenOffset; }
-            set { m_doorOpenOffset = value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("DoorPosition")]
+        private float m_doorOpenOffset;
 
         /// <summary>
         /// Maximum door-open height.
         /// </summary>
-        public float DoorHeight
-        {
-            get { return m_doorOpenMax; }
-            set { m_doorOpenMax = value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("DoorHeight")]
+        private float m_doorOpenMax;
 
         /// <summary>
         /// Door #1 X-coordinate.
         /// </summary>
-        public float Door1X
-        {
-            get { return m_door1X; }
-            set { m_door1X = value; OnPropertyChanged(); }
-        }
+        private float m_door1X;
 
         /// <summary>
         /// Door #1 Y-coordinate.
         /// </summary>
-        public float Door1Y
-        {
-            get { return m_door1Y; }
-            set { m_door1Y = value; OnPropertyChanged(); }
-        }
+        private float m_door1Y;
 
         /// <summary>
         /// Door #2 X-coordinate.
         /// </summary>
-        public float Door2X
-        {
-            get { return m_door2X; }
-            set { m_door2X = value; OnPropertyChanged(); }
-        }
+        private float m_door2X;
 
         /// <summary>
         /// Door #2 Y-coordinate.
         /// </summary>
-        public float Door2Y
-        {
-            get { return m_door2Y; }
-            set { m_door2Y = value; OnPropertyChanged(); }
-        }
+        private float m_door2Y;
 
         /// <summary>
         /// Door #1 Z-coordinate.
         /// </summary>
-        public float Door1Z
-        {
-            get { return m_door1Z; }
-            set { m_door1Z = value; OnPropertyChanged(); }
-        }
+        private float m_door1Z;
 
         /// <summary>
         /// Door #2 Z-coordinate.
         /// </summary>
-        public float Door2Z
-        {
-            get { return m_door2Z; }
-            set { m_door2Z = value; OnPropertyChanged(); }
-        }
+        private float m_door2Z;
 
         /// <summary>
         /// Time at which to open garage after respray, bomb fitting, crusher, etc.
         /// Pretty much useless in a saved game.
         /// </summary>
-        public uint Timer
-        {
-            get { return m_timeToStartAction; }
-            set { m_timeToStartAction = value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("Timer")]
+        private uint m_timeToStartAction;
 
         /// <summary>
         /// Unused bitmask for collected cars. Probably a scrapped feature or
         /// early import/export implementation. Utterly useless.
         /// </summary>
-        public byte CollectedCarsState
-        {
-            get { return m_collectedCarsState; }
-            set { m_collectedCarsState = value; OnPropertyChanged(); }
-        }
+        private byte m_collectedCarsState;
 
         /// <summary>
         /// <c>CVehicle</c> pointer for cars delivered to the garage.
         /// Useless in a saved game.
         /// </summary>
-        public uint TargetCarPointer
-        {
-            get { return m_pTargetCar; }
-            set { m_pTargetCar = value; OnPropertyChanged(); }
-        }
+        [SaveDataPropertyName("TargetCarPointer")]
+        private uint m_pTargetCar;  // zeroed on load
 
         /// <summary>
         /// An unused field. Does nothing in-game.
         /// </summary>
-        public int Field96h
-        {
-            get { return m_field96h; }
-            set { m_field96h = value; OnPropertyChanged(); }
-        }
+        private int m_field96h; // not used by game
 
         /// <summary>
         /// An unused field. Does nothing in-game.
         /// </summary>
-        public StoredCar StoredCar
-        {
-            get { return m_storedCar; }
-            set { m_storedCar = value; OnPropertyChanged(); }
-        }
+        private StoredCar m_storedCar; // not used by game
 
         public Garage()
         {
-            StoredCar = new StoredCar();
+            m_storedCar = new StoredCar();
         }
 
         /// <summary>
@@ -565,88 +398,88 @@ namespace GTASaveData.GTA3
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            Type = (GarageType) buf.ReadByte();
-            State = (GarageState) buf.ReadByte();
-            Field02h = buf.ReadBool();
-            ClosingWithoutTargetCar = buf.ReadBool();
-            Deactivated = buf.ReadBool();
-            ResprayHappened = buf.ReadBool();
+            m_type = (GarageType) buf.ReadByte();
+            m_state = (GarageState) buf.ReadByte();
+            m_field02h = buf.ReadBool();
+            m_closingWithoutTargetCar = buf.ReadBool();
+            m_deactivated = buf.ReadBool();
+            m_resprayHappened = buf.ReadBool();
             buf.Skip(2);
-            TargetModelIndex = buf.ReadInt32();
-            Door1Pointer = buf.ReadUInt32();
-            Door2Pointer = buf.ReadUInt32();
-            Door1Handle = buf.ReadByte();
-            Door2Handle = buf.ReadByte();
-            Door1IsDummy = buf.ReadBool();
-            Door2IsDummy = buf.ReadBool();
-            RecreateDoorOnNextRefresh = buf.ReadBool();
-            RotatingDoor = buf.ReadBool();
-            CameraFollowsPlayer = buf.ReadBool();
+            m_targetModelIndex = buf.ReadInt32();
+            m_pDoor1 = buf.ReadUInt32();
+            m_pDoor2 = buf.ReadUInt32();
+            m_door1Handle = buf.ReadByte();
+            m_door2Handle = buf.ReadByte();
+            m_isDoor1Dummy = buf.ReadBool();
+            m_isDoor2Dummy = buf.ReadBool();
+            m_recreateDoorOnNextRefresh = buf.ReadBool();
+            m_rotatedDoor = buf.ReadBool();
+            m_cameraFollowsPlayer = buf.ReadBool();
             buf.Skip(1);
-            X1 = buf.ReadFloat();
-            X2 = buf.ReadFloat();
-            Y1 = buf.ReadFloat();
-            Y2 = buf.ReadFloat();
-            Z1 = buf.ReadFloat();
-            Z2 = buf.ReadFloat();
-            DoorPosition = buf.ReadFloat();
-            DoorHeight = buf.ReadFloat();
-            Door1X = buf.ReadFloat();
-            Door1Y = buf.ReadFloat();
-            Door2X = buf.ReadFloat();
-            Door2Y = buf.ReadFloat();
-            Door1Z = buf.ReadFloat();
-            Door2Z = buf.ReadFloat();
-            Timer = buf.ReadUInt32();
-            CollectedCarsState = buf.ReadByte();
+            m_x1 = buf.ReadFloat();
+            m_x2 = buf.ReadFloat();
+            m_y1 = buf.ReadFloat();
+            m_y2 = buf.ReadFloat();
+            m_z1 = buf.ReadFloat();
+            m_z2 = buf.ReadFloat();
+            m_doorOpenOffset = buf.ReadFloat();
+            m_doorOpenMax = buf.ReadFloat();
+            m_door1X = buf.ReadFloat();
+            m_door1Y = buf.ReadFloat();
+            m_door2X = buf.ReadFloat();
+            m_door2Y = buf.ReadFloat();
+            m_door1Z = buf.ReadFloat();
+            m_door2Z = buf.ReadFloat();
+            m_timeToStartAction = buf.ReadUInt32();
+            m_collectedCarsState = buf.ReadByte();
             buf.Skip(3);
-            TargetCarPointer = buf.ReadUInt32();
-            Field96h = buf.ReadInt32();
-            StoredCar = buf.ReadObject<StoredCar>();
+            m_pTargetCar = buf.ReadUInt32();
+            m_field96h = buf.ReadInt32();
+            m_storedCar = buf.ReadObject<StoredCar>();
 
             Debug.Assert(buf.Offset == SizeOf<Garage>(prm));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            buf.Write((byte) Type);
-            buf.Write((byte) State);
-            buf.Write(Field02h);
-            buf.Write(ClosingWithoutTargetCar);
-            buf.Write(Deactivated);
-            buf.Write(ResprayHappened);
+            buf.Write((byte) m_type);
+            buf.Write((byte) m_state);
+            buf.Write(m_field02h);
+            buf.Write(m_closingWithoutTargetCar);
+            buf.Write(m_deactivated);
+            buf.Write(m_resprayHappened);
             buf.Skip(2);
-            buf.Write(TargetModelIndex);
-            buf.Write(Door1Pointer);
-            buf.Write(Door2Pointer);
-            buf.Write(Door1Handle);
-            buf.Write(Door2Handle);
-            buf.Write(Door1IsDummy);
-            buf.Write(Door2IsDummy);
-            buf.Write(RecreateDoorOnNextRefresh);
-            buf.Write(RotatingDoor);
-            buf.Write(CameraFollowsPlayer);
+            buf.Write(m_targetModelIndex);
+            buf.Write(m_pDoor1);
+            buf.Write(m_pDoor2);
+            buf.Write(m_door1Handle);
+            buf.Write(m_door2Handle);
+            buf.Write(m_isDoor1Dummy);
+            buf.Write(m_isDoor2Dummy);
+            buf.Write(m_recreateDoorOnNextRefresh);
+            buf.Write(m_rotatedDoor);
+            buf.Write(m_cameraFollowsPlayer);
             buf.Skip(1);
-            buf.Write(X1);
-            buf.Write(X2);
-            buf.Write(Y1);
-            buf.Write(Y2);
-            buf.Write(Z1);
-            buf.Write(Z2);
-            buf.Write(DoorPosition);
-            buf.Write(DoorHeight);
-            buf.Write(Door1X);
-            buf.Write(Door1Y);
-            buf.Write(Door2X);
-            buf.Write(Door2Y);
-            buf.Write(Door1Z);
-            buf.Write(Door2Z);
-            buf.Write(Timer);
-            buf.Write(CollectedCarsState);
+            buf.Write(m_x1);
+            buf.Write(m_x2);
+            buf.Write(m_y1);
+            buf.Write(m_y2);
+            buf.Write(m_z1);
+            buf.Write(m_z2);
+            buf.Write(m_doorOpenOffset);
+            buf.Write(m_doorOpenMax);
+            buf.Write(m_door1X);
+            buf.Write(m_door1Y);
+            buf.Write(m_door2X);
+            buf.Write(m_door2Y);
+            buf.Write(m_door1Z);
+            buf.Write(m_door2Z);
+            buf.Write(m_timeToStartAction);
+            buf.Write(m_collectedCarsState);
             buf.Skip(3);
-            buf.Write(TargetCarPointer);
-            buf.Write(Field96h);
-            buf.Write(StoredCar);
+            buf.Write(m_pTargetCar);
+            buf.Write(m_field96h);
+            buf.Write(m_storedCar);
 
             Debug.Assert(buf.Offset == SizeOf<Garage>(prm));
         }

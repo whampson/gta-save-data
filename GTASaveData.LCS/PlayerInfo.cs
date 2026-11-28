@@ -33,137 +33,11 @@ namespace GTASaveData.LCS
         private bool m_getOutOfHospitalFree;
         private string m_playerName;
 
-        public int Money
-        {
-            get { return m_money; }
-            set { m_money = value; OnPropertyChanged(); }
-        }
-
-        public byte WastedBustedState
-        {
-            get { return m_wastedBustedState; }
-            set { m_wastedBustedState = value; OnPropertyChanged(); }
-        }
-
-        public uint WastedBustedTime
-        {
-            get { return m_wastedBustedTime; }
-            set { m_wastedBustedTime = value; OnPropertyChanged(); }
-        }
-
-        public short TrafficMultiplier
-        {
-            get { return m_trafficMultiplier; }
-            set { m_trafficMultiplier = value; OnPropertyChanged(); }
-        }
-
-        public float RoadDensity
-        {
-            get { return m_roadDensity; }
-            set { m_roadDensity = value; OnPropertyChanged(); }
-        }
-
-        public short CarDensity
-        {
-            get { return m_carDensity; }
-            set { m_carDensity = value; OnPropertyChanged(); }
-        }
-
-        public int PackagesTotal
-        {
-            get { return m_packagesTotal; }
-            set { m_packagesTotal = value; OnPropertyChanged(); }
-        }
-
-        public byte[] UnknownData
-        {
-            get { return m_unknownData; }
-            set { m_unknownData = value; OnPropertyChanged(); }
-        }
-
-        public byte[] PspUnknownData
-        {
-            get { return m_pspUnknownData; }
-            set { m_pspUnknownData = value; OnPropertyChanged(); }
-        }
-
-        public byte UnknownState
-        {
-            get { return m_unknownState; }
-            set { m_unknownState = value; OnPropertyChanged(); }
-        }
-
-        public byte UnknownFlag
-        {
-            get { return m_unknownFlag; }
-            set { m_unknownFlag = value; OnPropertyChanged(); }
-        }
-
-        public int MoneyOnScreen
-        {
-            get { return m_moneyOnScreen; }
-            set { m_moneyOnScreen = value; OnPropertyChanged(); }
-        }
-
-        public int PackagesCollected
-        {
-            get { return m_packagesCollected; }
-            set { m_packagesCollected = value; OnPropertyChanged(); }
-        }
-
-        public byte MaxHealth
-        {
-            get { return m_maxHealth; }
-            set { m_maxHealth = value; OnPropertyChanged(); }
-        }
-
-        public byte MaxArmor
-        {
-            get { return m_maxArmor; }
-            set { m_maxArmor = value; OnPropertyChanged(); }
-        }
-
-        public bool InfiniteSprint
-        {
-            get { return m_infiniteSprint; }
-            set { m_infiniteSprint = value; OnPropertyChanged(); }
-        }
-
-        public bool FastReload
-        {
-            get { return m_fastReload; }
-            set { m_fastReload = value; OnPropertyChanged(); }
-        }
-
-        public bool FireProof
-        {
-            get { return m_fireProof; }
-            set { m_fireProof = value; OnPropertyChanged(); }
-        }
-
-        public bool GetOutOfJailFree
-        {
-            get { return m_getOutOfJailFree; }
-            set { m_getOutOfJailFree = value; OnPropertyChanged(); }
-        }
-
-        public bool GetOutOfHospitalFree
-        {
-            get { return m_getOutOfHospitalFree; }
-            set { m_getOutOfHospitalFree = value; OnPropertyChanged(); }
-        }
-
-        public string PlayerName
-        {
-            get { return m_playerName; }
-            set { m_playerName = value; OnPropertyChanged(); }
-        }
-
         public PlayerInfo()
         {
-            PlayerName = "";
-            UnknownData = new byte[77];
-            PspUnknownData = new byte[74];
+            m_playerName = "";
+            m_unknownData = new byte[77];
+            m_pspUnknownData = new byte[74];
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams p)
@@ -172,63 +46,63 @@ namespace GTASaveData.LCS
 
             if (param.IsMobile)
             {
-                PlayerName = buf.ReadChars(MaxPlayerNameLength, unicode: true);
+                m_playerName = buf.ReadChars(MaxPlayerNameLength, unicode: true);
                 buf.Skip(58);
             }
-            Money = buf.ReadInt32();
+            m_money = buf.ReadInt32();
             if (param.IsPS2 || param.IsPSP)
             {
-                WastedBustedState = buf.ReadByte();
-                WastedBustedTime = buf.ReadUInt32();
-                TrafficMultiplier = buf.ReadInt16();
-                RoadDensity = buf.ReadFloat();
+                m_wastedBustedState = buf.ReadByte();
+                m_wastedBustedTime = buf.ReadUInt32();
+                m_trafficMultiplier = buf.ReadInt16();
+                m_roadDensity = buf.ReadFloat();
             }
             else
             {
-                WastedBustedTime = buf.ReadUInt32();
+                m_wastedBustedTime = buf.ReadUInt32();
             }
-            MoneyOnScreen = buf.ReadInt32();
-            PackagesCollected = buf.ReadInt32();
-            PackagesTotal = buf.ReadInt32();
+            m_moneyOnScreen = buf.ReadInt32();
+            m_packagesCollected = buf.ReadInt32();
+            m_packagesTotal = buf.ReadInt32();
             if (param.IsMobile)
             {
-                RoadDensity = buf.ReadFloat();
-                TrafficMultiplier = buf.ReadInt16();
-                CarDensity = buf.ReadInt16();
-                MaxHealth = buf.ReadByte();
-                MaxArmor = buf.ReadByte();
-                WastedBustedState = buf.ReadByte();
-                UnknownState = buf.ReadByte();
-                InfiniteSprint = buf.ReadBool();
-                FastReload = buf.ReadBool();
-                FireProof = buf.ReadBool();
-                GetOutOfJailFree = buf.ReadBool();
-                GetOutOfHospitalFree = buf.ReadBool();
-                UnknownFlag = buf.ReadByte();
+                m_roadDensity = buf.ReadFloat();
+                m_trafficMultiplier = buf.ReadInt16();
+                m_carDensity = buf.ReadInt16();
+                m_maxHealth = buf.ReadByte();
+                m_maxArmor = buf.ReadByte();
+                m_wastedBustedState = buf.ReadByte();
+                m_unknownState = buf.ReadByte();
+                m_infiniteSprint = buf.ReadBool();
+                m_fastReload = buf.ReadBool();
+                m_fireProof = buf.ReadBool();
+                m_getOutOfJailFree = buf.ReadBool();
+                m_getOutOfHospitalFree = buf.ReadBool();
+                m_unknownFlag = buf.ReadByte();
                 buf.Skip(2);
             }
             else if (param.IsPSP)
             {
-                InfiniteSprint = buf.ReadBool();
-                FastReload = buf.ReadBool();
-                FireProof = buf.ReadBool();
-                MaxHealth = buf.ReadByte();
-                MaxArmor = buf.ReadByte();
-                GetOutOfJailFree = buf.ReadBool();
-                GetOutOfHospitalFree = buf.ReadBool();
-                PspUnknownData = buf.ReadBytes(74);
+                m_infiniteSprint = buf.ReadBool();
+                m_fastReload = buf.ReadBool();
+                m_fireProof = buf.ReadBool();
+                m_maxHealth = buf.ReadByte();
+                m_maxArmor = buf.ReadByte();
+                m_getOutOfJailFree = buf.ReadBool();
+                m_getOutOfHospitalFree = buf.ReadBool();
+                m_pspUnknownData = buf.ReadBytes(74);
                 buf.Skip(260);
             }
             else if (param.IsPS2)
             {
-                InfiniteSprint = buf.ReadBool(4);
-                FastReload = buf.ReadBool(4);
-                FireProof = buf.ReadBool(4);
-                MaxHealth = buf.ReadByte();
-                MaxArmor = buf.ReadByte();
-                GetOutOfJailFree = buf.ReadBool(4);
-                GetOutOfHospitalFree = buf.ReadBool(4);
-                UnknownData = buf.ReadBytes(77);
+                m_infiniteSprint = buf.ReadBool(4);
+                m_fastReload = buf.ReadBool(4);
+                m_fireProof = buf.ReadBool(4);
+                m_maxHealth = buf.ReadByte();
+                m_maxArmor = buf.ReadByte();
+                m_getOutOfJailFree = buf.ReadBool(4);
+                m_getOutOfHospitalFree = buf.ReadBool(4);
+                m_unknownData = buf.ReadBytes(77);
                 buf.Skip(274);
             }
 
@@ -241,63 +115,63 @@ namespace GTASaveData.LCS
 
             if (param.IsMobile)
             {
-                buf.Write(PlayerName, MaxPlayerNameLength, unicode: true);
+                buf.Write(m_playerName, MaxPlayerNameLength, unicode: true);
                 buf.Skip(58);
             }
-            buf.Write(Money);
+            buf.Write(m_money);
             if (param.IsPS2 || param.IsPSP)
             {
-                buf.Write(WastedBustedState);
-                buf.Write(WastedBustedTime);
-                buf.Write(TrafficMultiplier);
-                buf.Write(RoadDensity);
+                buf.Write(m_wastedBustedState);
+                buf.Write(m_wastedBustedTime);
+                buf.Write(m_trafficMultiplier);
+                buf.Write(m_roadDensity);
             }
             else
             {
-                buf.Write(WastedBustedTime);
+                buf.Write(m_wastedBustedTime);
             }
-            buf.Write(MoneyOnScreen);
-            buf.Write(PackagesCollected);
-            buf.Write(PackagesTotal);
+            buf.Write(m_moneyOnScreen);
+            buf.Write(m_packagesCollected);
+            buf.Write(m_packagesTotal);
             if (param.IsMobile)
             {
-                buf.Write(RoadDensity);
-                buf.Write(TrafficMultiplier);
-                buf.Write(CarDensity);
-                buf.Write(MaxHealth);
-                buf.Write(MaxArmor);
-                buf.Write(WastedBustedState);
-                buf.Write(UnknownState);
-                buf.Write(InfiniteSprint);
-                buf.Write(FastReload);
-                buf.Write(FireProof);
-                buf.Write(GetOutOfJailFree);
-                buf.Write(GetOutOfHospitalFree);
-                buf.Write(UnknownFlag);
+                buf.Write(m_roadDensity);
+                buf.Write(m_trafficMultiplier);
+                buf.Write(m_carDensity);
+                buf.Write(m_maxHealth);
+                buf.Write(m_maxArmor);
+                buf.Write(m_wastedBustedState);
+                buf.Write(m_unknownState);
+                buf.Write(m_infiniteSprint);
+                buf.Write(m_fastReload);
+                buf.Write(m_fireProof);
+                buf.Write(m_getOutOfJailFree);
+                buf.Write(m_getOutOfHospitalFree);
+                buf.Write(m_unknownFlag);
                 buf.Skip(2);
             }
             else if (param.IsPSP)
             {
-                buf.Write(InfiniteSprint);
-                buf.Write(FastReload);
-                buf.Write(FireProof);
-                buf.Write(MaxHealth);
-                buf.Write(MaxArmor);
-                buf.Write(GetOutOfJailFree);
-                buf.Write(GetOutOfHospitalFree);
-                buf.Write(PspUnknownData);
+                buf.Write(m_infiniteSprint);
+                buf.Write(m_fastReload);
+                buf.Write(m_fireProof);
+                buf.Write(m_maxHealth);
+                buf.Write(m_maxArmor);
+                buf.Write(m_getOutOfJailFree);
+                buf.Write(m_getOutOfHospitalFree);
+                buf.Write(m_pspUnknownData);
                 buf.Skip(260);
             }
             else if (param.IsPS2)
             {
-                buf.Write(InfiniteSprint, 4);
-                buf.Write(FastReload, 4);
-                buf.Write(FireProof, 4);
-                buf.Write(MaxHealth);
-                buf.Write(MaxArmor);
-                buf.Write(GetOutOfJailFree, 4);
-                buf.Write(GetOutOfHospitalFree, 4);
-                buf.Write(UnknownData);
+                buf.Write(m_infiniteSprint, 4);
+                buf.Write(m_fastReload, 4);
+                buf.Write(m_fireProof, 4);
+                buf.Write(m_maxHealth);
+                buf.Write(m_maxArmor);
+                buf.Write(m_getOutOfJailFree, 4);
+                buf.Write(m_getOutOfHospitalFree, 4);
+                buf.Write(m_unknownData);
                 buf.Skip(274);
             }
 

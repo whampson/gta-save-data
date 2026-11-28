@@ -8,11 +8,6 @@ namespace GTASaveData.Types
     [SaveData]
     public partial class BuildingSwap : SaveDataObject
     {
-        private EntityClassType m_type;      // can be Treadable or Building
-        private int m_handle;
-        private int m_newModel;
-        private int m_oldModel;
-
         /// <summary>
         /// Entity class type. Controls which entity pool the <see cref="BuildingSwap"/>
         /// goes into when loaded into the game.
@@ -20,43 +15,27 @@ namespace GTASaveData.Types
         /// <remarks>
         /// Can be <see cref="EntityClassType.Treadable"/> or <see cref="EntityClassType.Building"/>.
         /// </remarks>
-        public EntityClassType Type
-        {
-            get { return m_type; }
-            set { m_type = value; OnPropertyChanged(); }
-        }
+        private EntityClassType m_type;      // can be Treadable or Building
 
         /// <summary>
         /// Entity handle; pool index + 1.
         /// </summary>
-        public int Handle
-        {
-            get { return m_handle; }
-            set { m_handle = value; OnPropertyChanged(); }
-        }
+        private int m_handle;
 
         /// <summary>
         /// New (current) building model index.
         /// </summary>
-        public int NewModel
-        {
-            get { return m_newModel; }
-            set { m_newModel = value; OnPropertyChanged(); }
-        }
+        private int m_newModel;
 
         /// <summary>
         /// Old building model index.
         /// </summary>
-        public int OldModel
-        {
-            get { return m_oldModel; }
-            set { m_oldModel = value; OnPropertyChanged(); }
-        }
+        private int m_oldModel;
 
         public BuildingSwap()
         {
-            NewModel = -1;
-            OldModel = -1;
+            m_newModel = -1;
+            m_oldModel = -1;
         }
 
         /// <summary>
@@ -80,20 +59,20 @@ namespace GTASaveData.Types
 
         protected override void ReadData(DataBuffer buf, SerializationParams p)
         {
-            Type = (EntityClassType) buf.ReadInt32();
-            Handle = buf.ReadInt32();
-            NewModel = buf.ReadInt32();
-            OldModel = buf.ReadInt32();
+            m_type = (EntityClassType) buf.ReadInt32();
+            m_handle = buf.ReadInt32();
+            m_newModel = buf.ReadInt32();
+            m_oldModel = buf.ReadInt32();
 
             Debug.Assert(buf.Offset == SizeOf<BuildingSwap>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams p)
         {
-            buf.Write((int) Type);
-            buf.Write(Handle);
-            buf.Write(NewModel);
-            buf.Write(OldModel);
+            buf.Write((int) m_type);
+            buf.Write(m_handle);
+            buf.Write(m_newModel);
+            buf.Write(m_oldModel);
 
             Debug.Assert(buf.Offset == SizeOf<BuildingSwap>());
         }

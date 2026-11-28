@@ -9,27 +9,22 @@ namespace GTASaveData.GTA3
         public const int NumModels = 200;
 
         private ObservableArray<StreamingFlags> m_modelFlags;
-        public ObservableArray<StreamingFlags> ModelFlags
-        {
-            get { return m_modelFlags; }
-            set { m_modelFlags = value; OnPropertyChanged(); }
-        }
 
         public Streaming()
         {
-            ModelFlags = ArrayHelper.CreateArray<StreamingFlags>(NumModels);
+            m_modelFlags = ArrayHelper.CreateArray<StreamingFlags>(NumModels);
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            ModelFlags = buf.ReadArray<StreamingFlags>(NumModels);
+            m_modelFlags = buf.ReadArray<StreamingFlags>(NumModels);
 
             Debug.Assert(buf.Offset == SizeOf<Streaming>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            buf.Write(ModelFlags, NumModels);
+            buf.Write(m_modelFlags, NumModels);
 
             Debug.Assert(buf.Offset == SizeOf<Streaming>());
         }

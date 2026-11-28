@@ -15,7 +15,7 @@ namespace GTASaveData.LCS.Tests
                 .RuleFor(x => x.PrevScriptPointer, f => is64 ? f.Random.ULong() : f.Random.UInt())
                 .RuleFor(x => x.Id, f => f.Random.Int())
                 .RuleFor(x => x.Name, f => Generator.Words(f, RunningScript.MaxNameLength - 1))
-                .RuleFor(x => x.InstructionPointer, f => f.Random.Int())
+                .RuleFor(x => x.ProgramCounter, f => f.Random.Int())
                 .RuleFor(x => x.Stack, f => Generator.Array(RunningScript.MaxStackDepth, g => f.Random.Int()))
                 .RuleFor(x => x.StackPointer, f => f.Random.Short())
                 .RuleFor(x => x.Locals, f => Generator.Array(RunningScript.NumLocalVariables, g => f.Random.Int()))
@@ -47,7 +47,7 @@ namespace GTASaveData.LCS.Tests
             Assert.Equal(x0.PrevScriptPointer, x1.PrevScriptPointer);
             Assert.Equal(x0.Id, x1.Id);
             Assert.Equal(x0.Name, x1.Name);
-            Assert.Equal(x0.InstructionPointer, x1.InstructionPointer);
+            Assert.Equal(x0.ProgramCounter, x1.ProgramCounter);
             Assert.Equal(x0.Stack, x1.Stack);
             Assert.Equal(x0.StackPointer, x1.StackPointer);
             Assert.Equal(x0.Locals, x1.Locals);

@@ -18,85 +18,37 @@ namespace GTASaveData.GTA3
         private ObservableArray<short> m_gangPedDensity;
         private short m_pedGroup;
 
-        public short CarDensity
-        {
-            get { return m_carDensity; }
-            set { m_carDensity = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<short> CarThreshold
-        {
-            get { return m_carThreshold; }
-            set { m_carThreshold = value; OnPropertyChanged(); }
-        }
-
-        public short CopCarDensity
-        {
-            get { return m_copCarDensity; }
-            set { m_copCarDensity = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<short> GangCarDensity
-        {
-            get { return m_gangCarDensity; }
-            set { m_gangCarDensity = value; OnPropertyChanged(); }
-        }
-
-        public short PedDensity
-        {
-            get { return m_pedDensity; }
-            set { m_pedDensity = value; OnPropertyChanged(); }
-        }
-
-        public short CopPedDensity
-        {
-            get { return m_copPedDensity; }
-            set { m_copPedDensity = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<short> GangPedDensity
-        {
-            get { return m_gangPedDensity; }
-            set { m_gangPedDensity = value; OnPropertyChanged(); }
-        }
-
-        public short PedGroup
-        {
-            get { return m_pedGroup; }
-            set { m_pedGroup = value; OnPropertyChanged(); }
-        }
-
         public ZoneInfo()
         {
-            CarThreshold = ArrayHelper.CreateArray<short>(CarThresholdCapacity);
-            GangCarDensity = ArrayHelper.CreateArray<short>(GangDensityCapacity);
-            GangPedDensity = ArrayHelper.CreateArray<short>(GangDensityCapacity);
+            m_carThreshold = ArrayHelper.CreateArray<short>(CarThresholdCapacity);
+            m_gangCarDensity = ArrayHelper.CreateArray<short>(GangDensityCapacity);
+            m_gangPedDensity = ArrayHelper.CreateArray<short>(GangDensityCapacity);
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            CarDensity = buf.ReadInt16();
-            CarThreshold = buf.ReadArray<short>(CarThresholdCapacity);
-            CopCarDensity = buf.ReadInt16();
-            GangCarDensity = buf.ReadArray<short>(GangDensityCapacity);
-            PedDensity = buf.ReadInt16();
-            CopPedDensity = buf.ReadInt16();
-            GangPedDensity = buf.ReadArray<short>(GangDensityCapacity);
-            PedGroup = buf.ReadInt16();
+            m_carDensity = buf.ReadInt16();
+            m_carThreshold = buf.ReadArray<short>(CarThresholdCapacity);
+            m_copCarDensity = buf.ReadInt16();
+            m_gangCarDensity = buf.ReadArray<short>(GangDensityCapacity);
+            m_pedDensity = buf.ReadInt16();
+            m_copPedDensity = buf.ReadInt16();
+            m_gangPedDensity = buf.ReadArray<short>(GangDensityCapacity);
+            m_pedGroup = buf.ReadInt16();
 
             Debug.Assert(buf.Offset == SizeOf<ZoneInfo>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            buf.Write(CarDensity);
-            buf.Write(CarThreshold, CarThresholdCapacity);
-            buf.Write(CopCarDensity);
-            buf.Write(GangCarDensity, GangDensityCapacity);
-            buf.Write(PedDensity);
-            buf.Write(CopPedDensity);
-            buf.Write(GangPedDensity, GangDensityCapacity);
-            buf.Write(PedGroup);
+            buf.Write(m_carDensity);
+            buf.Write(m_carThreshold, CarThresholdCapacity);
+            buf.Write(m_copCarDensity);
+            buf.Write(m_gangCarDensity, GangDensityCapacity);
+            buf.Write(m_pedDensity);
+            buf.Write(m_copPedDensity);
+            buf.Write(m_gangPedDensity, GangDensityCapacity);
+            buf.Write(m_pedGroup);
 
             Debug.Assert(buf.Offset == SizeOf<ZoneInfo>());
         }

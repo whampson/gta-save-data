@@ -20,102 +20,38 @@ namespace GTASaveData.LCS
         public const int MaxNumGarages = 32;
 
         private int m_numGarages;
+
+        [SaveDataPropertyName("FreeBombs")]
         private bool m_bombsAreFree;
+
+        [SaveDataPropertyName("FreeResprays")]
         private bool m_respraysAreFree;
+
+        [Obsolete("Not used by the game.")]
         private int m_carsCollected;        // not used
+
+        [Obsolete("Not used by the game.")]
         private int m_bankVansCollected;    // not used
+
+        [Obsolete("Not used by the game.")]
         private int m_policeCarsCollected;  // not used
+
         private LoveMediaCars m_carTypesCollected;
+
+        [Obsolete("Not used by the game.")]
         private int m_carTypesCollected2;   // not used
+
+        [Obsolete("Not used by the game.")]
         private int m_carTypesCollected3;   // not used
+
+        [Obsolete("Not used by the game.")]
         private int m_carTypesCollected4;   // not used
+
+        [SaveDataPropertyName("TimeHelpMessageLastShown")]
         private uint m_lastTimeHelpMessage;
+
         private ObservableArray<StoredCar> m_carsInSafeHouse;
         private ObservableArray<Garage> m_garages;
-
-        public int NumGarages
-        {
-            get { return m_numGarages; }
-            set { m_numGarages = value; OnPropertyChanged(); }
-        }
-
-        public bool FreeBombs
-        {
-            get { return m_bombsAreFree; }
-            set { m_bombsAreFree = value; OnPropertyChanged(); }
-        }
-
-        public bool FreeResprays
-        {
-            get { return m_respraysAreFree; }
-            set { m_respraysAreFree = value; OnPropertyChanged(); }
-        }
-
-        [Obsolete("Not used by the game.")]
-        public int CarsCollected
-        {
-            get { return m_carsCollected; }
-            set { m_carsCollected = value; OnPropertyChanged(); }
-        }
-
-        [Obsolete("Not used by the game.")]
-        public int BankVansCollected
-        {
-            get { return m_bankVansCollected; }
-            set { m_bankVansCollected = value; OnPropertyChanged(); }
-        }
-
-        [Obsolete("Not used by the game.")]
-        public int PoliceCarsCollected
-        {
-            get { return m_policeCarsCollected; }
-            set { m_policeCarsCollected = value; OnPropertyChanged(); }
-        }
-
-        public LoveMediaCars CarTypesCollected
-        {
-            get { return m_carTypesCollected; }
-            set { m_carTypesCollected = value; OnPropertyChanged(); }
-        }
-
-        [Obsolete("Not used by the game.")]
-        public int CarTypesCollected2
-        {
-            get { return m_carTypesCollected2; }
-            set { m_carTypesCollected2 = value; OnPropertyChanged(); }
-        }
-
-        [Obsolete("Not used by the game.")]
-        public int CarTypesCollected3
-        {
-            get { return m_carTypesCollected3; }
-            set { m_carTypesCollected3 = value; OnPropertyChanged(); }
-        }
-
-        [Obsolete("Not used by the game.")]
-        public int CarTypesCollected4
-        {
-            get { return m_carTypesCollected4; }
-            set { m_carTypesCollected4 = value; OnPropertyChanged(); }
-        }
-
-        public uint TimeHelpMessageLastShown
-        {
-            get { return m_lastTimeHelpMessage; }
-            set { m_lastTimeHelpMessage = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<StoredCar> CarsInSafeHouse
-        {
-            get { return m_carsInSafeHouse; }
-            set { m_carsInSafeHouse = value; OnPropertyChanged(); }
-        }
-
-        public ObservableArray<Garage> Garages
-        {
-            get { return m_garages; }
-            set { m_garages = value; OnPropertyChanged(); }
-        }
 
         public Garage this[int i]
         {
@@ -158,27 +94,27 @@ namespace GTASaveData.LCS
 
         public GarageData()
         {
-            CarsInSafeHouse = ArrayHelper.CreateArray<StoredCar>(NumStoredCars);
-            Garages = ArrayHelper.CreateArray<Garage>(MaxNumGarages);
+            m_carsInSafeHouse = ArrayHelper.CreateArray<StoredCar>(NumStoredCars);
+            m_garages = ArrayHelper.CreateArray<Garage>(MaxNumGarages);
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams p)
         {
             LCSSaveParams param = p as LCSSaveParams;
 
-            NumGarages = buf.ReadInt32();
-            FreeBombs = buf.ReadBool(4);
-            FreeResprays = buf.ReadBool(4);
-            CarsCollected = buf.ReadInt32();
-            BankVansCollected = buf.ReadInt32();
-            PoliceCarsCollected = buf.ReadInt32();
-            CarTypesCollected = (LoveMediaCars) buf.ReadInt32();
-            CarTypesCollected2 = buf.ReadInt32();
-            CarTypesCollected3 = buf.ReadInt32();
-            CarTypesCollected4 = buf.ReadInt32();
-            TimeHelpMessageLastShown = buf.ReadUInt32();
-            CarsInSafeHouse = buf.ReadArray<StoredCar>(NumStoredCars);
-            Garages = buf.ReadArray<Garage>(MaxNumGarages);
+            m_numGarages = buf.ReadInt32();
+            m_bombsAreFree = buf.ReadBool(4);
+            m_respraysAreFree = buf.ReadBool(4);
+            m_carsCollected = buf.ReadInt32();
+            m_bankVansCollected = buf.ReadInt32();
+            m_policeCarsCollected = buf.ReadInt32();
+            m_carTypesCollected = (LoveMediaCars) buf.ReadInt32();
+            m_carTypesCollected2 = buf.ReadInt32();
+            m_carTypesCollected3 = buf.ReadInt32();
+            m_carTypesCollected4 = buf.ReadInt32();
+            m_lastTimeHelpMessage = buf.ReadUInt32();
+            m_carsInSafeHouse = buf.ReadArray<StoredCar>(NumStoredCars);
+            m_garages = buf.ReadArray<Garage>(MaxNumGarages);
             buf.Skip(344);
 
             Debug.Assert(buf.Offset == SizeOf<GarageData>(param));
@@ -188,19 +124,19 @@ namespace GTASaveData.LCS
         {
             LCSSaveParams param = p as LCSSaveParams;
 
-            buf.Write(NumGarages);
-            buf.Write(FreeBombs, 4);
-            buf.Write(FreeResprays, 4);
-            buf.Write(CarsCollected);
-            buf.Write(BankVansCollected);
-            buf.Write(PoliceCarsCollected);
-            buf.Write((int) CarTypesCollected);
-            buf.Write(CarTypesCollected2);
-            buf.Write(CarTypesCollected3);
-            buf.Write(CarTypesCollected4);
-            buf.Write(TimeHelpMessageLastShown);
-            buf.Write(CarsInSafeHouse, NumStoredCars);
-            buf.Write(Garages, MaxNumGarages);
+            buf.Write(m_numGarages);
+            buf.Write(m_bombsAreFree, 4);
+            buf.Write(m_respraysAreFree, 4);
+            buf.Write(m_carsCollected);
+            buf.Write(m_bankVansCollected);
+            buf.Write(m_policeCarsCollected);
+            buf.Write((int) m_carTypesCollected);
+            buf.Write(m_carTypesCollected2);
+            buf.Write(m_carTypesCollected3);
+            buf.Write(m_carTypesCollected4);
+            buf.Write(m_lastTimeHelpMessage);
+            buf.Write(m_carsInSafeHouse, NumStoredCars);
+            buf.Write(m_garages, MaxNumGarages);
 
             // Game writes some garbage here due to incorrect size calculation
             buf.Skip(344);

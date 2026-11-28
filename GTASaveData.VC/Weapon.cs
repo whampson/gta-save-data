@@ -14,42 +14,6 @@ namespace GTASaveData.VC
         private uint m_timer;
         private bool m_unknown;
 
-        public WeaponType Type
-        {
-            get { return m_type; }
-            set { m_type = value; OnPropertyChanged(); }
-        }
-
-        public WeaponState State
-        {
-            get { return m_state; }
-            set { m_state = value; OnPropertyChanged(); }
-        }
-
-        public uint AmmoInClip
-        {
-            get { return m_ammoInClip; }
-            set { m_ammoInClip = value; OnPropertyChanged(); }
-        }
-
-        public uint AmmoTotal
-        {
-            get { return m_ammoTotal; }
-            set { m_ammoTotal = value; OnPropertyChanged(); }
-        }
-
-        public uint Timer
-        {
-            get { return m_timer; }
-            set { m_timer = value; OnPropertyChanged(); }
-        }
-
-        public bool Unknown
-        {
-            get { return m_unknown; }
-            set { m_unknown = value; OnPropertyChanged(); }
-        }
-
         public Weapon()
         { }
 
@@ -57,15 +21,15 @@ namespace GTASaveData.VC
         {
             var p = (VCSaveParams) prm;
 
-            Type = (WeaponType) buf.ReadInt32();
-            State = (WeaponState) buf.ReadInt32();
-            AmmoInClip = buf.ReadUInt32();
-            AmmoTotal = buf.ReadUInt32();
-            Timer = buf.ReadUInt32();
+            m_type = (WeaponType) buf.ReadInt32();
+            m_state = (WeaponState) buf.ReadInt32();
+            m_ammoInClip = buf.ReadUInt32();
+            m_ammoTotal = buf.ReadUInt32();
+            m_timer = buf.ReadUInt32();
             if (!p.IsPS2)
             {
                 // TODO: confirm this is !PS2
-                Unknown = buf.ReadBool();
+                m_unknown = buf.ReadBool();
                 buf.ReadBytes(3);
             }
 
@@ -76,14 +40,14 @@ namespace GTASaveData.VC
         {
             var p = (VCSaveParams) prm;
 
-            buf.Write((uint) Type);
-            buf.Write((uint) State);
-            buf.Write(AmmoInClip);
-            buf.Write(AmmoTotal);
-            buf.Write(Timer);
+            buf.Write((uint) m_type);
+            buf.Write((uint) m_state);
+            buf.Write(m_ammoInClip);
+            buf.Write(m_ammoTotal);
+            buf.Write(m_timer);
             if (!p.IsPS2)
             {
-                buf.Write(Unknown);
+                buf.Write(m_unknown);
                 buf.Write(new byte[3]);
             }
 

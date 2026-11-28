@@ -22,87 +22,9 @@ namespace GTASaveData.GTA3
         private bool m_getOutOfHospitalFree;
         private string m_playerName;
 
-        public int Money
-        {
-            get { return m_money; }
-            set { m_money = value; OnPropertyChanged(); }
-        }
-
-        public WastedBustedState WastedBustedState
-        {
-            get { return m_wastedBustedState; }
-            set { m_wastedBustedState = value; OnPropertyChanged(); }
-        }
-
-        public uint WastedBustedTime
-        {
-            get { return m_wastedBustedTime; }
-            set { m_wastedBustedTime = value; OnPropertyChanged(); }
-        }
-
-        public short TrafficMultiplier
-        {
-            get { return m_trafficMultiplier; }
-            set { m_trafficMultiplier = value; OnPropertyChanged(); }
-        }
-
-        public float RoadDensity
-        {
-            get { return m_roadDensity; }
-            set { m_roadDensity = value; OnPropertyChanged(); }
-        }
-
-        public int MoneyOnScreen
-        {
-            get { return m_moneyOnScreen; }
-            set { m_moneyOnScreen = value; OnPropertyChanged(); }
-        }
-
-        public int PackagesCollected
-        {
-            get { return m_packagesCollected; }
-            set { m_packagesCollected = value; OnPropertyChanged(); }
-        }
-
-        public int PackagesTotal
-        {
-            get { return m_packagesTotal; }
-            set { m_packagesTotal = value; OnPropertyChanged(); }
-        }
-
-        public bool InfiniteSprint
-        {
-            get { return m_infiniteSprint; }
-            set { m_infiniteSprint = value; OnPropertyChanged(); }
-        }
-
-        public bool FastReload
-        {
-            get { return m_fastReload; }
-            set { m_fastReload = value; OnPropertyChanged(); }
-        }
-
-        public bool GetOutOfJailFree
-        {
-            get { return m_getOutOfJailFree; }
-            set { m_getOutOfJailFree = value; OnPropertyChanged(); }
-        }
-
-        public bool GetOutOfHospitalFree
-        {
-            get { return m_getOutOfHospitalFree; }
-            set { m_getOutOfHospitalFree = value; OnPropertyChanged(); }
-        }
-
-        public string PlayerName
-        {
-            get { return m_playerName; }
-            set { m_playerName = value; OnPropertyChanged(); }
-        }
-
         public PlayerInfo()
         {
-            PlayerName = "";
+            m_playerName = "";
         }
 
         public int GiveMoney(int amount, bool animate = false)
@@ -123,19 +45,19 @@ namespace GTASaveData.GTA3
         {
             GTA3SaveParams p = (GTA3SaveParams) prm;
 
-            Money = buf.ReadInt32();
-            WastedBustedState = (WastedBustedState) buf.ReadByte();
-            WastedBustedTime = buf.ReadUInt32();
-            TrafficMultiplier = buf.ReadInt16();
-            RoadDensity = buf.ReadFloat();
-            MoneyOnScreen = buf.ReadInt32();
-            PackagesCollected = buf.ReadInt32();
-            PackagesTotal = buf.ReadInt32();
-            InfiniteSprint = buf.ReadBool();
-            FastReload = buf.ReadBool();
-            GetOutOfJailFree = buf.ReadBool();
-            GetOutOfHospitalFree = buf.ReadBool();
-            PlayerName = buf.ReadChars(MaxPlayerNameLength);
+            m_money = buf.ReadInt32();
+            m_wastedBustedState = (WastedBustedState) buf.ReadByte();
+            m_wastedBustedTime = buf.ReadUInt32();
+            m_trafficMultiplier = buf.ReadInt16();
+            m_roadDensity = buf.ReadFloat();
+            m_moneyOnScreen = buf.ReadInt32();
+            m_packagesCollected = buf.ReadInt32();
+            m_packagesTotal = buf.ReadInt32();
+            m_infiniteSprint = buf.ReadBool();
+            m_fastReload = buf.ReadBool();
+            m_getOutOfJailFree = buf.ReadBool();
+            m_getOutOfHospitalFree = buf.ReadBool();
+            m_playerName = buf.ReadChars(MaxPlayerNameLength);
 
             if (p.IsPS2) buf.Skip(175);
             else buf.Skip(215);
@@ -147,19 +69,19 @@ namespace GTASaveData.GTA3
         {
             GTA3SaveParams p = (GTA3SaveParams) prm;
 
-            buf.Write(Money);
-            buf.Write((byte) WastedBustedState);
-            buf.Write(WastedBustedTime);
-            buf.Write(TrafficMultiplier);
-            buf.Write(RoadDensity);
-            buf.Write(MoneyOnScreen);
-            buf.Write(PackagesCollected);
-            buf.Write(PackagesTotal);
-            buf.Write(InfiniteSprint);
-            buf.Write(FastReload);
-            buf.Write(GetOutOfJailFree);
-            buf.Write(GetOutOfHospitalFree);
-            buf.Write(PlayerName, MaxPlayerNameLength);
+            buf.Write(m_money);
+            buf.Write((byte) m_wastedBustedState);
+            buf.Write(m_wastedBustedTime);
+            buf.Write(m_trafficMultiplier);
+            buf.Write(m_roadDensity);
+            buf.Write(m_moneyOnScreen);
+            buf.Write(m_packagesCollected);
+            buf.Write(m_packagesTotal);
+            buf.Write(m_infiniteSprint);
+            buf.Write(m_fastReload);
+            buf.Write(m_getOutOfJailFree);
+            buf.Write(m_getOutOfHospitalFree);
+            buf.Write(m_playerName, MaxPlayerNameLength);
 
             // Game writes some garbage here due to incorrect size calculation
             if (p.IsPS2) buf.Skip(175);

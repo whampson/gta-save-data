@@ -11,36 +11,30 @@ namespace GTASaveData.GTA3
     {
         private ObservableArray<PhysicalObject> m_objects;
 
-        public ObservableArray<PhysicalObject> Objects
-        {
-            get { return m_objects; }
-            set { m_objects = value; OnPropertyChanged(); }
-        }
-
         public ObjectPool()
         {
-            Objects = new ObservableArray<PhysicalObject>();
+            m_objects = new ObservableArray<PhysicalObject>();
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             int numObjects = buf.ReadInt32();
-            Objects = buf.ReadArray<PhysicalObject>(numObjects);
+            m_objects = buf.ReadArray<PhysicalObject>(numObjects);
 
             Debug.Assert(buf.Offset == SizeOf(this, prm));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            buf.Write(Objects.Count);
-            buf.Write(Objects);
+            buf.Write(m_objects.Count);
+            buf.Write(m_objects);
 
             Debug.Assert(buf.Offset == SizeOf(this, prm));
         }
 
         protected override int GetSize(SerializationParams prm)
         {
-            return (SizeOf<PhysicalObject>(prm) * Objects.Count) + sizeof(int);
+            return (SizeOf<PhysicalObject>(prm) * m_objects.Count) + sizeof(int);
         }
 
         public IEnumerator<PhysicalObject> GetEnumerator()

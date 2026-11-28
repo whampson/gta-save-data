@@ -50,10 +50,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="SharpZipLib" Version="1.3.3" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\GTASaveData.Core\GTASaveData.Core.csproj" />
     <ProjectReference Include="..\GTASaveData.Generators\GTASaveData.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
   </ItemGroup>

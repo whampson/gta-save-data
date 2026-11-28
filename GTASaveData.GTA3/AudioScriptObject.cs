@@ -12,53 +12,29 @@ namespace GTASaveData.GTA3
         private Vector3 m_position;
         private int m_audioEntity;
 
-        public int Index
-        {
-            get { return m_index; }
-            set { m_index = value; OnPropertyChanged(); }
-        }
-
-        public short AudioId
-        {
-            get { return m_audioId; }
-            set { m_audioId = value; OnPropertyChanged(); }
-        }
-
-        public Vector3 Position
-        {
-            get { return m_position; }
-            set { m_position = value; OnPropertyChanged(); }
-        }
-
-        public int AudioEntity
-        {
-            get { return m_audioEntity; }
-            set { m_audioEntity = value; OnPropertyChanged(); }
-        }
-
         public AudioScriptObject()
         {
-            Position = new Vector3();
+            m_position = new Vector3();
         }
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            Index = buf.ReadInt32();
-            AudioId = buf.ReadInt16();
+            m_index = buf.ReadInt32();
+            m_audioId = buf.ReadInt16();
             buf.ReadInt16();
-            Position = buf.ReadStruct<Vector3>();
-            AudioEntity = buf.ReadInt32();
+            m_position = buf.ReadStruct<Vector3>();
+            m_audioEntity = buf.ReadInt32();
 
             Debug.Assert(buf.Offset == SizeOf<AudioScriptObject>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            buf.Write(Index);
-            buf.Write(AudioId);
+            buf.Write(m_index);
+            buf.Write(m_audioId);
             buf.Write((short) 0);
-            buf.Write(Position);
-            buf.Write(AudioEntity);
+            buf.Write(m_position);
+            buf.Write(m_audioEntity);
 
             Debug.Assert(buf.Offset == SizeOf<AudioScriptObject>());
         }

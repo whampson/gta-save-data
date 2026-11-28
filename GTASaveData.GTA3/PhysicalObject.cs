@@ -27,105 +27,15 @@ namespace GTASaveData.GTA3
         private byte m_specialCollisionResponseCases;
         private uint m_endOfLifeTime;
 
-        public short ModelIndex
-        {
-            get { return m_modelIndex; }
-            set { m_modelIndex = value; OnPropertyChanged(); }
-        }
-
-        public int Handle
-        {
-            get { return m_handle; }
-            set { m_handle = value; OnPropertyChanged(); }
-        }
-
-        public float UprootLimit
-        {
-            get { return m_uprootLimit; }
-            set { m_uprootLimit = value; OnPropertyChanged(); }
-        }
-
         private Matrix ObjectMatrix     // Useless
         {
             get { return m_objectMatrix; }
             set { m_objectMatrix = value; OnPropertyChanged(); }
         }
 
-        public ObjectCreatedBy CreatedBy
-        {
-            get { return m_createdBy; }
-            set { m_createdBy = value; OnPropertyChanged(); }
-        }
-
-        public bool IsPickup
-        {
-            get { return m_isPickup; }
-            set { m_isPickup = value; OnPropertyChanged(); }
-        }
-
-        public bool IsPickupInShop
-        {
-            get { return m_isPickupInShop; }
-            set { m_isPickupInShop = value; OnPropertyChanged(); }
-        }
-
-        public bool IsPickupOutOfStock
-        {
-            get { return m_isPickupOutOfStock; }
-            set { m_isPickupOutOfStock = value; OnPropertyChanged(); }
-        }
-
-        public bool IsGlassCracked
-        {
-            get { return m_isGlassCracked; }
-            set { m_isGlassCracked = value; OnPropertyChanged(); }
-        }
-
-        public bool IsGlassBroken
-        {
-            get { return m_isGlassBroken; }
-            set { m_isGlassBroken = value; OnPropertyChanged(); }
-        }
-
-        public bool HasBeenDamaged
-        {
-            get { return m_hasBeenDamaged; }
-            set { m_hasBeenDamaged = value; OnPropertyChanged(); }
-        }
-
-        public bool UseCarColors
-        {
-            get { return m_useCarColors; }
-            set { m_useCarColors = value; OnPropertyChanged(); }
-        }
-
-        public float CollisionDamageMultiplier
-        {
-            get { return m_collisionDamageMultiplier; }
-            set { m_collisionDamageMultiplier = value; OnPropertyChanged(); }
-        }
-
-        public byte CollisionDamageEffect
-        {
-            get { return m_collisionDamageEffect; }
-            set { m_collisionDamageEffect = value; OnPropertyChanged(); }
-        }
-
-        public byte SpecialCollisionResponseCases
-        {
-            get { return m_specialCollisionResponseCases; }
-            set { m_specialCollisionResponseCases = value; OnPropertyChanged(); }
-        }
-
-        public uint EndOfLifeTime
-        {
-            get { return m_endOfLifeTime; }
-            set { m_endOfLifeTime = value; OnPropertyChanged(); }
-        }
-
         public PhysicalObject()
         {
-            ObjectMatrix = Matrix.Identity;
+            m_objectMatrix = Matrix.Identity;
             EntityType = EntityType.Object;
         }
 
@@ -133,25 +43,25 @@ namespace GTASaveData.GTA3
         {
             GTA3SaveParams p = (GTA3SaveParams) prm;
 
-            ModelIndex = buf.ReadInt16();
-            Handle = buf.ReadInt32();
+            m_modelIndex = buf.ReadInt16();
+            m_handle = buf.ReadInt32();
             Matrix = buf.ReadStruct<CompressedMatrix>().Decompress();
             if (p.IsPS2JP || !p.IsPS2) buf.Skip(4);
-            UprootLimit = buf.ReadFloat();
-            ObjectMatrix = buf.ReadStruct<CompressedMatrix>().Decompress();
+            m_uprootLimit = buf.ReadFloat();
+            m_objectMatrix = buf.ReadStruct<CompressedMatrix>().Decompress();
             if (p.IsPS2JP || !p.IsPS2) buf.Skip(4);
-            CreatedBy = (ObjectCreatedBy) buf.ReadByte();
-            IsPickup = buf.ReadBool();
-            IsPickupInShop = buf.ReadBool();
-            IsPickupOutOfStock = buf.ReadBool();
-            IsGlassCracked = buf.ReadBool();
-            IsGlassBroken = buf.ReadBool();
-            HasBeenDamaged = buf.ReadBool();
-            UseCarColors = buf.ReadBool();
-            CollisionDamageMultiplier = buf.ReadFloat();
-            CollisionDamageEffect = buf.ReadByte();
-            SpecialCollisionResponseCases = buf.ReadByte();
-            EndOfLifeTime = buf.ReadUInt32();
+            m_createdBy = (ObjectCreatedBy) buf.ReadByte();
+            m_isPickup = buf.ReadBool();
+            m_isPickupInShop = buf.ReadBool();
+            m_isPickupOutOfStock = buf.ReadBool();
+            m_isGlassCracked = buf.ReadBool();
+            m_isGlassBroken = buf.ReadBool();
+            m_hasBeenDamaged = buf.ReadBool();
+            m_useCarColors = buf.ReadBool();
+            m_collisionDamageMultiplier = buf.ReadFloat();
+            m_collisionDamageEffect = buf.ReadByte();
+            m_specialCollisionResponseCases = buf.ReadByte();
+            m_endOfLifeTime = buf.ReadUInt32();
             LoadEntityFlags(buf, prm);
 
             Debug.Assert(buf.Offset == SizeOf<PhysicalObject>(prm));
@@ -161,25 +71,25 @@ namespace GTASaveData.GTA3
         {
             GTA3SaveParams p = (GTA3SaveParams) prm;
 
-            buf.Write(ModelIndex);
-            buf.Write(Handle);
+            buf.Write(m_modelIndex);
+            buf.Write(m_handle);
             buf.Write(Matrix.Compress());
             if (p.IsPS2JP || !p.IsPS2) buf.Skip(4);
-            buf.Write(UprootLimit);
-            buf.Write(ObjectMatrix.Compress());
+            buf.Write(m_uprootLimit);
+            buf.Write(m_objectMatrix.Compress());
             if (p.IsPS2JP || !p.IsPS2) buf.Skip(4);
-            buf.Write((byte) CreatedBy);
-            buf.Write(IsPickup);
-            buf.Write(IsPickupInShop);
-            buf.Write(IsPickupOutOfStock);
-            buf.Write(IsGlassCracked);
-            buf.Write(IsGlassBroken);
-            buf.Write(HasBeenDamaged);
-            buf.Write(UseCarColors);
-            buf.Write(CollisionDamageMultiplier);
-            buf.Write(CollisionDamageEffect);
-            buf.Write(SpecialCollisionResponseCases);
-            buf.Write(EndOfLifeTime);
+            buf.Write((byte) m_createdBy);
+            buf.Write(m_isPickup);
+            buf.Write(m_isPickupInShop);
+            buf.Write(m_isPickupOutOfStock);
+            buf.Write(m_isGlassCracked);
+            buf.Write(m_isGlassBroken);
+            buf.Write(m_hasBeenDamaged);
+            buf.Write(m_useCarColors);
+            buf.Write(m_collisionDamageMultiplier);
+            buf.Write(m_collisionDamageEffect);
+            buf.Write(m_specialCollisionResponseCases);
+            buf.Write(m_endOfLifeTime);
             SaveEntityFlags(buf, prm);
 
             Debug.Assert(buf.Offset == SizeOf<PhysicalObject>(prm));
