@@ -1,17 +1,18 @@
 ﻿using System;
 using System.Diagnostics;
-using GTASaveData.Helpers;
 
 #pragma warning disable CS0618 // Type or member is obsolete
 namespace GTASaveData.GTA3
 {
     [SaveData]
-    public partial class ZoneData : SaveDataObject
+    public partial class ZoneData : TaggedBlock<ZoneData>
     {
         public const int MaxNumZones = 50;
         public const int MaxNumZoneInfos = 100;
         public const int MaxNumMapZones = 25;
         public const int MaxNumAudioZones = 36;
+
+        protected override string BlockTag => "ZNS";
 
         private int m_currentZoneIndex;
         private Level m_currentLevel;
@@ -38,8 +39,7 @@ namespace GTASaveData.GTA3
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            int size = SaveHelper.ReadBlockHeader(buf, out string tag);
-            Debug.Assert(tag == "ZNS");
+            int size = ReadBlockHeader(buf);
 
             m_currentZoneIndex = buf.ReadInt32();
             m_currentLevel = (Level) buf.ReadInt32();
@@ -54,13 +54,12 @@ namespace GTASaveData.GTA3
             m_numberOfMapZones = buf.ReadInt16();
             m_numberOfAudioZones = buf.ReadInt16();
 
-            Debug.Assert(buf.Offset == size + SaveHelper.BlockHeaderSize);
-            Debug.Assert(size == SizeOf<ZoneData>() - SaveHelper.BlockHeaderSize);
+            VerifyBlockSize(buf, size);
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            SaveHelper.WriteBlockHeader(buf, "ZNS", SizeOf<ZoneData>() - SaveHelper.BlockHeaderSize);
+            WriteBlockHeader(buf);
 
             buf.Write(m_currentZoneIndex);
             buf.Write((int) m_currentLevel);

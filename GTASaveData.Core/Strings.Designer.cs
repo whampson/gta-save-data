@@ -187,6 +187,15 @@ namespace GTASaveData {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Block size mismatch: expected {0} bytes, got {1} bytes..
+        /// </summary>
+        internal static string Error_Serialization_BlockSizeMismatch {
+            get {
+                return ResourceManager.GetString("Error_Serialization_BlockSizeMismatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The type &apos;{0}&apos; cannot be pre-allocated..
         /// </summary>
         internal static string Error_Serialization_NoPreAlloc {

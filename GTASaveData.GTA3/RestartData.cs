@@ -1,14 +1,15 @@
 ﻿using System;
 using System.Diagnostics;
-using GTASaveData.Helpers;
 
 namespace GTASaveData.GTA3
 {
     [SaveData]
-    public partial class RestartData : SaveDataObject
+    public partial class RestartData : TaggedBlock<RestartData>
     {
         public const int MaxNumWastedRestarts = 8;
         public const int MaxNumBustedRestarts = 8;
+
+        protected override string BlockTag => "RST";
 
         private ObservableArray<RestartPoint> m_wastedRestartPoints;
         private ObservableArray<RestartPoint> m_bustedRestartPoints;
@@ -30,8 +31,7 @@ namespace GTASaveData.GTA3
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            int size = SaveHelper.ReadBlockHeader(buf, out string tag);
-            Debug.Assert(tag == "RST");
+            int size = ReadBlockHeader(buf);
 
             m_wastedRestartPoints = buf.ReadArray<RestartPoint>(MaxNumWastedRestarts);
             m_bustedRestartPoints = buf.ReadArray<RestartPoint>(MaxNumBustedRestarts);
@@ -45,13 +45,12 @@ namespace GTASaveData.GTA3
             m_overrideHospitalLevel = (Level) buf.ReadByte();
             m_overridePoliceStationLevel = (Level) buf.ReadByte();
 
-            Debug.Assert(buf.Offset == size + SaveHelper.BlockHeaderSize);
-            Debug.Assert(size == SizeOf<RestartData>() - SaveHelper.BlockHeaderSize);
+            VerifyBlockSize(buf, size);
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            SaveHelper.WriteBlockHeader(buf, "RST", SizeOf<RestartData>() - SaveHelper.BlockHeaderSize);
+            WriteBlockHeader(buf);
 
             buf.Write(m_wastedRestartPoints, MaxNumWastedRestarts);
             buf.Write(m_bustedRestartPoints, MaxNumBustedRestarts);

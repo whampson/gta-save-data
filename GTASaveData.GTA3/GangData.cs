@@ -1,14 +1,15 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
-using GTASaveData.Helpers;
 
 namespace GTASaveData.GTA3
 {
     [SaveData]
-    public partial class GangData : SaveDataObject, IEnumerable<Gang>
+    public partial class GangData : TaggedBlock<GangData>, IEnumerable<Gang>
     {
         public const int MaxNumGangs = 9;
+
+        protected override string BlockTag => "GNG";
 
         private ObservableArray<Gang> m_gangs;
 
@@ -39,18 +40,16 @@ namespace GTASaveData.GTA3
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            int size = SaveHelper.ReadBlockHeader(buf, out string tag);
-            Debug.Assert(tag == "GNG");
+            int size = ReadBlockHeader(buf);
 
             m_gangs = buf.ReadArray<Gang>(MaxNumGangs);
 
-            Debug.Assert(buf.Offset == SizeOf<GangData>());
-            Debug.Assert(size == SizeOf<GangData>() - SaveHelper.BlockHeaderSize);
+            VerifyBlockSize(buf, size);
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            SaveHelper.WriteBlockHeader(buf, "GNG", SizeOf<GangData>() - SaveHelper.BlockHeaderSize);
+            WriteBlockHeader(buf);
             buf.Write(m_gangs, MaxNumGangs);
 
             Debug.Assert(buf.Offset == SizeOf<GangData>());

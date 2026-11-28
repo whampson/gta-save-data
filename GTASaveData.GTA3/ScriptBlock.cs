@@ -15,8 +15,10 @@ namespace GTASaveData.GTA3
     /// The data block in GTA3 save files that stores mission script state.
     /// </summary>
     [SaveData]
-    public partial class ScriptBlock : SaveDataObject
+    public partial class ScriptBlock : TaggedBlock<ScriptBlock>
     {
+        protected override string BlockTag => "SCR";
+
         /// <summary>
         /// The number of bytes a GXT key occupies in mission script code.
         /// </summary>
@@ -730,8 +732,7 @@ namespace GTASaveData.GTA3
             }
 
             buf.Mark();
-            int size = SaveHelper.ReadBlockHeader(buf, out string tag);
-            Debug.Assert(tag == "SCR");
+            int size = ReadBlockHeader(buf);
 
             int varSpace = buf.ReadInt32();
             m_scriptSpace = buf.ReadArray<byte>(varSpace);
@@ -759,8 +760,7 @@ namespace GTASaveData.GTA3
             int runningScripts = buf.ReadInt32();
             m_activeScripts = buf.ReadArray<RunningScript>(runningScripts);
 
-            Debug.Assert(buf.Offset == size + SaveHelper.BlockHeaderSize);
-            Debug.Assert(size == SizeOf(this, p) - SaveHelper.BlockHeaderSize);
+            VerifyBlockSize(buf, size, SizeOf(this, p));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -782,7 +782,7 @@ namespace GTASaveData.GTA3
                 + 4 * sizeof(int);
 
             buf.Mark();
-            SaveHelper.WriteBlockHeader(buf, "SCR", size - SaveHelper.BlockHeaderSize);
+            WriteBlockHeader(buf, size - SaveHelper.BlockHeaderSize);
 
             buf.Write(m_scriptSpace.Count);
             buf.Write(m_scriptSpace);

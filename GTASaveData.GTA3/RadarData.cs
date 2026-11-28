@@ -2,15 +2,16 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
-using GTASaveData.Helpers;
 
 namespace GTASaveData.GTA3
 {
     [SaveData]
-    public partial class RadarData : SaveDataObject,
+    public partial class RadarData : TaggedBlock<RadarData>,
         IEnumerable<RadarBlip>
     {
         public const int MaxNumRadarBlips = 32;
+
+        protected override string BlockTag => "RDR";
 
         private ObservableArray<RadarBlip> m_radarBlips;
 
@@ -34,17 +35,15 @@ namespace GTASaveData.GTA3
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            int size = SaveHelper.ReadBlockHeader(buf, out string tag);
-            Debug.Assert(tag == "RDR");
+            int size = ReadBlockHeader(buf);
             m_radarBlips = buf.ReadArray<RadarBlip>(MaxNumRadarBlips);
 
-            Debug.Assert(buf.Offset == size + SaveHelper.BlockHeaderSize);
-            Debug.Assert(size == SizeOf<RadarData>() - SaveHelper.BlockHeaderSize);
+            VerifyBlockSize(buf, size);
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            SaveHelper.WriteBlockHeader(buf, "RDR", SizeOf<RadarData>() - SaveHelper.BlockHeaderSize);
+            WriteBlockHeader(buf);
             buf.Write(m_radarBlips, MaxNumRadarBlips);
 
             Debug.Assert(buf.Offset == SizeOf<RadarData>());

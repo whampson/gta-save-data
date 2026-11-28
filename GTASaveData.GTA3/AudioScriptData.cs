@@ -7,9 +7,11 @@ using GTASaveData.Helpers;
 namespace GTASaveData.GTA3
 {
     [SaveData]
-    public partial class AudioScriptData : SaveDataObject,
+    public partial class AudioScriptData : TaggedBlock<AudioScriptData>,
         IEnumerable<AudioScriptObject>
     {
+        protected override string BlockTag => "AUD";
+
         private ObservableArray<AudioScriptObject> m_audioScriptObjects;
 
         public AudioScriptData()
@@ -19,19 +21,17 @@ namespace GTASaveData.GTA3
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            int size = SaveHelper.ReadBlockHeader(buf, out string tag);
-            Debug.Assert(tag == "AUD");
+            int size = ReadBlockHeader(buf);
 
             int count = buf.ReadInt32();
             m_audioScriptObjects = buf.ReadArray<AudioScriptObject>(count);
 
-            Debug.Assert(buf.Offset == size + SaveHelper.BlockHeaderSize);
-            Debug.Assert(size == SizeOf(this) - SaveHelper.BlockHeaderSize);
+            VerifyBlockSize(buf, size, SizeOf(this));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            SaveHelper.WriteBlockHeader(buf, "AUD", SizeOf(this) - SaveHelper.BlockHeaderSize);
+            WriteBlockHeader(buf, SizeOf(this) - SaveHelper.BlockHeaderSize);
 
             buf.Write(m_audioScriptObjects.Count);
             buf.Write(m_audioScriptObjects);

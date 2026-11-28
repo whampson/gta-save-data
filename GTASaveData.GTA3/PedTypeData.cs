@@ -1,13 +1,14 @@
 ﻿using System;
 using System.Diagnostics;
-using GTASaveData.Helpers;
 
 namespace GTASaveData.GTA3
 {
     [SaveData]
-    public partial class PedTypeData : SaveDataObject
+    public partial class PedTypeData : TaggedBlock<PedTypeData>
     {
         public const int NumPedTypes = 23;
+
+        protected override string BlockTag => "PTP";
 
         private ObservableArray<PedType> m_pedTypes;
 
@@ -101,18 +102,16 @@ namespace GTASaveData.GTA3
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            int size = SaveHelper.ReadBlockHeader(buf, out string tag);
-            Debug.Assert(tag == "PTP");
+            int size = ReadBlockHeader(buf);
 
             m_pedTypes = buf.ReadArray<PedType>(NumPedTypes);
 
-            Debug.Assert(buf.Offset == SizeOf<PedTypeData>());
-            Debug.Assert(size == SizeOf<PedTypeData>() - SaveHelper.BlockHeaderSize);
+            VerifyBlockSize(buf, size);
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            SaveHelper.WriteBlockHeader(buf, "PTP", SizeOf<PedTypeData>() - SaveHelper.BlockHeaderSize);
+            WriteBlockHeader(buf);
 
             buf.Write(m_pedTypes, NumPedTypes);
 

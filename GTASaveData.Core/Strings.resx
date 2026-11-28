@@ -165,6 +165,10 @@
     <value>The block size exceeds the size of the buffer. (block size = {0}, buffer size = {1})</value>
     <comment>{0} = block size; {1} = buffer size</comment>
   </data>
+  <data name="Error_Serialization_BlockSizeMismatch" xml:space="preserve">
+    <value>Block size mismatch: expected {0} bytes, got {1} bytes.</value>
+    <comment>{0} = expected size; {1} = actual size</comment>
+  </data>
   <data name="Error_Serialization_NoPreAlloc" xml:space="preserve">
     <value>The type '{0}' cannot be pre-allocated.</value>
     <comment>{0} = object type</comment>

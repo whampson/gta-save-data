@@ -2,18 +2,19 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
-using GTASaveData.Helpers;
 
 namespace GTASaveData.GTA3
 {
     [SaveData]
-    public partial class CarGeneratorData : SaveDataObject,
+    public partial class CarGeneratorData : TaggedBlock<CarGeneratorData>,
         IEnumerable<CarGenerator>
     {
         public const int MaxNumCarGenerators = 160;
 
         private const int CarGeneratorDataSize = 12;
         private const int CarGeneratorArraySize = 0x2D00;
+
+        protected override string BlockTag => "CGN";
 
         private int m_numberOfCarGenerators;
 
@@ -33,8 +34,7 @@ namespace GTASaveData.GTA3
 
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
-            int size = SaveHelper.ReadBlockHeader(buf, out string tag);
-            Debug.Assert(tag == "CGN");
+            int size = ReadBlockHeader(buf);
 
             int infoSize = buf.ReadInt32();
             Debug.Assert(infoSize == CarGeneratorDataSize);
@@ -47,13 +47,12 @@ namespace GTASaveData.GTA3
             Debug.Assert(carGensSize == CarGeneratorArraySize);
             m_carGeneratorArray = buf.ReadArray<CarGenerator>(MaxNumCarGenerators);
 
-            Debug.Assert(buf.Offset == SizeOf<CarGeneratorData>());
-            Debug.Assert(size == SizeOf<CarGeneratorData>() - SaveHelper.BlockHeaderSize);
+            VerifyBlockSize(buf, size);
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            SaveHelper.WriteBlockHeader(buf, "CGN", SizeOf<CarGeneratorData>() - SaveHelper.BlockHeaderSize);
+            WriteBlockHeader(buf);
 
             buf.Write(CarGeneratorDataSize);
             buf.Write(m_numberOfCarGenerators);

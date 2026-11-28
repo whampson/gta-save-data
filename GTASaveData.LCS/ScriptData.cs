@@ -11,8 +11,10 @@ using System.Linq;
 namespace GTASaveData.LCS
 {
     [SaveData]
-    public partial class ScriptData : SaveDataObject
+    public partial class ScriptData : TaggedBlock<ScriptData>
     {
+        protected override string BlockTag => "SCR";
+
         public const int NumCollectives = 32;
         public const int NumBuildingSwaps = 80;
         public const int NumInvisibilitySettings = 52;
@@ -82,8 +84,7 @@ namespace GTASaveData.LCS
         {
             LCSSaveParams param = p as LCSSaveParams;
 
-            int size = SaveHelper.ReadBlockHeader(buf, out string tag);
-            Debug.Assert(tag == "SCR");
+            int size = ReadBlockHeader(buf);
 
             int varSpace = buf.ReadInt32();
             m_globals = buf.ReadArray<int>(varSpace / sizeof(int));
@@ -106,8 +107,7 @@ namespace GTASaveData.LCS
             int runningScripts = buf.ReadInt32();
             m_activeScripts = buf.ReadArray<RunningScript>(runningScripts);
 
-            Debug.Assert(buf.Offset == size + SaveHelper.BlockHeaderSize);
-            Debug.Assert(size == SizeOf(this, param) - SaveHelper.BlockHeaderSize);
+            VerifyBlockSize(buf, size, SizeOf(this, param));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams p)
@@ -115,7 +115,7 @@ namespace GTASaveData.LCS
             LCSSaveParams param = p as LCSSaveParams;
 
             int size = SizeOf(this, param);
-            SaveHelper.WriteBlockHeader(buf, "SCR", size - SaveHelper.BlockHeaderSize);
+            WriteBlockHeader(buf, size - SaveHelper.BlockHeaderSize);
 
             buf.Write(m_globals.Count * sizeof(int));
             buf.Write(m_globals);
