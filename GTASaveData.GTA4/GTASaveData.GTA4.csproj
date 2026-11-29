@@ -9,9 +9,9 @@
     <Product>GTASaveData</Product>
     <Copyright>(C) 2019-2026 Wes Hampson</Copyright>
     <Description>A .NET library for manipulating Grand Theft Auto IV save files.</Description>
-    <AssemblyVersion>0.2.1.140</AssemblyVersion>
-    <FileVersion>0.2.1.140</FileVersion>
-    <Version>0.2.1</Version>
+    <AssemblyVersion>0.3.0.157</AssemblyVersion>
+    <FileVersion>0.3.0.157</FileVersion>
+    <Version>0.3.0</Version>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     <PackageTags>gta4 save data; gta4 save file; gta4 save; gta4; gta; gta iv; iv; savedata; savefile; gta4 savedata; gta4 savefile</PackageTags>
