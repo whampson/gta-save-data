@@ -1,15 +1,12 @@
 ﻿using GTASaveData.Interfaces;
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 
 namespace GTASaveData.VC
 {
     [SaveData]
-    public partial class CarGeneratorData : TaggedBlock<CarGeneratorData>,
-        IEnumerable<CarGenerator>
+    public partial class CarGeneratorData : TaggedBlock<CarGeneratorData>
     {
         public const int MaxNumCarGenerators = 185;
 
@@ -28,12 +25,6 @@ namespace GTASaveData.VC
 
         [SaveDataPropertyName("CarGenerators")]
         private ObservableArray<CarGenerator> m_carGeneratorArray;
-
-        public CarGenerator this[int i]
-        {
-            get { return CarGenerators[i]; }
-            set { CarGenerators[i] = value; OnPropertyChanged(); }
-        }
 
         public CarGeneratorData()
         {
@@ -75,16 +66,6 @@ namespace GTASaveData.VC
         protected override int GetSize(SerializationParams prm)
         {
             return 0x1FE8;
-        }
-
-        public IEnumerator<CarGenerator> GetEnumerator()
-        {
-            return CarGenerators.GetEnumerator();
-        }
-
-        IEnumerator IEnumerable.GetEnumerator()
-        {
-            return GetEnumerator();
         }
     }
 }

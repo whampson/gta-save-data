@@ -1,13 +1,10 @@
 ﻿using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Diagnostics;
 
 namespace GTASaveData.GTA3
 {
     [SaveData]
-    public partial class RadarData : TaggedBlock<RadarData>,
-        IEnumerable<RadarBlip>
+    public partial class RadarData : TaggedBlock<RadarData>
     {
         public const int MaxNumRadarBlips = 32;
 
@@ -50,16 +47,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 0x608;
-        }
-
-        public IEnumerator<RadarBlip> GetEnumerator()
-        {
-            return RadarBlips.GetEnumerator();
-        }
-
-        IEnumerator IEnumerable.GetEnumerator()
-        {
-            return GetEnumerator();
         }
     }
 }

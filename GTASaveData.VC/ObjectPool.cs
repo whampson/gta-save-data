@@ -1,23 +1,14 @@
 ﻿using GTASaveData.Interfaces;
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 
 namespace GTASaveData.VC
 {
     [SaveData]
-    public partial class ObjectPool : SaveDataObject,
-        IEnumerable<PhysicalObject>
+    public partial class ObjectPool : SaveDataObject
     {
         private ObservableArray<PhysicalObject> m_objects;
-
-        public PhysicalObject this[int i]
-        {
-            get { return Objects[i]; }
-            set { Objects[i] = value; OnPropertyChanged(); }
-        }
 
         public ObjectPool()
         {
@@ -39,16 +30,6 @@ namespace GTASaveData.VC
         protected override int GetSize(SerializationParams prm)
         {
             return (SizeOf<PhysicalObject>(prm) * m_objects.Count) + sizeof(int);
-        }
-
-        public IEnumerator<PhysicalObject> GetEnumerator()
-        {
-            return Objects.GetEnumerator();
-        }
-
-        IEnumerator IEnumerable.GetEnumerator()
-        {
-            return GetEnumerator();
         }
     }
 }

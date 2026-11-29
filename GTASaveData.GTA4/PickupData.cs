@@ -1,15 +1,12 @@
 ﻿using GTASaveData.Interfaces;
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 
 namespace GTASaveData.GTA4
 {
     [SaveData]
-    public partial class PickupData : Block,
-        IEnumerable<Pickup>
+    public partial class PickupData : Block
     {
         public const int MaxNumPickups = 650;
 
@@ -45,16 +42,6 @@ namespace GTASaveData.GTA4
         protected override int GetSize(SerializationParams p)
         {
             return 0xD551;  // TODO: calculate this
-        }
-
-        public IEnumerator<Pickup> GetEnumerator()
-        {
-            return Pickups.GetEnumerator();
-        }
-
-        IEnumerator IEnumerable.GetEnumerator()
-        {
-            return GetEnumerator();
         }
     }
 }

@@ -1,11 +1,9 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using System.Diagnostics;
+﻿using System.Diagnostics;
 
 namespace GTASaveData.GTA3
 {
     [SaveData]
-    public partial class GangData : TaggedBlock<GangData>, IEnumerable<Gang>
+    public partial class GangData : TaggedBlock<GangData>
     {
         public const int MaxNumGangs = 9;
 
@@ -15,22 +13,12 @@ namespace GTASaveData.GTA3
 
         public Gang GetGang(int gangIndex)
         {
-            return this[gangIndex];
+            return Gangs[gangIndex];
         }
 
         public Gang GetGang(GangType g)
         {
-            return this[g];
-        }
-
-        public Gang this[int gangIndex]
-        {
-            get => Gangs[gangIndex];
-        }
-
-        public Gang this[GangType g]
-        {
-            get => Gangs[(int) g];
+            return Gangs[(int) g];
         }
 
         public GangData()
@@ -56,16 +44,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 0x98;
-        }
-
-        public IEnumerator<Gang> GetEnumerator()
-        {
-            return Gangs.GetEnumerator();
-        }
-
-        IEnumerator IEnumerable.GetEnumerator()
-        {
-            return GetEnumerator();
         }
     }
 

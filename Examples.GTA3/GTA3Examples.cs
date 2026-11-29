@@ -222,8 +222,8 @@ namespace Examples.GTA3
                 s.Script.SetGlobalVariable(316, 1);                                     // $FLAG_ASUKA_MISSION1_PASSED = 1
                 s.PedTypeInfo.AddThreat(PedTypeId.Gang1, PedTypeFlags.Player1); // 03F1: pedtype 7 add_threat 1
                 {                                                               // 0237: set_gang 0 primary_weapon_to 2 secondary_weapon_to 4 
-                    s.Gangs[GangType.Mafia].Weapon1 = WeaponType.Colt45;
-                    s.Gangs[GangType.Mafia].Weapon2 = WeaponType.Shotgun;
+                    s.Gangs.GetGang(GangType.Mafia).Weapon1 = WeaponType.Colt45;
+                    s.Gangs.GetGang(GangType.Mafia).Weapon2 = WeaponType.Shotgun;
                 }
                 {                                                               // 0318: set_latest_mission_passed 'AM1'
                     s.Stats.MissionsPassed += 1;

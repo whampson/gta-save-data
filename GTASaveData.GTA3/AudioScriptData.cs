@@ -1,14 +1,11 @@
 ﻿using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Diagnostics;
 using GTASaveData.Helpers;
 
 namespace GTASaveData.GTA3
 {
     [SaveData]
-    public partial class AudioScriptData : TaggedBlock<AudioScriptData>,
-        IEnumerable<AudioScriptObject>
+    public partial class AudioScriptData : TaggedBlock<AudioScriptData>
     {
         protected override string BlockTag => "AUD";
 
@@ -42,16 +39,6 @@ namespace GTASaveData.GTA3
             return SizeOf<AudioScriptObject>() * m_audioScriptObjects.Count
                 + SaveHelper.BlockHeaderSize
                 + sizeof(int);
-        }
-
-        public IEnumerator<AudioScriptObject> GetEnumerator()
-        {
-            return AudioScriptObjects.GetEnumerator();
-        }
-
-        IEnumerator IEnumerable.GetEnumerator()
-        {
-            return GetEnumerator();
         }
     }
 }

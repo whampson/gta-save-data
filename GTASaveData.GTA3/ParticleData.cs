@@ -1,14 +1,11 @@
 ﻿using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 
 namespace GTASaveData.GTA3
 {
     [SaveData]
-    public partial class ParticleData : SaveDataObject,
-        IEnumerable<ParticleObject>
+    public partial class ParticleData : SaveDataObject
     {
         private ObservableArray<ParticleObject> m_objects;
 
@@ -35,16 +32,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return (SizeOf<ParticleObject>(prm) * (Objects.Count + 1)) + sizeof(int);
-        }
-
-        public IEnumerator<ParticleObject> GetEnumerator()
-        {
-            return Objects.GetEnumerator();
-        }
-
-        IEnumerator IEnumerable.GetEnumerator()
-        {
-            return GetEnumerator();
         }
     }
 }

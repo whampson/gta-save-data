@@ -1,7 +1,6 @@
 ﻿using GTASaveData.Interfaces;
 using Newtonsoft.Json;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -13,8 +12,7 @@ namespace GTASaveData.LCS
 {
     [JsonObject]
     [SaveData]
-    public partial class GarageData : SaveDataObject,
-        IEnumerable<Garage>
+    public partial class GarageData : SaveDataObject
     {
         public const int NumStoredCars = 48;
         public const int MaxNumGarages = 32;
@@ -52,12 +50,6 @@ namespace GTASaveData.LCS
 
         private ObservableArray<StoredCar> m_carsInSafeHouse;
         private ObservableArray<Garage> m_garages;
-
-        public Garage this[int i]
-        {
-            get { return Garages[i]; }
-            set { Garages[i] = value; OnPropertyChanged(); }
-        }
 
         public IEnumerable<StoredCar> StoredCarsPortland
         {
@@ -147,16 +139,6 @@ namespace GTASaveData.LCS
             if (param.IsPS2) return 0x29C4;
             if (param.IsPSP || param.IsMobile) return 0x25C4;
             throw SizeNotDefined(param);
-        }
-
-        public IEnumerator<Garage> GetEnumerator()
-        {
-            return Garages.GetEnumerator();
-        }
-
-        IEnumerator IEnumerable.GetEnumerator()
-        {
-            return GetEnumerator();
         }
     }
 

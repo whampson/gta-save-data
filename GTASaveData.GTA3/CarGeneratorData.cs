@@ -1,13 +1,10 @@
 ﻿using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Diagnostics;
 
 namespace GTASaveData.GTA3
 {
     [SaveData]
-    public partial class CarGeneratorData : TaggedBlock<CarGeneratorData>,
-        IEnumerable<CarGenerator>
+    public partial class CarGeneratorData : TaggedBlock<CarGeneratorData>
     {
         public const int MaxNumCarGenerators = 160;
 
@@ -67,16 +64,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 0x2D1C;
-        }
-
-        public IEnumerator<CarGenerator> GetEnumerator()
-        {
-            return CarGenerators.GetEnumerator();
-        }
-
-        IEnumerator IEnumerable.GetEnumerator()
-        {
-            return GetEnumerator();
         }
     }
 }

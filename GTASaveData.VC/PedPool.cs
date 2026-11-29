@@ -1,26 +1,17 @@
 ﻿using GTASaveData.Interfaces;
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 
 namespace GTASaveData.VC
 {
     [SaveData]
-    public partial class PedPool : SaveDataObject,
-        IEnumerable<PlayerPed>
+    public partial class PedPool : SaveDataObject
     {
         // Yes, you can have multiple player peds
         // You get some weird behavior though...
 
         private ObservableArray<PlayerPed> m_playerPeds;
-
-        public PlayerPed this[int i]
-        {
-            get { return PlayerPeds[i]; }
-            set { PlayerPeds[i] = value; OnPropertyChanged(); }
-        }
 
         public int NumPlayerPeds
         {
@@ -103,16 +94,6 @@ namespace GTASaveData.VC
             }
 
             return sizeof(int) + size;
-        }
-
-        public IEnumerator<PlayerPed> GetEnumerator()
-        {
-            return PlayerPeds.GetEnumerator();
-        }
-
-        IEnumerator IEnumerable.GetEnumerator()
-        {
-            return GetEnumerator();
         }
     }
 }

@@ -1,13 +1,10 @@
 ﻿using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Diagnostics;
 
 namespace GTASaveData.GTA3
 {
     [SaveData]
-    public partial class CraneData : SaveDataObject,
-        IEnumerable<Crane>
+    public partial class CraneData : SaveDataObject
     {
         public const int MaxNumCranes = 8;
 
@@ -37,16 +34,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 0x408;
-        }
-
-        public IEnumerator<Crane> GetEnumerator()
-        {
-            return Cranes.GetEnumerator();
-        }
-
-        IEnumerator IEnumerable.GetEnumerator()
-        {
-            return GetEnumerator();
         }
     }
 

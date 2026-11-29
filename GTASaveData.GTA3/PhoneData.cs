@@ -1,13 +1,10 @@
 ﻿using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Diagnostics;
 
 namespace GTASaveData.GTA3
 {
     [SaveData]
-    public partial class PhoneData : SaveDataObject,
-        IEnumerable<Phone>
+    public partial class PhoneData : SaveDataObject
     {
         public const int MaxNumPhones = 50;
 
@@ -37,16 +34,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 0xA30;
-        }
-
-        public IEnumerator<Phone> GetEnumerator()
-        {
-            return Phones.GetEnumerator();
-        }
-
-        IEnumerator IEnumerable.GetEnumerator()
-        {
-            return GetEnumerator();
         }
     }
 }

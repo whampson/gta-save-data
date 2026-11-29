@@ -1,13 +1,10 @@
 ﻿using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Diagnostics;
 
 namespace GTASaveData.GTA3
 {
     [SaveData]
-    public partial class PathData : BufferedObject,
-        IEnumerable<PathNode>
+    public partial class PathData : BufferedObject
     {
         private ObservableArray<PathNode> m_pathNodes;
 
@@ -74,16 +71,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return ((PathNodes.Count + 7) / 8) * 2;
-        }
-
-        public IEnumerator<PathNode> GetEnumerator()
-        {
-            return PathNodes.GetEnumerator();
-        }
-
-        IEnumerator IEnumerable.GetEnumerator()
-        {
-            return GetEnumerator();
         }
     }
 }

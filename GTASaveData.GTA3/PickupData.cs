@@ -1,13 +1,10 @@
 ﻿using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Diagnostics;
 
 namespace GTASaveData.GTA3
 {
     [SaveData]
-    public partial class PickupData : SaveDataObject,
-        IEnumerable<Pickup>
+    public partial class PickupData : SaveDataObject
     {
         public const int MaxNumPickups = 336;
         public const int MaxNumCollectedPickups = 20;
@@ -46,16 +43,6 @@ namespace GTASaveData.GTA3
         protected override int GetSize(SerializationParams prm)
         {
             return 0x2514;
-        }
-
-        public IEnumerator<Pickup> GetEnumerator()
-        {
-            return Pickups.GetEnumerator();
-        }
-
-        IEnumerator IEnumerable.GetEnumerator()
-        {
-            return GetEnumerator();
         }
     }
 }
