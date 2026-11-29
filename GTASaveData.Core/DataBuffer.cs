@@ -72,10 +72,9 @@ namespace GTASaveData
         /// Gets or sets a value indicating whether to read and write data in big-endian byte order.
         /// </summary>
         /// <remarks>
-        /// The endianness of serialized structs is determined by the host CPU. If you need to control
-        /// the endianness of a structure, consider implementing <see cref="ISaveDataObject"/> and using
-        /// <see cref="ReadObject{T}()"/> and <see cref="Write(ISaveDataObject)"/>
-        /// to serialize your struct.
+        /// When <c>true</c>, primitives and struct fields are read and written in big-endian byte
+        /// order; when <c>false</c>, little-endian order is used. Struct fields are byte-reversed
+        /// as necessary to match the requested order.
         /// </remarks>
         public bool BigEndian
         {
