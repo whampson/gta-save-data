@@ -143,10 +143,22 @@ namespace GTASaveData
         /// <summary>
         /// The file layout used to read and write this save.
         /// </summary>
+        /// <remarks>
+        /// Setting this property has the side effect of replacing the entire
+        /// <see cref="Params"/> object with the defaults for the given layout,
+        /// discarding any custom values (such as <see cref="SerializationParams.BigEndian"/>
+        /// or <see cref="SerializationParams.PaddingBytes"/>). To use a custom file
+        /// layout, assign a parameters object directly via <see cref="Params"/> instead.
+        /// </remarks>
         public override FileLayout FileLayout
         {
             get { return Params.FileLayout; }
-            set { Params.FileLayout = value; OnPropertyChanged(); }
+            set
+            {
+                Params = P.GetDefaults(value)
+                    ?? throw new InvalidDataException(string.Format(Strings.Error_InvalidData_InvalidFileLayout, value));
+                OnPropertyChanged();
+            }
         }
 
         /// <summary>
