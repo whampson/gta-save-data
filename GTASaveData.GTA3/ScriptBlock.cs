@@ -760,7 +760,7 @@ namespace GTASaveData.GTA3
             int runningScripts = buf.ReadInt32();
             m_activeScripts = buf.ReadArray<RunningScript>(runningScripts);
 
-            VerifyBlockSize(buf, size, SizeOf(this, p));
+            VerifyBlockSize(buf, size, GetBlockSize(p));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -772,7 +772,7 @@ namespace GTASaveData.GTA3
                 buf.Write(m_scriptInfo);
             }
 
-            int size = SizeOf(this, p);
+            int size = GetBlockSize(p);
             int unusedSize = sizeof(int)
                 + SizeOf<Contact>(prm) * p.NumContacts
                 + SizeOf<Collective>(prm) * p.NumCollectives
@@ -805,6 +805,13 @@ namespace GTASaveData.GTA3
         }
 
         protected override int GetSize(SerializationParams prm)
+        {
+            var p = (GTA3SaveParams) prm;
+
+            return (p.IsDE ? SizeOf(m_scriptInfo, prm) : 0) + GetBlockSize(p);
+        }
+
+        private int GetBlockSize(SerializationParams prm)
         {
             var p = (GTA3SaveParams) prm;
 

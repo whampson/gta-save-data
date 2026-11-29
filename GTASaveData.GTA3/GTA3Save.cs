@@ -489,6 +489,11 @@ namespace GTASaveData.GTA3
                 buf.Write(WorkBuffer);
             }
 
+            protected override int GetSize(SerializationParams p)
+            {
+                return sizeof(int) + WorkBuffer.Count;
+            }
+
             public override bool Equals(object obj)
             {
                 return Equals(obj as Block);
@@ -602,10 +607,12 @@ namespace GTASaveData.GTA3
             using MD5 md5 = MD5.Create();
             byte[] hashBytes = md5.ComputeHash(file.GetBuffer());
 
+            int end = file.Position;
             file.Seek(0);
             file.Write(m_deHeader.Field00h);
             file.Write(m_deHeader.Field04h);
             file.Write(hashBytes);
+            file.Seek(end);
         }
 
         protected override void OnFileLoad(string path)
@@ -740,7 +747,21 @@ namespace GTASaveData.GTA3
 
             if (p.IsDE)
             {
-                throw new NotSupportedException(Strings.Error_NotSupported_DefinitiveEdition);
+                int deSize = 0x24;    // DEHeader
+
+                deSize += SizeOf(SimpleVars, prm);
+                deSize += SizeOf(Script, prm);
+                deSize += SizeOf(PedPool, prm) + sizeof(int);
+                deSize += SizeOf(Garages, prm) + sizeof(int);
+
+                foreach (Block block in m_deBlocks)
+                {
+                    deSize += SizeOf(block, prm);
+                }
+
+                deSize += SizeOf(m_dePadding, prm);
+
+                return deSize;
             }
 
             int size = 0;

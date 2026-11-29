@@ -3,6 +3,7 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
 using TestFramework;
 using Xunit;
 
@@ -97,7 +98,7 @@ namespace GTASaveData.GTA3.Tests
             using GTA3Save x1 = CreateSerializedCopy(x0, x0.Params, out byte[] data);
 
             // Copy properties that don't actually get saved to the new buffer.
-            if (t == GTA3Save.FileLayouts.PS2)
+            if (x0.IsPS2)
             {
                 x1.Title = x0.Title;
             }
@@ -170,6 +171,15 @@ namespace GTASaveData.GTA3.Tests
 
         private void AssertCheckSumValid(byte[] data, FileLayout t)
         {
+            if (t == GTA3Save.FileLayouts.PCDE)
+            {
+                byte[] hashData = (byte[]) data.Clone();
+                Array.Clear(hashData, 0, 24);
+                byte[] hash = MD5.HashData(hashData);
+                Assert.Equal(hash, data[8..24]);
+                return;
+            }
+
             int sumOffset = (t == GTA3Save.FileLayouts.Xbox) ? data.Length - 24 : data.Length - 4;
             int calculatedSum = data.Take(sumOffset).Sum(x => x);
             int storedSum = BitConverter.ToInt32(data, sumOffset);
