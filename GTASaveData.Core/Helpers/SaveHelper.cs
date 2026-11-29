@@ -27,7 +27,7 @@
         /// <param name="size">The size in bytes of the block data to follow.</param>
         public static void WriteBlockHeader(DataBuffer buf, string tag, int size)
         {
-            buf.Write(tag, 4, zeroTerminate: true);
+            buf.WriteFixed(tag, 4);
             buf.Write(size);
         }
     }

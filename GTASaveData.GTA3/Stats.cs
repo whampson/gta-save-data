@@ -181,7 +181,7 @@ namespace GTASaveData.GTA3
             buf.Write(m_highestScores, NumHighestScores);
             buf.Write(m_killsSinceLastCheckpoint);
             buf.Write(m_totalLegitimateKills);
-            buf.Write(m_lastMissionPassedName, MaxMissionPassedNameLength);
+            buf.WriteChars(m_lastMissionPassedName, MaxMissionPassedNameLength);
         }
 
         protected override int GetSize(SerializationParams prm)

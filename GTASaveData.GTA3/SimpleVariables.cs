@@ -434,11 +434,11 @@ namespace GTASaveData.GTA3
             {
                 int len = Math.Min(m_lastMissionPassedName.Length, 7) + 1;
                 buf.Write(len);
-                buf.Write(m_lastMissionPassedName, len);
+                buf.WriteChars(m_lastMissionPassedName, len);
             }
             else
             {
-                if (!p.IsPS2) buf.Write($"{m_lastMissionPassedName}\0", p.LastMissionPassedNameLength, unicode: true, zeroTerminate: false);
+                if (!p.IsPS2) buf.WriteChars(m_lastMissionPassedName, p.LastMissionPassedNameLength, unicode: true);
                 if (p.IsPC || p.IsXbox) buf.Write(m_timeStamp);
             }
             buf.Write(m_sizeOfGameInBytes);

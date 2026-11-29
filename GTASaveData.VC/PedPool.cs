@@ -72,7 +72,7 @@ namespace GTASaveData.VC
                 buf.Write(p);
                 buf.Write(p.MaxWantedLevel);
                 buf.Write(p.MaxChaosLevel);
-                buf.Write(p.ModelName, PlayerPed.MaxModelNameLength);
+                buf.WriteChars(p.ModelName, PlayerPed.MaxModelNameLength);
                 if (param.IsMobile) buf.Skip(4);
             }
         }

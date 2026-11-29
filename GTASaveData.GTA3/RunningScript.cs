@@ -268,7 +268,7 @@ namespace GTASaveData.GTA3
 
             buf.Write(m_pNextScript);
             buf.Write(m_pPrevScript);
-            buf.Write(m_name, MaxNameLength);
+            buf.WriteChars(m_name, MaxNameLength);
             buf.Write(m_ip);
             buf.Write(m_stack, p.StackDepth);
             buf.Write(m_stackPointer);

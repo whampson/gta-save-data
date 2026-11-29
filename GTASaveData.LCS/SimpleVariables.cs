@@ -206,7 +206,7 @@ namespace GTASaveData.LCS
             if (param.IsMobile)
             {
                 buf.Skip(4); // unused
-                buf.Write(m_lastMissionPassedName, MaxMissionPassedNameLength, unicode: true);
+                buf.WriteChars(m_lastMissionPassedName, MaxMissionPassedNameLength, unicode: true);
             }
             buf.Write(m_currentLevel);
             buf.Write(m_currentArea);

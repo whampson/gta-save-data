@@ -149,7 +149,7 @@ namespace GTASaveData.GTA3
                 buf.Write(ped);
                 buf.Write(ped.MaxWantedLevel);
                 buf.Write(ped.MaxChaos);
-                buf.Write(ped.ModelName, PlayerPed.ModelNameLength);
+                buf.WriteChars(ped.ModelName, PlayerPed.ModelNameLength);
             }
         }
 

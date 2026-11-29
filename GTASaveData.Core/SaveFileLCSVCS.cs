@@ -78,7 +78,7 @@ namespace GTASaveData
             int oldMark = file.Mark();
             int dataOffset = file.Position + 8;
 
-            file.Write(tag, length: 4, zeroTerminate: false);
+            file.WriteFixed(tag, 4);
             file.Write(size);
             file.Write(data);
             file.MarkNotSaved(dataOffset, indeterminateMask);

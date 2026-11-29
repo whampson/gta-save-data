@@ -649,7 +649,7 @@ namespace GTASaveData
             else if (t == typeof(ulong)) return Write(Convert.ToUInt64(value));
             else if (t == typeof(short)) return Write(Convert.ToInt16(value));
             else if (t == typeof(ushort)) return Write(Convert.ToUInt16(value));
-            else if (t == typeof(string)) return Write(Convert.ToString(value), length, unicode);
+            else if (t == typeof(string)) return (length == 0) ? WriteString((string)(object) value, unicode) : WriteChars((string)(object) value, length, unicode);
             else if (t.Implements(typeof(ISaveDataObject))) return Write((ISaveDataObject) value);
             else if (t.IsValueType) return Write(t, value);
             else throw SerializationNotSupported(typeof(T));
@@ -939,34 +939,18 @@ namespace GTASaveData
         }
 
         /// <summary>
-        /// Writes a string.
+        /// Writes a null-terminated string.
         /// </summary>
         /// <param name="value">
         /// The string value to write.
         /// </param>
-        /// <param name="length">
-        /// The number of characters to write. If this value exceeds the string
-        /// length, the string will be truncated according to <paramref name="zeroTerminate"/>.
-        /// If this value is less than the string length, zeros will be written
-        /// until the length is reached. If this value is null, the entire string
-        /// will be written.
-        /// </param>
         /// <param name="unicode">
         /// A value indicating whether to write 16-bit characters.
-        /// </param>
-        /// <param name="zeroTerminate">
-        /// A value indicating whether to terminate the string with a zero.
-        /// If this value is true and the string length is greater than <paramref name="length"/>,
-        /// the string will be truncated and a zero will be written as the final character so as
-        /// to not exceed <paramref name="length"/>.
         /// </param>
         /// <returns>The number of bytes written.</returns>
         /// <exception cref="ArgumentNullException"/>
         /// <exception cref="EndOfStreamException"/>
-        public int Write(string value,
-            int? length = null,
-            bool unicode = false,
-            bool zeroTerminate = true)
+        public int WriteString(string value, bool unicode = false)
         {
             if (value == null) throw new ArgumentNullException(nameof(value));
 
@@ -974,33 +958,93 @@ namespace GTASaveData
                 ? (BigEndian) ? Encoding.BigEndianUnicode : Encoding.Unicode
                 : Encoding.ASCII;
 
-            // Use whole string if 'length' parameter not specified
-            int actualLength = (length == 0)
-                ? (value.Length)
-                : (length ?? value.Length);
+            return Write(encoding.GetBytes(value + '\0'));
+        }
 
+        /// <summary>
+        /// Writes a fixed-length string, null-terminating it within the buffer.
+        /// </summary>
+        /// <remarks>
+        /// If <paramref name="value"/> exceeds <paramref name="length"/>, it will be truncated
+        /// and a zero written as its final character so as not to exceed <paramref name="length"/>.
+        /// If it is shorter, zeros will be written until <paramref name="length"/> is reached.
+        /// A <paramref name="length"/> of zero writes the entire string as a null-terminated string.
+        /// </remarks>
+        /// <param name="value">
+        /// The string value to write.
+        /// </param>
+        /// <param name="length">
+        /// The number of characters to write.
+        /// </param>
+        /// <param name="unicode">
+        /// A value indicating whether to write 16-bit characters.
+        /// </param>
+        /// <returns>The number of bytes written.</returns>
+        /// <exception cref="ArgumentNullException"/>
+        /// <exception cref="ArgumentOutOfRangeException"/>
+        /// <exception cref="EndOfStreamException"/>
+        public int WriteChars(string value, int length, bool unicode = false)
+        {
+            if (value == null) throw new ArgumentNullException(nameof(value));
+            if (length < 0) throw new ArgumentOutOfRangeException(nameof(length));
+            if (length == 0) return WriteString(value, unicode);
 
-            // Add extra byte for null terminator if 'length' not specified
-            if ((length == null || length == 0) && zeroTerminate)
+            Encoding encoding = (unicode)
+                ? (BigEndian) ? Encoding.BigEndianUnicode : Encoding.Unicode
+                : Encoding.ASCII;
+
+            value = (value.Length >= length)
+                ? value.Substring(0, length - 1) + '\0'
+                : value + '\0';
+
+            int numPadding = (length - value.Length);
+            if (unicode)
             {
-                actualLength += 1;
+                numPadding *= 2;
             }
 
-            // If the length is unspecified, the null character will be added to the end of the
-            // string regardless. Otherwise, the string will be truncated if necessary so as to
-            // not exceed the specified length when the null character is written.
-            if (value.Length >= actualLength)
-            {
-                value = (zeroTerminate)
-                    ? value.Substring(0, actualLength - 1) + '\0'
-                    : value.Substring(0, actualLength);
-            }
-            else
-            {
-                value += '\0';
-            }
+            int bytesWritten = Write(encoding.GetBytes(value));
+            Skip(numPadding);
 
-            int numPadding = (actualLength - value.Length);
+            return bytesWritten + numPadding;
+        }
+
+        /// <summary>
+        /// Writes a fixed-length string without inserting a null terminator.
+        /// </summary>
+        /// <remarks>
+        /// If <paramref name="value"/> exceeds <paramref name="length"/>, it will be truncated;
+        /// otherwise zeros will be written until <paramref name="length"/> is reached. No null
+        /// terminator is ever inserted, making this suitable for fixed-width identifiers such as
+        /// block tags.
+        /// </remarks>
+        /// <param name="value">
+        /// The string value to write.
+        /// </param>
+        /// <param name="length">
+        /// The number of characters to write.
+        /// </param>
+        /// <param name="unicode">
+        /// A value indicating whether to write 16-bit characters.
+        /// </param>
+        /// <returns>The number of bytes written.</returns>
+        /// <exception cref="ArgumentNullException"/>
+        /// <exception cref="ArgumentOutOfRangeException"/>
+        /// <exception cref="EndOfStreamException"/>
+        public int WriteFixed(string value, int length, bool unicode = false)
+        {
+            if (value == null) throw new ArgumentNullException(nameof(value));
+            if (length < 0) throw new ArgumentOutOfRangeException(nameof(length));
+
+            Encoding encoding = (unicode)
+                ? (BigEndian) ? Encoding.BigEndianUnicode : Encoding.Unicode
+                : Encoding.ASCII;
+
+            value = (value.Length >= length)
+                ? value.Substring(0, length)
+                : value + '\0';
+
+            int numPadding = (length - value.Length);
             if (unicode)
             {
                 numPadding *= 2;

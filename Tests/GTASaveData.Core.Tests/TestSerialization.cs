@@ -741,7 +741,14 @@ namespace GTASaveData.Core.Tests
         {
             using (DataBuffer wb = new DataBuffer() { BigEndian = bigEndian })
             {
-                wb.Write(x, length, unicode, zeroTerminate);
+                if (length == null || length == 0)
+                {
+                    if (zeroTerminate) wb.WriteString(x, unicode);
+                    else wb.WriteFixed(x, x.Length, unicode);
+                }
+                else if (zeroTerminate) wb.WriteChars(x, length.Value, unicode);
+                else wb.WriteFixed(x, length.Value, unicode);
+
                 return wb.GetBuffer();
             }
         }

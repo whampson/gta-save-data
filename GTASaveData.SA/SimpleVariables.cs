@@ -164,7 +164,7 @@ namespace GTASaveData.SA
             SASaveParams p = (SASaveParams) prm;
 
             buf.Write(m_versionId);
-            buf.Write(m_lastMissionPassedName, MaxNameLength);
+            buf.WriteChars(m_lastMissionPassedName, MaxNameLength);
             buf.Write(m_missionPackGame);
             buf.Align4();
             buf.Write((int) m_currLevel);

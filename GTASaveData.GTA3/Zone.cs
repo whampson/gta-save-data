@@ -43,7 +43,7 @@ namespace GTASaveData.GTA3
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
-            buf.Write(m_name.PadRight(MaxNameLength, '\0'), MaxNameLength);
+            buf.WriteChars(m_name, MaxNameLength);
             buf.Write(m_min);
             buf.Write(m_max);
             buf.Write((int) m_type);

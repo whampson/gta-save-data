@@ -297,7 +297,7 @@ namespace GTASaveData.VC
             buf.Write(m_bestPositions, NumBestPositions);
             buf.Write(m_killsSinceLastCheckpoint);
             buf.Write(m_totalLegitimateKills);
-            buf.Write(m_lastMissionPassedName, LastMissionPassedNameLength);
+            buf.WriteChars(m_lastMissionPassedName, LastMissionPassedNameLength);
             buf.Write(m_cheatedCount);
             buf.Write(m_favoriteRadioStationList, NumRadioStations);
         }

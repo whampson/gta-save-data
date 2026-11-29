@@ -125,11 +125,11 @@ namespace GTASaveData.VC
             if (p.IsMobile)
             {
                 buf.Write(m_saveVersionNumber);
-                buf.Write(m_lastMissionPassedName, MaxMissionPassedNameLengthMobile, unicode: true);
+                buf.WriteChars(m_lastMissionPassedName, MaxMissionPassedNameLengthMobile, unicode: true);
             }
             else
             {
-                buf.Write(m_lastMissionPassedName, MaxMissionPassedNameLength, unicode: true);
+                buf.WriteChars(m_lastMissionPassedName, MaxMissionPassedNameLength, unicode: true);
                 buf.Write(m_timeStamp);
             }
             buf.Write(m_sizeOfGameInBytes);

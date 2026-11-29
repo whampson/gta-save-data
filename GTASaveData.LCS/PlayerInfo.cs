@@ -113,7 +113,7 @@ namespace GTASaveData.LCS
 
             if (param.IsMobile)
             {
-                buf.Write(m_playerName, MaxPlayerNameLength, unicode: true);
+                buf.WriteChars(m_playerName, MaxPlayerNameLength, unicode: true);
                 buf.Skip(58);
             }
             buf.Write(m_money);

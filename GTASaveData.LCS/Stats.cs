@@ -392,7 +392,7 @@ namespace GTASaveData.LCS
             buf.Write(m_bestPositions);
             buf.Write(m_killsSinceLastCheckpoint);
             buf.Write(m_totalLegitimateKills);
-            buf.Write(m_lastMissionPassedName, LastMissionPassedNameLength);
+            buf.WriteChars(m_lastMissionPassedName, LastMissionPassedNameLength);
             buf.Write(m_cheatedCount);
             buf.Write(m_carsSold);
             buf.Write(m_moneyMadeWithCarSales);

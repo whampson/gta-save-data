@@ -40,7 +40,7 @@ namespace GTASaveData.GTA4
 
         protected override void WriteData(DataBuffer buf, SerializationParams p)
         {
-            buf.Write("BLOCK", zeroTerminate: false);
+            buf.WriteFixed("BLOCK", 5);
             buf.Write(WorkBuffer.Count + 9);
             buf.Write(WorkBuffer);
         }

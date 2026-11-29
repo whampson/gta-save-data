@@ -151,7 +151,7 @@ namespace GTASaveData.VCS
             buf.Write(m_unknown20Ch);
             buf.Write(m_unknown20Dh);
             buf.Write(m_unknown20Eh);
-            buf.Write(m_name, MaxNameLength);
+            buf.WriteChars(m_name, MaxNameLength);
             buf.Write(m_unknown217h);
         }
 

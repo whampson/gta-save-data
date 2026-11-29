@@ -79,7 +79,7 @@ namespace GTASaveData.GTA3
             buf.Write(m_fastReload);
             buf.Write(m_getOutOfJailFree);
             buf.Write(m_getOutOfHospitalFree);
-            buf.Write(m_playerName, MaxPlayerNameLength);
+            buf.WriteChars(m_playerName, MaxPlayerNameLength);
 
             // Game writes some garbage here due to incorrect size calculation
             if (p.IsPS2) buf.Skip(175);

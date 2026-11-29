@@ -149,7 +149,7 @@ namespace GTASaveData.LCS
             }
             buf.Write(m_id);
             buf.Write(0);
-            buf.Write(m_name, MaxNameLength);
+            buf.WriteChars(m_name, MaxNameLength);
             buf.Write(m_ip);
             buf.Write(m_stack, MaxStackDepth);
             buf.Write(m_stackPointer);
