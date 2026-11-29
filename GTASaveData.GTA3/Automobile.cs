@@ -28,8 +28,6 @@ namespace GTASaveData.GTA3
 
             m_damage = buf.ReadObject<DamageManager>();
             buf.Skip(SizeOf<Automobile>(prm) - buf.Offset);    // The rest is useless
-
-            Debug.Assert(buf.Offset == SizeOf<Automobile>(prm));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -38,8 +36,6 @@ namespace GTASaveData.GTA3
 
             buf.Write(m_damage);
             buf.Skip(SizeOf<Automobile>(prm) - buf.Offset);
-
-            Debug.Assert(buf.Offset == SizeOf<Automobile>(prm));
         }
 
         protected override int GetSize(SerializationParams prm)

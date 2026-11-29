@@ -294,6 +294,9 @@ namespace GTASaveData.VC
                 numPaddingBlocks++;
             }
 
+            // Read (and discard) the trailing checksum
+            _ = file.Skip(sizeof(int));
+
             // Size checks
             int expectedDataSize = DataSize;
             int expectedFileSize = expectedDataSize + ((NumOuterBlocks + numPaddingBlocks) * sizeof(int)) + sizeof(int);

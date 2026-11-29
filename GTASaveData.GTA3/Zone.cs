@@ -39,8 +39,6 @@ namespace GTASaveData.GTA3
             m_childZoneIndex = buf.ReadInt32();
             m_parentZoneIndex = buf.ReadInt32();
             m_nextZoneIndex = buf.ReadInt32();
-
-            Debug.Assert(buf.Offset == SizeOf<Zone>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -55,8 +53,6 @@ namespace GTASaveData.GTA3
             buf.Write(m_childZoneIndex);
             buf.Write(m_parentZoneIndex);
             buf.Write(m_nextZoneIndex);
-
-            Debug.Assert(buf.Offset == SizeOf<Zone>());
         }
 
         protected override int GetSize(SerializationParams prm)

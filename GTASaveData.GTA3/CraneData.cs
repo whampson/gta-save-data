@@ -25,8 +25,6 @@ namespace GTASaveData.GTA3
             m_numCranes = buf.ReadInt32();
             m_carsCollectedMilitaryCrane = (CollectCarsMilitaryCrane) buf.ReadInt32();
             m_cranes = buf.ReadArray<Crane>(MaxNumCranes);
-
-            Debug.Assert(buf.Offset == SizeOf<CraneData>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -34,8 +32,6 @@ namespace GTASaveData.GTA3
             buf.Write(m_numCranes);
             buf.Write((int) m_carsCollectedMilitaryCrane);
             buf.Write(m_cranes, MaxNumCranes);
-
-            Debug.Assert(buf.Offset == SizeOf<CraneData>());
         }
 
         protected override int GetSize(SerializationParams prm)

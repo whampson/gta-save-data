@@ -33,8 +33,6 @@ namespace GTASaveData.GTA3
             m_unknown4 = buf.ReadFloat();
             m_threats = (PedTypeFlags) buf.ReadInt32();
             m_avoids = (PedTypeFlags) buf.ReadInt32();
-
-            Debug.Assert(buf.Offset == SizeOf<PedType>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -47,8 +45,6 @@ namespace GTASaveData.GTA3
             buf.Write(m_unknown4);
             buf.Write((int) m_threats);
             buf.Write((int) m_avoids);
-
-            Debug.Assert(buf.Offset == SizeOf<PedType>());
         }
 
         protected override int GetSize(SerializationParams prm)

@@ -79,8 +79,6 @@ namespace GTASaveData.GTA3
             buf.Skip(32);
             m_pathFindNodesCount = buf.ReadInt16();
             buf.Skip(6);
-
-            Debug.Assert(buf.Offset == SizeOf<AutoPilot>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -118,8 +116,6 @@ namespace GTASaveData.GTA3
             buf.Skip(32);
             buf.Write(m_pathFindNodesCount);
             buf.Skip(6);
-
-            Debug.Assert(buf.Offset == SizeOf<AutoPilot>());
         }
 
         protected override int GetSize(SerializationParams prm)

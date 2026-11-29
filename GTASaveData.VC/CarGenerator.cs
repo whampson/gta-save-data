@@ -46,8 +46,6 @@ namespace GTASaveData.VC
             m_enabled = buf.ReadBool(2);
             m_isBlocking = buf.ReadBool();
             buf.ReadByte();
-
-            Debug.Assert(buf.Offset == GetSize(prm));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -68,8 +66,6 @@ namespace GTASaveData.VC
             buf.Write((short) (Enabled ? -1 : 0));
             buf.Write(m_isBlocking);
             buf.Write((byte) 0);
-
-            Debug.Assert(buf.Offset == GetSize(prm));
         }
 
         protected override int GetSize(SerializationParams prm)

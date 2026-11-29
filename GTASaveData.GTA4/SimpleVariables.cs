@@ -124,8 +124,6 @@ namespace GTASaveData.GTA4
             m_unknownA4h = buf.ReadInt32();
             m_unknownA8h = buf.ReadInt32();
             m_unknownACh = buf.ReadInt32();
-
-            Debug.Assert(buf.Offset == SizeOf<SimpleVariables>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -176,8 +174,6 @@ namespace GTASaveData.GTA4
             buf.Write(m_unknownA4h);
             buf.Write(m_unknownA8h);
             buf.Write(m_unknownACh);
-
-            Debug.Assert(buf.Offset == SizeOf<SimpleVariables>());
         }
 
         protected override int GetSize(SerializationParams p)

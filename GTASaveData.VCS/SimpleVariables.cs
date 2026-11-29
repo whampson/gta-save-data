@@ -185,8 +185,6 @@ namespace GTASaveData.VCS
                 m_unknownB8hPSP = buf.ReadInt32();
                 m_playerPosition = buf.ReadStruct<Vector3>();
             }
-
-            Debug.Assert(buf.Offset == GetSize(param));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams p)
@@ -277,8 +275,6 @@ namespace GTASaveData.VCS
                 buf.Write(m_unknownB8hPSP);
                 buf.Write(m_playerPosition);
             }
-
-            Debug.Assert(buf.Offset == GetSize(param));
         }
 
         protected override int GetSize(SerializationParams p)

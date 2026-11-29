@@ -45,8 +45,6 @@ namespace GTASaveData.GTA3
         {
             WriteBlockHeader(buf);
             buf.Write(m_radarBlips, MaxNumRadarBlips);
-
-            Debug.Assert(buf.Offset == SizeOf<RadarData>());
         }
 
         protected override int GetSize(SerializationParams prm)

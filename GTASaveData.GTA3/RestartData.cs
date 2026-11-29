@@ -63,8 +63,6 @@ namespace GTASaveData.GTA3
             buf.Write(m_fadeInAfterNextArrest);
             buf.Write((byte) m_overrideHospitalLevel);
             buf.Write((byte) m_overridePoliceStationLevel);
-
-            Debug.Assert(buf.Offset == SizeOf<RestartData>());
         }
 
         protected override int GetSize(SerializationParams prm)

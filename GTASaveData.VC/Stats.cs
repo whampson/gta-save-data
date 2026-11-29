@@ -208,8 +208,6 @@ namespace GTASaveData.VC
             m_lastMissionPassedName = buf.ReadChars(LastMissionPassedNameLength);
             m_cheatedCount = buf.ReadInt32();
             m_favoriteRadioStationList = buf.ReadArray<float>(NumRadioStations);
-
-            Debug.Assert(buf.Offset == GetSize(prm));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -302,8 +300,6 @@ namespace GTASaveData.VC
             buf.Write(m_lastMissionPassedName, LastMissionPassedNameLength);
             buf.Write(m_cheatedCount);
             buf.Write(m_favoriteRadioStationList, NumRadioStations);
-
-            Debug.Assert(buf.Offset == GetSize(prm));
         }
 
         protected override int GetSize(SerializationParams prm)

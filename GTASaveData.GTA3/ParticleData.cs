@@ -22,8 +22,6 @@ namespace GTASaveData.GTA3
             int numObjects = buf.ReadInt32();
             m_objects = buf.ReadArray<ParticleObject>(numObjects);
             buf.Skip(SizeOf<ParticleObject>(prm));
-
-            Debug.Assert(buf.Offset == SizeOf(this, prm));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -32,8 +30,6 @@ namespace GTASaveData.GTA3
             buf.Write(numObjects);
             buf.Write(m_objects, numObjects);
             buf.Skip(SizeOf<ParticleObject>(prm));  // game writes extra ParticleObject for some reason
-
-            Debug.Assert(buf.Offset == SizeOf(this, prm));
         }
 
         protected override int GetSize(SerializationParams prm)

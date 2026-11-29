@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 
 namespace GTASaveData.Types
 {
@@ -63,8 +63,6 @@ namespace GTASaveData.Types
             m_handle = buf.ReadInt32();
             m_newModel = buf.ReadInt32();
             m_oldModel = buf.ReadInt32();
-
-            Debug.Assert(buf.Offset == SizeOf<BuildingSwap>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams p)
@@ -73,8 +71,6 @@ namespace GTASaveData.Types
             buf.Write(m_handle);
             buf.Write(m_newModel);
             buf.Write(m_oldModel);
-
-            Debug.Assert(buf.Offset == SizeOf<BuildingSwap>());
         }
 
         protected override int GetSize(SerializationParams p)

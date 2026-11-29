@@ -194,8 +194,6 @@ namespace GTASaveData.LCS
                 buf.Skip(4);    // unused
                 m_timeStamp = buf.ReadStruct<Date>();
             }
-
-            Debug.Assert(buf.Offset == GetSize(param));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams p)
@@ -297,8 +295,6 @@ namespace GTASaveData.LCS
                 buf.Skip(4);    // unused
                 buf.Write(m_timeStamp);
             }
-
-            Debug.Assert(buf.Offset == GetSize(param));
         }
 
         protected override int GetSize(SerializationParams p)

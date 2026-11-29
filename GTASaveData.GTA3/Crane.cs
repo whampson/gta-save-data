@@ -79,8 +79,6 @@ namespace GTASaveData.GTA3
             m_wasMilitaryCrane = buf.ReadBool();
             m_isTop = buf.ReadBool();
             buf.Skip(1);
-
-            Debug.Assert(buf.Offset == SizeOf<Crane>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -116,8 +114,6 @@ namespace GTASaveData.GTA3
             buf.Write(m_wasMilitaryCrane);
             buf.Write(m_isTop);
             buf.Skip(1);
-
-            Debug.Assert(buf.Offset == SizeOf<Crane>());
         }
 
         protected override int GetSize(SerializationParams prm)

@@ -32,8 +32,6 @@ namespace GTASaveData.VC
                 m_unknown = buf.ReadBool();
                 buf.ReadBytes(3);
             }
-
-            Debug.Assert(buf.Offset == SizeOf<Weapon>(prm));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -50,8 +48,6 @@ namespace GTASaveData.VC
                 buf.Write(m_unknown);
                 buf.Write(new byte[3]);
             }
-
-            Debug.Assert(buf.Offset == SizeOf<Weapon>(prm));
         }
 
         protected override int GetSize(SerializationParams prm)

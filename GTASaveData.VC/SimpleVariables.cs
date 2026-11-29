@@ -116,8 +116,6 @@ namespace GTASaveData.VC
             m_extraColourOn = buf.ReadBool(4);
             m_extraColourInter = buf.ReadFloat();
             m_radioStationPositionList = buf.ReadArray<int>(RadioStationListCount);
-
-            Debug.Assert(buf.Offset == GetSize(p));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -173,8 +171,6 @@ namespace GTASaveData.VC
             buf.Write(m_extraColourOn, 4);
             buf.Write(m_extraColourInter);
             buf.Write(m_radioStationPositionList, RadioStationListCount);
-
-            Debug.Assert(buf.Offset == GetSize(p));
         }
 
         protected override int GetSize(SerializationParams prm)

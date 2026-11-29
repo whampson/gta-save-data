@@ -35,8 +35,6 @@ namespace GTASaveData.GTA3
             m_modelIndex = buf.ReadInt16();
             m_poolIndex = buf.ReadInt16();
             m_position = buf.ReadStruct<Vector3>();
-
-            Debug.Assert(buf.Offset == SizeOf<Pickup>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -49,8 +47,6 @@ namespace GTASaveData.GTA3
             buf.Write(m_modelIndex);
             buf.Write(m_poolIndex);
             buf.Write(m_position);
-
-            Debug.Assert(buf.Offset == SizeOf<Pickup>());
         }
 
         protected override int GetSize(SerializationParams prm)

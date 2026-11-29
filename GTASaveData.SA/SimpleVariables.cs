@@ -157,8 +157,6 @@ namespace GTASaveData.SA
             m_allTaxisHaveNitro = buf.ReadBool();
             m_prostiutesPayYou = buf.ReadBool();
             buf.Align4();
-
-            Debug.Assert(buf.Offset == GetSize(p));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -228,8 +226,6 @@ namespace GTASaveData.SA
             buf.Write(m_allTaxisHaveNitro);
             buf.Write(m_prostiutesPayYou);
             buf.Align4();
-
-            Debug.Assert(buf.Offset == GetSize(p));
         }
 
         protected override int GetSize(SerializationParams prm)

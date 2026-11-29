@@ -73,8 +73,6 @@ namespace GTASaveData.GTA3
             buf.Write(m_audioZones, MaxNumAudioZones);
             buf.Write(m_numberOfMapZones);
             buf.Write(m_numberOfAudioZones);
-
-            Debug.Assert(buf.Offset == SizeOf<ZoneData>());
         }
 
         protected override int GetSize(SerializationParams prm)

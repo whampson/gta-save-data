@@ -114,8 +114,6 @@ namespace GTASaveData.GTA3
             WriteBlockHeader(buf);
 
             buf.Write(m_pedTypes, NumPedTypes);
-
-            Debug.Assert(buf.Offset == SizeOf<PedTypeData>());
         }
 
         protected override int GetSize(SerializationParams prm)

@@ -24,8 +24,6 @@ namespace GTASaveData.GTA3
             buf.ReadInt16();
             m_position = buf.ReadStruct<Vector3>();
             m_audioEntity = buf.ReadInt32();
-
-            Debug.Assert(buf.Offset == SizeOf<AudioScriptObject>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -35,8 +33,6 @@ namespace GTASaveData.GTA3
             buf.Write((short) 0);
             buf.Write(m_position);
             buf.Write(m_audioEntity);
-
-            Debug.Assert(buf.Offset == SizeOf<AudioScriptObject>());
         }
 
         protected override int GetSize(SerializationParams prm)

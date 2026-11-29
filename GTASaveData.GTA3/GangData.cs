@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 
@@ -51,8 +51,6 @@ namespace GTASaveData.GTA3
         {
             WriteBlockHeader(buf);
             buf.Write(m_gangs, MaxNumGangs);
-
-            Debug.Assert(buf.Offset == SizeOf<GangData>());
         }
 
         protected override int GetSize(SerializationParams prm)

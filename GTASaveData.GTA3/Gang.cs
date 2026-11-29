@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 
 namespace GTASaveData.GTA3
 {
@@ -23,8 +23,6 @@ namespace GTASaveData.GTA3
             buf.Align4();
             m_weapon1 = (WeaponType) buf.ReadInt32();
             m_weapon2 = (WeaponType) buf.ReadInt32();
-
-            Debug.Assert(buf.Offset == SizeOf<Gang>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -34,8 +32,6 @@ namespace GTASaveData.GTA3
             buf.Align4();
             buf.Write((int) m_weapon1);
             buf.Write((int) m_weapon2);
-
-            Debug.Assert(buf.Offset == SizeOf<Gang>());
         }
 
         protected override int GetSize(SerializationParams prm)

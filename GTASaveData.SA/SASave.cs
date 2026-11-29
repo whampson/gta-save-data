@@ -558,6 +558,9 @@ namespace GTASaveData.SA
                 Debug.WriteLine("Read {0} bytes of block data.", size);
             }
 
+            // Skip trailing padding and checksum
+            m_file.Skip(m_file.Length - m_file.Position);
+
             // (mobile) TODO: briefs??
         }
 

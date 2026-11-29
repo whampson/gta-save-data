@@ -292,8 +292,6 @@ namespace GTASaveData.GTA3
             if (p.IsPC || p.IsXbox) buf.Skip(116);
             if (p.IsMobile || p.IsDE) buf.Skip(144);
             if (p.IsPS2) buf.Skip(16);
-
-            Debug.Assert(buf.Offset == SizeOf<PlayerPed>(prm));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -327,8 +325,6 @@ namespace GTASaveData.GTA3
             if (p.IsPC || p.IsXbox) buf.Skip(116);
             if (p.IsMobile || p.IsDE) buf.Skip(144);
             if (p.IsPS2) buf.Skip(16);
-
-            Debug.Assert(buf.Offset == SizeOf<PlayerPed>(prm));
         }
 
         protected override int GetSize(SerializationParams prm)

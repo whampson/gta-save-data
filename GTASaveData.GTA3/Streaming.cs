@@ -18,15 +18,11 @@ namespace GTASaveData.GTA3
         protected override void ReadData(DataBuffer buf, SerializationParams prm)
         {
             m_modelFlags = buf.ReadArray<StreamingFlags>(NumModels);
-
-            Debug.Assert(buf.Offset == SizeOf<Streaming>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
             buf.Write(m_modelFlags, NumModels);
-
-            Debug.Assert(buf.Offset == SizeOf<Streaming>());
         }
 
         protected override int GetSize(SerializationParams prm)

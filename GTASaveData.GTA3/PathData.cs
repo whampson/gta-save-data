@@ -44,8 +44,6 @@ namespace GTASaveData.GTA3
             {
                 m_pathNodes[i].BetweenLevels = ((data[i / 8 + n] & (1 << i % 8)) != 0);
             }
-
-            Debug.Assert(buf.Offset == data.Length);
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -71,7 +69,6 @@ namespace GTASaveData.GTA3
             }
 
             buf.Write(data);
-            Debug.Assert(buf.Offset == size);
         }
 
         protected override int GetSize(SerializationParams prm)

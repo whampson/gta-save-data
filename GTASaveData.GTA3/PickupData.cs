@@ -33,8 +33,6 @@ namespace GTASaveData.GTA3
             m_collectedPickupIndex = buf.ReadInt16();
             buf.ReadInt16();
             m_pickUpsCollected = buf.ReadArray<int>(MaxNumCollectedPickups);
-
-            Debug.Assert(buf.Offset == SizeOf<PickupData>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -43,8 +41,6 @@ namespace GTASaveData.GTA3
             buf.Write(m_collectedPickupIndex);
             buf.Write((short) 0);
             buf.Write(m_pickUpsCollected, MaxNumCollectedPickups);
-
-            Debug.Assert(buf.Offset == SizeOf<PickupData>());
         }
 
         protected override int GetSize(SerializationParams prm)

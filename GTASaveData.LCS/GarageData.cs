@@ -116,8 +116,6 @@ namespace GTASaveData.LCS
             m_carsInSafeHouse = buf.ReadArray<StoredCar>(NumStoredCars);
             m_garages = buf.ReadArray<Garage>(MaxNumGarages);
             buf.Skip(344);
-
-            Debug.Assert(buf.Offset == SizeOf<GarageData>(param));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams p)
@@ -140,8 +138,6 @@ namespace GTASaveData.LCS
 
             // Game writes some garbage here due to incorrect size calculation
             buf.Skip(344);
-
-            Debug.Assert(buf.Offset == SizeOf<GarageData>(param));
         }
 
         protected override int GetSize(SerializationParams p)

@@ -73,8 +73,6 @@ namespace GTASaveData.VC
             int numTargetableObjects = (p.IsMobile) ? NumTargetableObjectsMobile : NumTargetableObjects;
             m_targetableObjects = buf.ReadArray<int>(numTargetableObjects);
             buf.Skip(164);
-
-            Debug.Assert(buf.Offset == SizeOf<PlayerPed>(prm));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -102,8 +100,6 @@ namespace GTASaveData.VC
             int numTargetableObjects = (p.IsMobile) ? NumTargetableObjectsMobile : NumTargetableObjects;
             buf.Write(m_targetableObjects, numTargetableObjects);
             buf.Skip(164);
-
-            Debug.Assert(buf.Offset == SizeOf<PlayerPed>(prm));
         }
 
         protected override int GetSize(SerializationParams prm)

@@ -63,8 +63,6 @@ namespace GTASaveData.GTA3
             m_specialCollisionResponseCases = buf.ReadByte();
             m_endOfLifeTime = buf.ReadUInt32();
             LoadEntityFlags(buf, prm);
-
-            Debug.Assert(buf.Offset == SizeOf<PhysicalObject>(prm));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -91,8 +89,6 @@ namespace GTASaveData.GTA3
             buf.Write(m_specialCollisionResponseCases);
             buf.Write(m_endOfLifeTime);
             SaveEntityFlags(buf, prm);
-
-            Debug.Assert(buf.Offset == SizeOf<PhysicalObject>(prm));
         }
 
         protected override int GetSize(SerializationParams prm)

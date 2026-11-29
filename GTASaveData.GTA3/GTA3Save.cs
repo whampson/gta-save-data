@@ -333,6 +333,10 @@ namespace GTASaveData.GTA3
                 numPaddingBlocks++;
             }
 
+            // Read (and discard) the trailing checksum
+            file.Skip(sizeof(int));
+            if (IsXbox) file.Skip(XboxHelper.SignatureLength);
+
 #if DEBUG
             // Size checks
             int expectedDataSize = SizeOfGameDataInBytes;

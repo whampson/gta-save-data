@@ -94,8 +94,6 @@ namespace GTASaveData.GTA3
                 m_panels.Add((PanelStatus) (panelStatus & 0xF));
                 panelStatus >>= 4;
             }
-
-            Debug.Assert(buf.Offset == SizeOf<DamageManager>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -121,8 +119,6 @@ namespace GTASaveData.GTA3
             buf.Write(lightStatus);
             buf.Write(panelStatus);
             buf.Write(m_field24h);
-
-            Debug.Assert(buf.Offset == SizeOf<DamageManager>());
         }
 
         protected override int GetSize(SerializationParams prm)

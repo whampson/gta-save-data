@@ -62,8 +62,6 @@ namespace GTASaveData.GTA3
             buf.Write((short) 0);
             buf.Write(CarGeneratorArraySize);
             buf.Write(m_carGeneratorArray, MaxNumCarGenerators);
-
-            Debug.Assert(buf.Offset == SizeOf<CarGeneratorData>());
         }
 
         protected override int GetSize(SerializationParams prm)

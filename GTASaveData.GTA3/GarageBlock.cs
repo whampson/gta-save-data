@@ -291,8 +291,6 @@ namespace GTASaveData.GTA3
 
             // Game writes some garbage here due to incorrect size calculation
             buf.Skip((p.IsDE) ? JunkSizeDE : JunkSize);
-
-            Debug.Assert(buf.Offset == SizeOf<GarageBlock>(prm));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -314,8 +312,6 @@ namespace GTASaveData.GTA3
 
             // Game writes some garbage here due to incorrect size calculation
             buf.Skip((p.IsDE) ? JunkSizeDE : JunkSize);
-
-            Debug.Assert(buf.Offset == SizeOf<GarageBlock>(prm));
         }
 
         protected override int GetSize(SerializationParams prm)

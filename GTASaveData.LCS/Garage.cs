@@ -258,8 +258,6 @@ namespace GTASaveData.LCS
 
                 Debug.Assert(buf.Offset == 0xE0);
             }
-
-            Debug.Assert(buf.Offset == SizeOf<Garage>(param));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams p)
@@ -446,8 +444,6 @@ namespace GTASaveData.LCS
 
                 Debug.Assert(buf.Offset == 0xE0);
             }
-
-            Debug.Assert(buf.Offset == SizeOf<Garage>(param));
         }
 
         protected override int GetSize(SerializationParams p)

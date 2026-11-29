@@ -35,8 +35,6 @@ namespace GTASaveData.GTA3
             m_copPedDensity = buf.ReadInt16();
             m_gangPedDensity = buf.ReadArray<short>(GangDensityCapacity);
             m_pedGroup = buf.ReadInt16();
-
-            Debug.Assert(buf.Offset == SizeOf<ZoneInfo>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -49,8 +47,6 @@ namespace GTASaveData.GTA3
             buf.Write(m_copPedDensity);
             buf.Write(m_gangPedDensity, GangDensityCapacity);
             buf.Write(m_pedGroup);
-
-            Debug.Assert(buf.Offset == SizeOf<ZoneInfo>());
         }
 
         protected override int GetSize(SerializationParams prm)

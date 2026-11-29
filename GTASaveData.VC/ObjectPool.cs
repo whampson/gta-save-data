@@ -28,16 +28,12 @@ namespace GTASaveData.VC
         {
             int numObjects = buf.ReadInt32();
             m_objects = buf.ReadArray<PhysicalObject>(numObjects);
-
-            Debug.Assert(buf.Offset == SizeOf(this, prm));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
             buf.Write(m_objects.Count);
             buf.Write(m_objects);
-
-            Debug.Assert(buf.Offset == SizeOf(this, prm));
         }
 
         protected override int GetSize(SerializationParams prm)

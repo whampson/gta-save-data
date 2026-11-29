@@ -31,8 +31,6 @@ namespace GTASaveData.GTA3
             m_state = (PhoneState) buf.ReadUInt32();
             m_visibleToCam = buf.ReadBool();
             buf.Align4();
-
-            Debug.Assert(buf.Offset == SizeOf<Phone>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -44,8 +42,6 @@ namespace GTASaveData.GTA3
             buf.Write((int) m_state);
             buf.Write(m_visibleToCam);
             buf.Align4();
-
-            Debug.Assert(buf.Offset == SizeOf<Phone>());
         }
 
         protected override int GetSize(SerializationParams prm)

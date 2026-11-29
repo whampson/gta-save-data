@@ -19,16 +19,12 @@ namespace GTASaveData.GTA3
         {
             m_position = buf.ReadStruct<Vector3>();
             m_angle = buf.ReadFloat();
-
-            Debug.Assert(buf.Offset == SizeOf<RestartPoint>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
             buf.Write(m_position);
             buf.Write(m_angle);
-
-            Debug.Assert(buf.Offset == SizeOf<RestartPoint>());
         }
 
         protected override int GetSize(SerializationParams prm)

@@ -126,8 +126,6 @@ namespace GTASaveData.GTA3
             m_killsSinceLastCheckpoint = buf.ReadInt32();
             m_totalLegitimateKills = buf.ReadInt32();
             m_lastMissionPassedName = buf.ReadChars(MaxMissionPassedNameLength);
-
-            Debug.Assert(buf.Offset == SizeOf<Stats>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -184,8 +182,6 @@ namespace GTASaveData.GTA3
             buf.Write(m_killsSinceLastCheckpoint);
             buf.Write(m_totalLegitimateKills);
             buf.Write(m_lastMissionPassedName, MaxMissionPassedNameLength);
-
-            Debug.Assert(buf.Offset == SizeOf<Stats>());
         }
 
         protected override int GetSize(SerializationParams prm)

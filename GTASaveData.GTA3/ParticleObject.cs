@@ -91,8 +91,6 @@ namespace GTASaveData.GTA3
             m_creationChance = buf.ReadSByte();
             buf.Align4();
             if (p.IsPS2) m_unknown = buf.ReadInt32();
-
-            Debug.Assert(buf.Offset == SizeOf<ParticleObject>(prm));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -124,8 +122,6 @@ namespace GTASaveData.GTA3
             buf.Write(m_creationChance);
             buf.Align4();
             if (p.IsPS2) buf.Write(m_unknown);
-
-            Debug.Assert(buf.Offset == SizeOf<ParticleObject>(prm));
         }
 
         protected override int GetSize(SerializationParams prm)

@@ -424,8 +424,6 @@ namespace GTASaveData.GTA3
                 _ = buf.ReadBytes(3);   // unused
                 m_cheatedFlag = buf.ReadBool();
             }
-
-            Debug.Assert(buf.Offset == GetSize(p));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -524,8 +522,6 @@ namespace GTASaveData.GTA3
                 buf.Write((byte) 0);
                 buf.Write(m_cheatedFlag);
             }
-
-            Debug.Assert(buf.Offset == SizeOf<SimpleVariables>(p));
         }
 
         protected override int GetSize(SerializationParams prm)

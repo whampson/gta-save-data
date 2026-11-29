@@ -105,8 +105,6 @@ namespace GTASaveData.LCS
                 m_unknownData = buf.ReadBytes(77);
                 buf.Skip(274);
             }
-
-            Debug.Assert(buf.Offset == SizeOf<PlayerInfo>(param));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams p)
@@ -174,8 +172,6 @@ namespace GTASaveData.LCS
                 buf.Write(m_unknownData);
                 buf.Skip(274);
             }
-
-            Debug.Assert(buf.Offset == SizeOf<PlayerInfo>(param));
         }
 
         protected override int GetSize(SerializationParams p)

@@ -25,8 +25,6 @@ namespace GTASaveData.GTA3
             m_numPhones = buf.ReadInt32();
             m_numActivePhones = buf.ReadInt32();
             m_phones = buf.ReadArray<Phone>(MaxNumPhones);
-
-            Debug.Assert(buf.Offset == SizeOf<PhoneData>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -34,8 +32,6 @@ namespace GTASaveData.GTA3
             buf.Write(m_numPhones);
             buf.Write(m_numActivePhones);
             buf.Write(m_phones, MaxNumPhones);
-
-            Debug.Assert(buf.Offset == SizeOf<PhoneData>());
         }
 
         protected override int GetSize(SerializationParams prm)

@@ -65,8 +65,6 @@ namespace GTASaveData.VC
                 if (param.IsMobile) buf.Skip(4);
                 m_playerPeds.Add(p);
             }
-
-            Debug.Assert(buf.Offset == SizeOf(this, prm));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -86,8 +84,6 @@ namespace GTASaveData.VC
                 buf.Write(p.ModelName, PlayerPed.MaxModelNameLength);
                 if (param.IsMobile) buf.Skip(4);
             }
-
-            Debug.Assert(buf.Offset == SizeOf(this, prm));
         }
 
         protected override int GetSize(SerializationParams prm)

@@ -436,8 +436,6 @@ namespace GTASaveData.GTA3
             m_pTargetCar = buf.ReadUInt32();
             m_field96h = buf.ReadInt32();
             m_storedCar = buf.ReadObject<StoredCar>();
-
-            Debug.Assert(buf.Offset == SizeOf<Garage>(prm));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -480,8 +478,6 @@ namespace GTASaveData.GTA3
             buf.Write(m_pTargetCar);
             buf.Write(m_field96h);
             buf.Write(m_storedCar);
-
-            Debug.Assert(buf.Offset == SizeOf<Garage>(prm));
         }
 
         protected override int GetSize(SerializationParams prm)

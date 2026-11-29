@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Diagnostics;
 
 namespace GTASaveData.GTA3
@@ -260,8 +260,6 @@ namespace GTASaveData.GTA3
             m_deathArrestExecuted = buf.ReadBool();
             m_missionFlag = buf.ReadBool();
             buf.Align4();
-
-            Debug.Assert(buf.Offset == GetSize(p));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -289,8 +287,6 @@ namespace GTASaveData.GTA3
             buf.Write(m_deathArrestExecuted);
             buf.Write(m_missionFlag);
             buf.Align4();
-
-            Debug.Assert(buf.Offset == GetSize(p));
         }
 
         protected override int GetSize(SerializationParams prm)

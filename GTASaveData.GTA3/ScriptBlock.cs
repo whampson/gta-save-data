@@ -802,8 +802,6 @@ namespace GTASaveData.GTA3
             buf.Write((short) 0);
             buf.Write(m_activeScripts.Count);
             buf.Write(m_activeScripts);
-
-            Debug.Assert(buf.Offset == size);
         }
 
         protected override int GetSize(SerializationParams prm)

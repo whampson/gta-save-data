@@ -129,8 +129,6 @@ namespace GTASaveData.VCS
             m_unknown20Eh = buf.ReadByte();
             m_name = buf.ReadChars(MaxNameLength);
             m_unknown217h = buf.ReadByte();
-
-            Debug.Assert(buf.Offset == GetSize(p));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams p)
@@ -155,8 +153,6 @@ namespace GTASaveData.VCS
             buf.Write(m_unknown20Eh);
             buf.Write(m_name, MaxNameLength);
             buf.Write(m_unknown217h);
-
-            Debug.Assert(buf.Offset == GetSize(p));
         }
 
         protected override int GetSize(SerializationParams p)

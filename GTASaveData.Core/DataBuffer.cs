@@ -899,7 +899,6 @@ namespace GTASaveData
                 data[1] = (byte) ((value & 0x0000FF00) >> 8);
                 data[2] = (byte) ((value & 0x00FF0000) >> 16);
                 data[3] = (byte) ((value & 0xFF000000) >> 24);
-
             }
 
             return Write(data);

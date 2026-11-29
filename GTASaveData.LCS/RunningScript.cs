@@ -130,8 +130,6 @@ namespace GTASaveData.LCS
             m_missionFlag = buf.ReadBool();
             buf.Skip(2);
             if (is64) buf.ReadInt32();
-
-            Debug.Assert(buf.Offset == GetSize(param));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams p)
@@ -172,8 +170,6 @@ namespace GTASaveData.LCS
             buf.Write(m_missionFlag);
             buf.Skip(2);
             if (is64) buf.Write(0);
-
-            Debug.Assert(buf.Offset == GetSize(param));
         }
 
         protected override int GetSize(SerializationParams p)

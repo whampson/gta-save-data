@@ -1,4 +1,4 @@
-using GTASaveData.Interfaces;
+﻿using GTASaveData.Interfaces;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -32,8 +32,6 @@ namespace GTASaveData.GTA4
             m_Pickups = buf.ReadArray<Pickup>(MaxNumPickups);
             m_weaponPickupMessagesRemaining = buf.ReadByte();
             m_unknown = buf.ReadInt32();
-
-            Debug.Assert(buf.Offset == SizeOf<PickupData>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -42,8 +40,6 @@ namespace GTASaveData.GTA4
             buf.Write(m_Pickups, MaxNumPickups);
             buf.Write(m_weaponPickupMessagesRemaining);
             buf.Write(m_unknown);
-
-            Debug.Assert(buf.Offset == SizeOf<PickupData>());
         }
 
         protected override int GetSize(SerializationParams p)

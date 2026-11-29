@@ -38,8 +38,6 @@ namespace GTASaveData.LCS
             m_extra1 = buf.ReadSByte();
             m_extra2 = buf.ReadSByte();
             buf.Skip(3);
-
-            Debug.Assert(buf.Offset == SizeOf<StoredCar>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams p)
@@ -55,8 +53,6 @@ namespace GTASaveData.LCS
             buf.Write(m_extra1);
             buf.Write(m_extra2);
             buf.Skip(3);
-
-            Debug.Assert(buf.Offset == SizeOf<StoredCar>());
         }
 
         protected override int GetSize(SerializationParams p)

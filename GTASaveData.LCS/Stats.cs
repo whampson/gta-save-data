@@ -296,8 +296,6 @@ namespace GTASaveData.LCS
             m_fastestDirtBikeTimes = buf.ReadArray<int>(NumDirtBikeRaces);
             m_favoriteRadioStationList = buf.ReadArray<float>(
                 (param.IsMobile) ? NumRadioStationsMobile : NumRadioStations);
-
-            Debug.Assert(buf.Offset == GetSize(param));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams p)
@@ -432,8 +430,6 @@ namespace GTASaveData.LCS
             buf.Write(m_fastestDirtBikeTimes, NumDirtBikeRaces);
             buf.Write(m_favoriteRadioStationList,
                 (param.IsMobile) ? NumRadioStationsMobile : NumRadioStations);
-
-            Debug.Assert(buf.Offset == GetSize(param));
         }
 
         protected override int GetSize(SerializationParams p)

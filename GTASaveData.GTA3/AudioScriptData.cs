@@ -35,8 +35,6 @@ namespace GTASaveData.GTA3
 
             buf.Write(m_audioScriptObjects.Count);
             buf.Write(m_audioScriptObjects);
-
-            Debug.Assert(buf.Offset == SizeOf(this));
         }
 
         protected override int GetSize(SerializationParams prm)

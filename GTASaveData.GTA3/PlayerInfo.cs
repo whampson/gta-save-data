@@ -61,8 +61,6 @@ namespace GTASaveData.GTA3
 
             if (p.IsPS2) buf.Skip(175);
             else buf.Skip(215);
-
-            Debug.Assert(buf.Offset == SizeOf<PlayerInfo>(prm));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -86,8 +84,6 @@ namespace GTASaveData.GTA3
             // Game writes some garbage here due to incorrect size calculation
             if (p.IsPS2) buf.Skip(175);
             else buf.Skip(215);
-
-            Debug.Assert(buf.Offset == SizeOf<PlayerInfo>(prm));
         }
 
         protected override int GetSize(SerializationParams prm)

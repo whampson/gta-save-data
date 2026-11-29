@@ -3,6 +3,7 @@ using GTASaveData.Interfaces;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 using System;
+using System.Diagnostics;
 using WpfEssentials;
 
 namespace GTASaveData
@@ -117,7 +118,12 @@ namespace GTASaveData
             OnPropertyChanged(string.Empty);    // bulk update for every property in object
 
             buf.MarkedPosition = oldMark;
-            return buf.Position - start;
+            int size = buf.Position - start;
+#if DEBUG
+            int expected = GetSize(p);          // TODO: maybe replace with exception (with optional opt-out?)
+            Debug.Assert(size == expected, $"{GetType().Name} read size {size} != expected {expected}");
+#endif
+            return size;
         }
 
         int ISaveDataObject.WriteData(DataBuffer buf, SerializationParams p)
@@ -131,7 +137,12 @@ namespace GTASaveData
             OnWrite(p);
 
             buf.MarkedPosition = oldMark;
-            return buf.Position - start;
+            int size = buf.Position - start;
+#if DEBUG
+            int expected = GetSize(p);          // TODO: maybe replace with exception (with optional opt-out?)
+            Debug.Assert(size == expected, $"{GetType().Name} write size {size} != expected {expected}");
+#endif
+            return size;
         }
 
         int ISaveDataObject.GetSize(SerializationParams p)

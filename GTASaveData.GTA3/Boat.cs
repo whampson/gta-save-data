@@ -25,16 +25,12 @@ namespace GTASaveData.GTA3
         {
             base.ReadData(buf, prm);
             buf.Skip(SizeOf<Boat>(prm) - buf.Offset);
-
-            Debug.Assert(buf.Offset == SizeOf<Boat>(prm));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
         {
             base.WriteData(buf, prm);
             buf.Skip(SizeOf<Boat>(prm) - buf.Offset);
-
-            Debug.Assert(buf.Offset == SizeOf<Boat>(prm));
         }
 
         protected override int GetSize(SerializationParams prm)

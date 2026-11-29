@@ -73,8 +73,6 @@ namespace GTASaveData.GTA3
             m_display = (RadarBlipDisplay) buf.ReadInt16();
             m_sprite = (RadarBlipSprite) buf.ReadInt16();
             buf.ReadInt16();
-
-            Debug.Assert(buf.Offset == SizeOf<RadarBlip>());
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -92,8 +90,6 @@ namespace GTASaveData.GTA3
             buf.Write((short) m_display);
             buf.Write((short) m_sprite);
             buf.Write((short) 0);
-
-            Debug.Assert(buf.Offset == SizeOf<RadarBlip>());
         }
 
         protected override int GetSize(SerializationParams prm)

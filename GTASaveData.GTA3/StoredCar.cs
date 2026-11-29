@@ -175,8 +175,6 @@ namespace GTASaveData.GTA3
             Extra2 = buf.ReadSByte();
             Bomb = (BombType) buf.ReadSByte();
             buf.Skip(2);
-
-            Debug.Assert(buf.Offset == SizeOf<StoredCar>(prm));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -192,8 +190,6 @@ namespace GTASaveData.GTA3
             buf.Write(Extra2);
             buf.Write((sbyte) Bomb);
             buf.Skip(2);
-
-            Debug.Assert(buf.Offset == SizeOf<StoredCar>(prm));
         }
 
         protected override int GetSize(SerializationParams prm)

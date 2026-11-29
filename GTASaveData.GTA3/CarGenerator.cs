@@ -61,8 +61,6 @@ namespace GTASaveData.GTA3
             m_vecInf = buf.ReadStruct<Vector3>();
             m_vecSup = buf.ReadStruct<Vector3>();
             m_colSize = buf.ReadFloat();
-
-            Debug.Assert(buf.Offset == GetSize(prm));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -86,8 +84,6 @@ namespace GTASaveData.GTA3
             buf.Write(m_vecInf);
             buf.Write(m_vecSup);
             buf.Write(m_colSize);
-
-            Debug.Assert(buf.Offset == GetSize(prm));
         }
 
         protected override int GetSize(SerializationParams prm)

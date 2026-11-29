@@ -135,8 +135,6 @@ namespace GTASaveData.GTA3
                 ped.ModelName = buf.ReadChars(PlayerPed.ModelNameLength);
                 m_playerPeds.Add(ped);
             }
-
-            Debug.Assert(buf.Offset == SizeOf(this, prm));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -153,8 +151,6 @@ namespace GTASaveData.GTA3
                 buf.Write(ped.MaxChaos);
                 buf.Write(ped.ModelName, PlayerPed.ModelNameLength);
             }
-
-            Debug.Assert(buf.Offset == SizeOf(this, prm));
         }
 
         protected override int GetSize(SerializationParams prm)

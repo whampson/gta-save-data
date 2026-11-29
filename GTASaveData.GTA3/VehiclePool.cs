@@ -43,8 +43,6 @@ namespace GTASaveData.GTA3
                     m_boats.Add(b);
                 }
             }
-
-            Debug.Assert(buf.Offset == SizeOf(this, prm));
         }
 
         protected override void WriteData(DataBuffer buf, SerializationParams prm)
@@ -61,8 +59,6 @@ namespace GTASaveData.GTA3
                 buf.Write(v.Handle);
                 buf.Write(v);
             }
-
-            Debug.Assert(buf.Offset == SizeOf(this, prm));
         }
 
         protected override int GetSize(SerializationParams prm)
